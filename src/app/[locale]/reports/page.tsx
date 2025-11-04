@@ -133,30 +133,37 @@ export default function ReportsPage() {
     }
   };
 
+  const totalYearlyIncome =
+    monthlyChartData?.reduce((sum, item) => sum + item.Income, 0) || 0;
+  const totalYearlyExpense =
+    monthlyChartData?.reduce((sum, item) => sum + item.Expense, 0) || 0;
+
   const downloadFullReportPDF = async () => {
     const doc = new jsPDF('p', 'pt', 'a4');
+    doc.addFileToVFS('NotoSansBengali-Regular.ttf', notoSansBengaliNormal);
+    doc.addFont(
+      'NotoSansBengali-Regular.ttf',
+      'noto_sans_bengali_normal',
+      'normal'
+    );
+
+    const didDrawCellHook = (data: any) => {
+      doc.setFont('noto_sans_bengali_normal', 'normal');
+    };
+
     let currentY = 40;
     const leftMargin = 40;
-    const rightMargin = 40;
-    const tableTheme = 'striped';
-    const headStyles = { fillColor: [41, 128, 185], font: 'noto_sans_bengali_normal' };
-    const bodyStyles = { font: 'noto_sans_bengali_normal' };
-    const footStyles = { font: 'noto_sans_bengali_normal' };
+    const headStyles = { fillColor: [41, 128, 185] };
 
-    doc.addFileToVFS('NotoSansBengali-Regular.ttf', notoSansBengaliNormal);
-    doc.addFont('NotoSansBengali-Regular.ttf', 'noto_sans_bengali_normal', 'normal');
-    doc.setFont('noto_sans_bengali_normal', 'normal');
-    
     // Main Title
-    doc.setFontSize(18);
     doc.setFont('noto_sans_bengali_normal', 'normal');
+    doc.setFontSize(18);
     doc.text(t('pdf.report_title'), leftMargin, currentY);
     currentY += 30;
 
     // Date Range
     doc.setFontSize(11);
     doc.setTextColor(100);
-    doc.setFont('noto_sans_bengali_normal', 'normal');
     const fromDate = dateRange?.from ?? new Date();
     const toDate = dateRange?.to ?? new Date();
     const dateStr = `${format(fromDate, 'LLL dd, y')} - ${format(
@@ -168,143 +175,104 @@ export default function ReportsPage() {
 
     // Income by Category
     if (incomeData && incomeData.tableData.length > 0) {
-      doc.setFontSize(14);
       doc.setFont('noto_sans_bengali_normal', 'normal');
+      doc.setFontSize(14);
       doc.text(t('page.pie_income_title'), leftMargin, currentY);
       currentY += 25;
       (doc as any).autoTable({
+        html: '#income-pie-chart-table',
         startY: currentY,
-        head: [
-          [
-            t('pie_chart.table_header_category'),
-            t('pie_chart.table_header_amount'),
-            t('pie_chart.table_header_percentage'),
-          ],
-        ],
-        body: incomeData.tableData.map((d) => [
-          d.category,
-          `$${d.amount.toLocaleString()}`,
-          d.percentage,
-        ]),
-        theme: tableTheme,
         headStyles,
-        bodyStyles,
-        margin: { left: leftMargin, right: rightMargin },
-        didDrawPage: (data: any) => {
-          currentY = data.cursor.y;
-        },
+        didDrawCell: didDrawCellHook,
       });
       currentY = (doc as any).lastAutoTable.finalY + 40;
     }
 
     // Expense by Category
     if (expenseData && expenseData.tableData.length > 0) {
-      doc.setFontSize(14);
       doc.setFont('noto_sans_bengali_normal', 'normal');
+      doc.setFontSize(14);
       doc.text(t('page.pie_expense_title'), leftMargin, currentY);
       currentY += 25;
       (doc as any).autoTable({
+        html: '#expense-pie-chart-table',
         startY: currentY,
-        head: [
-          [
-            t('pie_chart.table_header_category'),
-            t('pie_chart.table_header_amount'),
-            t('pie_chart.table_header_percentage'),
-          ],
-        ],
-        body: expenseData.tableData.map((d) => [
-          d.category,
-          `$${d.amount.toLocaleString()}`,
-          d.percentage,
-        ]),
-        theme: tableTheme,
         headStyles,
-        bodyStyles,
-        margin: { left: leftMargin, right: rightMargin },
-        didDrawPage: (data: any) => {
-          currentY = data.cursor.y;
-        },
+        didDrawCell: didDrawCellHook,
       });
       currentY = (doc as any).lastAutoTable.finalY + 40;
     }
 
     // Income vs Expense Summary
     if (monthlyChartData && monthlyChartData.length > 0) {
-      doc.setFontSize(14);
       doc.setFont('noto_sans_bengali_normal', 'normal');
+      doc.setFontSize(14);
       doc.text(t('page.bar_chart_title'), leftMargin, currentY);
       currentY += 25;
       (doc as any).autoTable({
+        html: '#income-expense-summary-table',
         startY: currentY,
-        head: [
-          [
-            t('page.table_header_month'),
-            t('page.table_header_income'),
-            t('page.table_header_expense'),
-          ],
-        ],
-        body: monthlyChartData.map((d) => [
-          d.month,
-          `$${d.Income.toLocaleString()}`,
-          `$${d.Expense.toLocaleString()}`,
-        ]),
-        foot: [
-          [
-            t('page.table_footer_total'),
-            `$${totalYearlyIncome.toLocaleString()}`,
-            `$${totalYearlyExpense.toLocaleString()}`,
-          ],
-        ],
-        theme: tableTheme,
         headStyles,
-        bodyStyles,
-        footStyles,
-        margin: { left: leftMargin, right: rightMargin },
-        didDrawPage: (data: any) => {
-          currentY = data.cursor.y;
-        },
+        didDrawCell: didDrawCellHook,
       });
       currentY = (doc as any).lastAutoTable.finalY + 40;
     }
 
     // Transaction History
     if (transactionHistory && transactionHistory.length > 0) {
-      doc.setFontSize(14);
       doc.setFont('noto_sans_bengali_normal', 'normal');
+      doc.setFontSize(14);
       doc.text(t('page.transaction_history_title'), leftMargin, currentY);
       currentY += 25;
       (doc as any).autoTable({
+        html: '#transaction-history-table',
         startY: currentY,
-        head: [
-          [
-            t('history_table.header_date'),
-            t('history_table.header_description'),
-            t('history_table.header_category'),
-            t('history_table.header_type'),
-            t('history_table.header_amount'),
-          ],
-        ],
-        body: transactionHistory.map((d) => [
-          format(new Date(d.date), 'yyyy-MM-dd'),
-          d.description,
-          d.category,
-          t(`history_table.type_${d.type.toLowerCase()}`),
-          `$${d.amount.toLocaleString()}`,
-        ]),
-        theme: tableTheme,
         headStyles,
-        bodyStyles,
-        margin: { left: leftMargin, right: rightMargin },
+        didDrawCell: didDrawCellHook,
       });
     }
 
     doc.save('financial_report.pdf');
   };
 
-  const totalYearlyIncome =
-    monthlyChartData?.reduce((sum, item) => sum + item.Income, 0) || 0;
-  const totalYearlyExpense =
-    monthlyChartData?.reduce((sum, item) => sum + item.Expense, 0) || 0;
+  const downloadTransactionHistoryPDF = () => {
+    if (!transactionHistory || transactionHistory.length === 0) return;
+
+    const doc = new jsPDF('p', 'pt', 'a4');
+    doc.addFileToVFS('NotoSansBengali-Regular.ttf', notoSansBengaliNormal);
+    doc.addFont(
+      'NotoSansBengali-Regular.ttf',
+      'noto_sans_bengali_normal',
+      'normal'
+    );
+
+    const didDrawCellHook = (data: any) => {
+      doc.setFont('noto_sans_bengali_normal', 'normal');
+    };
+
+    doc.setFont('noto_sans_bengali_normal', 'normal');
+    doc.setFontSize(18);
+    doc.text(t('pdf.transaction_history_title'), 40, 40);
+
+    const fromDate = dateRange?.from ?? new Date();
+    const toDate = dateRange?.to ?? new Date();
+    const dateStr = `${format(fromDate, 'LLL dd, y')} - ${format(
+      toDate,
+      'LLL dd, y'
+    )}`;
+    doc.setFontSize(11);
+    doc.setTextColor(100);
+    doc.text(t('pdf.date_range', { dateStr }), 40, 60);
+
+    (doc as any).autoTable({
+      html: '#transaction-history-table',
+      startY: 80,
+      headStyles: { fillColor: [41, 128, 185] },
+      didDrawCell: didDrawCellHook,
+    });
+
+    doc.save('transaction_history.pdf');
+  };
 
   return (
     <div className="flex-1 space-y-4 p-4 md:p-8 pt-6">
@@ -315,77 +283,91 @@ export default function ReportsPage() {
           </h2>
           <p className="text-muted-foreground">{t('page.description')}</p>
         </div>
-        <div className="flex w-full md:w-auto items-center gap-2">
-          <Select onValueChange={handleDatePresetChange}>
-            <SelectTrigger className="w-full md:w-[180px]">
-              <SelectValue placeholder={t('page.select_preset')} />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="this_week">{t('page.this_week')}</SelectItem>
-              <SelectItem value="this_month">{t('page.this_month')}</SelectItem>
-              <SelectItem value="last_month">{t('page.last_month')}</SelectItem>
-              <SelectItem value="this_year">{t('page.this_year')}</SelectItem>
-            </SelectContent>
-          </Select>
-          <Popover>
-            <PopoverTrigger asChild>
-              <Button
-                variant={'outline'}
-                className={cn(
-                  'w-full md:w-[240px] justify-start text-left font-normal',
-                  !dateRange && 'text-muted-foreground'
-                )}
-              >
-                <CalendarIcon className="mr-2 h-4 w-4" />
-                {dateRange?.from ? (
-                  dateRange.to ? (
-                    <>
-                      {format(dateRange.from, 'LLL dd, y')} -{' '}
-                      {format(dateRange.to, 'LLL dd, y')}
-                    </>
-                  ) : (
-                    format(dateRange.from, 'LLL dd, y')
-                  )
-                ) : (
-                  <span>{t('page.pick_date_range')}</span>
-                )}
-              </Button>
-            </PopoverTrigger>
-            <PopoverContent className="w-auto p-0" align="end">
-              <Calendar
-                initialFocus
-                mode="range"
-                defaultMonth={dateRange?.from}
-                selected={dateRange}
-                onSelect={setDateRange}
-                numberOfMonths={2}
-              />
-              <div className="p-2 border-t">
+        <div className="flex w-full flex-col sm:flex-row md:w-auto items-center gap-2">
+          <div className="flex w-full sm:w-auto items-center gap-2">
+            <Select onValueChange={handleDatePresetChange}>
+              <SelectTrigger className="w-full md:w-[180px]">
+                <SelectValue placeholder={t('page.select_preset')} />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="this_week">{t('page.this_week')}</SelectItem>
+                <SelectItem value="this_month">
+                  {t('page.this_month')}
+                </SelectItem>
+                <SelectItem value="last_month">
+                  {t('page.last_month')}
+                </SelectItem>
+                <SelectItem value="this_year">{t('page.this_year')}</SelectItem>
+              </SelectContent>
+            </Select>
+            <Popover>
+              <PopoverTrigger asChild>
                 <Button
-                  variant="outline"
-                  className="w-full"
-                  onClick={() => setDateRange(undefined)}
+                  variant={'outline'}
+                  className={cn(
+                    'w-full md:w-[240px] justify-start text-left font-normal',
+                    !dateRange && 'text-muted-foreground'
+                  )}
                 >
-                  {t('page.clear')}
+                  <CalendarIcon className="mr-2 h-4 w-4" />
+                  {dateRange?.from ? (
+                    dateRange.to ? (
+                      <>
+                        {format(dateRange.from, 'LLL dd, y')} -{' '}
+                        {format(dateRange.to, 'LLL dd, y')}
+                      </>
+                    ) : (
+                      format(dateRange.from, 'LLL dd, y')
+                    )
+                  ) : (
+                    <span>{t('page.pick_date_range')}</span>
+                  )}
                 </Button>
-              </div>
-            </PopoverContent>
-          </Popover>
-          <Button onClick={downloadFullReportPDF} disabled={!transactionHistory}>
-            <Download className="mr-2 h-4 w-4" />
-            {t('page.download_pdf')}
-          </Button>
+              </PopoverTrigger>
+              <PopoverContent className="w-auto p-0" align="end">
+                <Calendar
+                  initialFocus
+                  mode="range"
+                  defaultMonth={dateRange?.from}
+                  selected={dateRange}
+                  onSelect={setDateRange}
+                  numberOfMonths={2}
+                />
+                <div className="p-2 border-t">
+                  <Button
+                    variant="outline"
+                    className="w-full"
+                    onClick={() => setDateRange(undefined)}
+                  >
+                    {t('page.clear')}
+                  </Button>
+                </div>
+              </PopoverContent>
+            </Popover>
+          </div>
+          <div className="flex w-full sm:w-auto items-center gap-2">
+            <Button
+              variant="outline"
+              className="w-full"
+              onClick={downloadFullReportPDF}
+            >
+              <Download className="mr-2 h-4 w-4" />
+              {t('page.download_pdf')}
+            </Button>
+          </div>
         </div>
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">
         <CategoryPieChart
           id="income-pie-chart"
+          tableId="income-pie-chart-table"
           title={t('page.pie_income_title')}
           data={incomeData}
         />
         <CategoryPieChart
           id="expense-pie-chart"
+          tableId="expense-pie-chart-table"
           title={t('page.pie_expense_title')}
           data={expenseData}
         />
@@ -412,7 +394,7 @@ export default function ReportsPage() {
             </div>
           )}
           {monthlyChartData && monthlyChartData.length > 0 ? (
-            <Table>
+            <Table id="income-expense-summary-table">
               <TableHeader>
                 <TableRow>
                   <TableHead>{t('page.table_header_month')}</TableHead>
@@ -499,11 +481,19 @@ export default function ReportsPage() {
               <Download className="mr-2 h-4 w-4" />
               {t('page.download_csv')}
             </Button>
+            <Button
+              variant="outline"
+              onClick={downloadTransactionHistoryPDF}
+              disabled={!transactionHistory || transactionHistory.length === 0}
+            >
+              <Download className="mr-2 h-4 w-4" />
+              {t('page.download_pdf')}
+            </Button>
           </div>
         </CardHeader>
         <CardContent>
           {transactionHistory && transactionHistory.length > 0 ? (
-            <Table className="mt-4">
+            <Table className="mt-4" id="transaction-history-table">
               <TableHeader>
                 <TableRow>
                   <TableHead>{t('history_table.header_date')}</TableHead>

@@ -93,11 +93,6 @@ export function SidebarNav() {
       label: t('committee_role'),
     },
     {
-      href: '/committee-type',
-      icon: UserSquare,
-      label: t('committee_type'),
-    },
-    {
       href: '/settings',
       icon: Settings,
       label: t('settings'),

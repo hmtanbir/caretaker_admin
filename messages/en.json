@@ -29,7 +29,7 @@
     "committee_type": "Committee Type",
     "language": "Language",
     "english": "English",
-    "bengali": "বাংলা"
+    "bengali": "Bangla"
   },
   "Apartments": {
     "page": {
@@ -166,43 +166,6 @@
       "update_success": "The committee role has been updated successfully.",
       "add_success": "The new committee role has been added successfully.",
       "delete_success": "Committee Role \"{name}\" has been deleted."
-    },
-    "common": {
-      "success": "Success"
-    }
-  },
-  "CommitteeType": {
-    "page": {
-      "title": "Committee Types",
-      "description": "Manage the types of committees for your property.",
-      "add_type": "Add Committee Type",
-      "search_placeholder": "Search committee types...",
-      "table_header_name": "Name",
-      "table_header_actions": "Actions",
-      "delete_dialog_title": "Are you absolutely sure?",
-      "delete_dialog_description": "This action cannot be undone. This will permanently delete the committee type \"{name}\"."
-    },
-    "edit_page": {
-      "title": "Edit Committee Type",
-      "description": "Update the name for {name}."
-    },
-    "new_page": {
-      "title": "Add New Committee Type",
-      "description": "Fill in the name to add a new committee type."
-    },
-    "form": {
-      "name_label": "Name",
-      "name_placeholder": "e.g., Executive Committee",
-      "cancel": "Cancel",
-      "save": "Save Committee Type"
-    },
-    "validation": {
-      "name_required": "Name is required."
-    },
-    "toast": {
-      "update_success": "The committee type has been updated successfully.",
-      "add_success": "The new committee type has been added successfully.",
-      "delete_success": "Committee Type \"{name}\" has been deleted."
     },
     "common": {
       "success": "Success"
@@ -445,7 +408,9 @@
       "bar_chart_title": "Income vs. Expense",
       "bar_chart_description": "Bar chart of income and expense data.",
       "bar_chart_date_range_default": "Last 12 months",
-      "download_csv": "Download CSV",
+      "transaction_history_title": "Transaction History",
+      "transaction_history_description": "Transaction history data"
+ ,     "download_csv": "Download CSV",
       "download_pdf": "Download PDF",
       "table_header_month": "Month",
       "table_header_income": "Income",
@@ -459,9 +424,24 @@
       "table_header_amount": "Amount",
       "table_header_percentage": "Percentage"
     },
+    "history_table" : {
+      "title": "Transaction History",
+      "description": "Transaction history for a certain date",
+      "header_date": "Date",
+      "header_description": "Description",
+      "header_category": "Category",
+      "header_type": "Type",
+      "header_amount": "Amount",
+      "type_expense": "Expense",
+      "type_income": "Income"    
+
+    },
     "pdf": {
-      "report_title": "Income vs. Expense Report",
-      "date_range": "Date Range: {dateStr}"
+      "report_title": "Income vs. Expense Report",  
+      "header_date": "Date",
+      "header_category": "Category",
+      "header_type": "Type",
+      "header_amount": "Amount"
     }
   },
   "Settings": {
