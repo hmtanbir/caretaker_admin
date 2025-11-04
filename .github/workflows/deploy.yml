@@ -1,0 +1,95 @@
+name: Caretaker Admin Production CD
+
+on:
+  push:
+    branches: ["production"]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: [self-hosted, linux, X64, production]
+
+    steps:
+      # -------------------------------
+      # 1. Set SHARED_PATH for all steps
+      # -------------------------------
+      - name: Set shared path
+        run: echo "SHARED_PATH=/home/deploy/shared/caretaker_admin/production" >> $GITHUB_ENV
+
+      # -------------------------------
+      # 2. Checkout the project codes
+      # -------------------------------
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      # -------------------------------
+      # 3. Use Cache project packages
+      # -------------------------------
+      - name: Cache pnpm modules
+        uses: actions/cache@v4
+        with:
+          path: ~/.pnpm-store
+          key: ${{ runner.os }}-pnpm-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-pnpm-
+      # -------------------------------
+      # 3. Install project packages
+      # -------------------------------
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      # -------------------------------
+      # 4. Copy credentials & .env
+      # -------------------------------
+      - name: Copy .env file
+        run: |
+          if [ ! -f "${{ env.SHARED_PATH }}/config/.env" ]; then
+            echo "❌ Missing .env file in shared path."
+            exit 1
+          fi
+          cp "${{ env.SHARED_PATH }}/config/.env" .env
+          chmod 600 .env
+      # -------------------------------
+      # 5. Build the project
+      # -------------------------------
+      - name: Build Next.js application
+        run: pnpm build
+      # -------------------------------
+      # 6. Verify project build output
+      # -------------------------------
+      - name: Verify build output
+        run: |
+          if [ ! -d ".next" ]; then
+            echo "❌ Build failed: .next directory not found."
+            exit 1
+          fi
+      # -------------------------------
+      # 7. Tag last successful commit
+      # -------------------------------
+      - name: Tag last successful deployment
+        run: git rev-parse HEAD > "${{ env.SHARED_PATH }}/last_successful_commit.txt"
+      # -------------------------------
+      # 8. Graceful zero-downtime restart
+      # -------------------------------
+      - name: Reload PM2 process
+        run: |
+          if pm2 describe caretaker_admin > /dev/null 2>&1; then
+            pm2 reload caretaker_admin --update-env
+          else
+            pm2 start ecosystem.config.js
+          fi
+          pm2 save
+      # -------------------------------
+      # 9. Log successful deployment
+      # -------------------------------
+      - name: Log deployment
+        run: |
+          COMMIT_HASH=$(git rev-parse --short HEAD)
+          BRANCH_NAME=$(git rev-parse --abbrev-ref HEAD)
+          DEPLOYER=$(git log -1 --pretty=format:'%an')
+          COMMIT_MESSAGE=$(git log -1 --pretty=format:'%s')
+          CURRENT_DATETIME=$(date +"%Y-%m-%d %H:%M:%S")
+          STATUS="SUCCESS"
+          LOG_FILE="${{ env.SHARED_PATH }}/logs/revisions.log"
+          if [ ! -f "$LOG_FILE" ]; then
+            echo "datetime,branch,commit,deployer,status,commit_message" >> "$LOG_FILE"
+          fi
+          echo "$CURRENT_DATETIME,$BRANCH_NAME,$COMMIT_HASH,$DEPLOYER,$STATUS,\"$COMMIT_MESSAGE\"" >> "$LOG_FILE"
