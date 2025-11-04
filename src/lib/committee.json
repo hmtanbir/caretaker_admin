@@ -1,0 +1,28 @@
+{
+    "committees": [
+        {
+            "id": "com1",
+            "name": "Alice Johnson",
+            "committeeRole": "President",
+            "apartments": ["Unit 101"]
+        },
+        {
+            "id": "com2",
+            "name": "Diana Miller",
+            "committeeRole": "Secretary",
+            "apartments": ["Unit 405"]
+        },
+        {
+            "id": "com3",
+            "name": "John Smith",
+            "committeeRole": "Member",
+            "apartments": ["Unit 202", "Unit 203"]
+        },
+        {
+            "id": "com4",
+            "name": "Jane Doe",
+            "committeeRole": "Member",
+            "apartments": ["Unit 301"]
+        }
+    ]
+}

@@ -1,0 +1,693 @@
+
+{
+  "Sidebar": {
+    "dashboard": "ড্যাশবোর্ড",
+    "registry": "রেজিস্ট্রি",
+    "apartments": "অ্যাপার্টমেন্ট",
+    "ledger": "খাতা",
+    "settings": "সেটিংস",
+    "categories": "ক্যাটাগরি",
+    "issues": "সমস্যা",
+    "committee": "কমিটি",
+    "staff": "কর্মী",
+    "reports": "রিপোর্ট",
+    "committee_role": "কমিটির ভূমিকা",
+    "committee_type": "কমিটির ধরন",
+    "logout": "প্রস্থান"
+  },
+  "Header": {
+    "dashboard": "ড্যাশবোর্ড",
+    "registry": "মালিক ও ভাড়াটে",
+    "apartments": "অ্যাপার্টমেন্ট",
+    "ledger": "আর্থিক খাতা",
+    "settings": "সেটিংস",
+    "categories": " রক্ষণাবেক্ষণ ক্যাটাগরি",
+    "issues": "সমস্যা",
+    "committee": "কমিটি",
+    "staff": "কর্মী",
+    "reports": "রিপোর্ট",
+    "committee_role": "কমিটির ভূমিকা",
+    "committee_type": "কমিটির ধরন",
+    "language": "ভাষা",
+    "english": "English",
+    "bengali": "বাংলা"
+  },
+  "Apartments": {
+    "page": {
+      "title": "অ্যাপার্টমেন্ট",
+      "description": "সম্পত্তির সমস্ত অ্যাপার্টমেন্ট পরিচালনা করুন।",
+      "add_apartment": "অ্যাপার্টমেন্ট যোগ করুন",
+      "table_header_name": "অ্যাপার্টমেন্টের নাম",
+      "table_header_floor": "তলা",
+      "table_header_size": "আকার (বর্গফুট)",
+      "table_header_actions": "কার্যকলাপ",
+      "menu_open": "মেনু খুলুন",
+      "menu_edit": "সম্পাদনা",
+      "menu_delete": "মুছে ফেলুন",
+      "delete_dialog_title": "আপনি কি নিশ্চিত?",
+      "delete_dialog_description": "এই কাজটি ফিরিয়ে আনা যাবে না। এটি স্থায়ীভাবে অ্যাপার্টমেন্ট \"{name}\" মুছে ফেলবে।"
+    },
+    "form": {
+      "edit_title": "অ্যাপার্টমেন্ট সম্পাদনা করুন",
+      "add_title": "নতুন অ্যাপার্টমেন্ট যোগ করুন",
+      "edit_description": "বিদ্যমান অ্যাপার্টমেন্টের বিবরণ আপডেট করুন।",
+      "add_description": "একটি নতুন অ্যাপার্টমেন্ট যোগ করতে বিবরণ পূরণ করুন।",
+      "name_label": "অ্যাপার্টমেন্টের নাম",
+      "name_placeholder": "যেমন, ইউনিট ১০১",
+      "floor_label": "তলা",
+      "floor_placeholder": "যেমন, ১",
+      "size_label": "আকার (বর্গফুট)",
+      "size_placeholder": "যেমন, ৮৫০",
+      "cancel": "বাতিল",
+      "save": "অ্যাপার্টমেন্ট সংরক্ষণ করুন"
+    },
+    "validation": {
+      "name_required": "অ্যাপার্টমেন্টের নাম আবশ্যক।",
+      "floor_positive": "তলার নম্বর একটি ধনাত্মক সংখ্যা হতে হবে।",
+      "size_positive": "আকার একটি ধনাত্মক সংখ্যা হতে হবে।"
+    },
+    "toast": {
+      "update_success": "অ্যাপার্টমেন্ট সফলভাবে আপডেট করা হয়েছে।",
+      "add_success": "নতুন অ্যাপার্টমেন্ট সফলভাবে যোগ করা হয়েছে।",
+      "delete_success": "অ্যাপার্টমেন্ট \"{name}\" মুছে ফেলা হয়েছে।"
+    },
+    "common": {
+      "success": "সফল"
+    }
+  },
+  "Categories": {
+    "page": {
+      "title": "রক্ষণাবেক্ষণ ক্যাটাগরি",
+      "description": "আপনার আয় এবং ব্যয়ের জন্য ক্যাটাগরি পরিচালনা করুন।",
+      "add_category": "ক্যাটাগরি যোগ করুন",
+      "search_placeholder": "ক্যাটাগরি অনুসন্ধান করুন...",
+      "filter_type_placeholder": "ধরন অনুযায়ী ফিল্টার করুন",
+      "all_types": "সব ধরন",
+      "income": "আয়",
+      "expense": "ব্যয়",
+      "table_header_name": "ক্যাটাগরির নাম",
+      "table_header_type": "ধরন",
+      "table_header_actions": "কার্যকলাপ",
+      "delete_dialog_title": "আপনি কি নিশ্চিত?",
+      "delete_dialog_description": "এই কাজটি ফিরিয়ে আনা যাবে না। এটি স্থায়ীভাবে ক্যাটাগরি \"{name}\" মুছে ফেলবে।"
+    },
+    "edit_page": {
+      "title": "ক্যাটাগরি সম্পাদনা করুন",
+      "description": "{name} এর জন্য বিবরণ আপডেট করুন।"
+    },
+    "new_page": {
+      "title": "নতুন ক্যাটাগরি যোগ করুন",
+      "description": "একটি নতুন রক্ষণাবেক্ষণ ক্যাটাগরি যোগ করতে বিবরণ পূরণ করুন।"
+    },
+    "form": {
+      "name_label": "ক্যাটাগরির নাম",
+      "name_placeholder": "যেমন, প্লাম্বিং",
+      "type_label": "ধরন",
+      "type_placeholder": "एकটি ধরন নির্বাচন করুন",
+      "income": "আয়",
+      "expense": "ব্যয়",
+      "cancel": "বাতিল",
+      "save": "ক্যাটাগরি সংরক্ষণ করুন"
+    },
+    "validation": {
+      "name_required": "নাম আবশ্যক।"
+    },
+    "toast": {
+      "update_success": "ক্যাটাগরি সফলভাবে আপডেট করা হয়েছে।",
+      "add_success": "নতুন ক্যাটাগরি সফলভাবে যোগ করা হয়েছে।",
+      "delete_success": "ক্যাটাগরি \"{name}\" মুছে ফেলা হয়েছে।"
+    },
+    "common": {
+      "success": "সফল"
+    }
+  },
+  "Committee": {
+    "page": {
+      "title": "কমিটি",
+      "description": "সমস্ত কমিটি সদস্যদের একটি তালিকা।",
+      "search_placeholder": "নাম দিয়ে খুঁজুন...",
+      "filter_role_placeholder": "ভূমিকা দ্বারা ফিল্টার করুন",
+      "all_roles": "সকল ভূমিকা",
+      "filter_apartment_placeholder": "অ্যাপার্টমেন্ট দ্বারা ফিল্টার করুন",
+      "all_apartments": "সকল অ্যাপার্টমেন্ট",
+      "table_header_name": "নাম",
+      "table_header_role": "কমিটির ভূমিকা",
+      "table_header_apartments": "অ্যাপার্টমেন্ট"
+    }
+  },
+  "CommitteeRole": {
+    "page": {
+      "title": "কমিটির ভূমিকা",
+      "description": "আপনার সম্পত্তির জন্য কমিটির ভূমিকা পরিচালনা করুন।",
+      "add_role": "কমিটির ভূমিকা যোগ করুন",
+      "search_placeholder": "কমিটির ভূমিকা অনুসন্ধান করুন...",
+      "table_header_name": "নাম",
+      "table_header_actions": "কার্যকলাপ",
+      "delete_dialog_title": "আপনি কি নিশ্চিত?",
+      "delete_dialog_description": "এই কাজটি ফিরিয়ে আনা যাবে না। এটি স্থায়ীভাবে কমিটির ভূমিকা \"{name}\" মুছে ফেলবে।"
+    },
+    "edit_page": {
+      "title": "কমিটির ভূমিকা সম্পাদনা করুন",
+      "description": "{name} এর জন্য নাম আপডেট করুন।"
+    },
+    "new_page": {
+      "title": "নতুন কমিটির ভূমিকা যোগ করুন",
+      "description": "একটি নতুন কমিটির ভূমিকা যোগ করতে নাম পূরণ করুন।"
+    },
+    "form": {
+      "name_label": "নাম",
+      "name_placeholder": "যেমন, সভাপতি",
+      "cancel": "বাতil",
+      "save": "কমিটির ভূমিকা সংরক্ষণ করুন"
+    },
+    "validation": {
+      "name_required": "নাম আবশ্যক।"
+    },
+    "toast": {
+      "update_success": "কমিটির ভূমিকা সফলভাবে আপডেট করা হয়েছে।",
+      "add_success": "নতুন কমিটির ভূমিকা সফলভাবে যোগ করা হয়েছে।",
+      "delete_success": "কমিটির ভূমিকা \"{name}\" মুছে ফেলা হয়েছে।"
+    },
+    "common": {
+      "success": "সফল"
+    }
+  },
+  "CommitteeType": {
+    "page": {
+      "title": "কমিটির ধরন",
+      "description": "আপনার সম্পত্তির জন্য কমিটির ধরন পরিচালনা করুন।",
+      "add_type": "কমিটির ধরন যোগ করুন",
+      "search_placeholder": "কমিটির ধরন অনুসন্ধান করুন...",
+      "table_header_name": "নাম",
+      "table_header_actions": "কার্যকলাপ",
+      "delete_dialog_title": "আপনি কি নিশ্চিত?",
+      "delete_dialog_description": "এই কাজটি ফিরিয়ে আনা যাবে না। এটি স্থায়ীভাবে কমিটির ধরন \"{name}\" মুছে ফেলবে।"
+    },
+    "edit_page": {
+      "title": "কমিটির ধরন সম্পাদনা করুন",
+      "description": "{name} এর জন্য নাম আপডেট করুন।"
+    },
+    "new_page": {
+      "title": "নতুন কমিটির ধরন যোগ করুন",
+      "description": "একটি নতুন কমিটির ধরন যোগ করতে নাম পূরণ করুন।"
+    },
+    "form": {
+      "name_label": "নাম",
+      "name_placeholder": "যেমন, कार्यकारी समिति",
+      "cancel": "বাতিল",
+      "save": "কমিটির ধরন সংরক্ষণ করুন"
+    },
+    "validation": {
+      "name_required": "নাম আবশ্যক।"
+    },
+    "toast": {
+      "update_success": "কমিটির ধরন সফলভাবে আপডেট করা হয়েছে।",
+      "add_success": "নতুন কমিটির ধরন সফলভাবে যোগ করা হয়েছে।",
+      "delete_success": "কমিটির ধরন \"{name}\" মুছে ফেলা হয়েছে।"
+    },
+    "common": {
+      "success": "সফল"
+    }
+  },
+  "Issues": {
+    "page": {
+      "title": "সমস্যা",
+      "description": "সমস্ত রিপোর্ট করা সমস্যা পরিচালনা করুন।",
+      "add_issue": "সমস্যা যোগ করুন",
+      "search_placeholder": "সমস্যা অনুসন্ধান...",
+      "filter_status_placeholder": "অবস্থা অনুযায়ী ফিল্টার করুন",
+      "all_statuses": "সমস্ত অবস্থা",
+      "status_open": "খোলা",
+      "status_in_progress": "চলমান",
+      "status_closed": "বন্ধ",
+      "filter_creator_placeholder": "তৈরির কর্তা অনুযায়ী ফিল্টার করুন",
+      "all_creators": "সমস্ত তৈরির কর্তা",
+      "filter_user_type_placeholder": "ব্যবহারকারীর ধরন অনুযায়ী ফিল্টার করুন",
+      "all_user_types": "সমস্ত ব্যবহারকারীর ধরন",
+      "owner": "মালিক",
+      "tenant": "ভাড়াটিয়া",
+      "filter_apartment_placeholder": "অ্যাপার্টমেন্ট অনুযায়ী ফিল্টার করুন",
+      "all_apartments": "সমস্ত অ্যাপার্টমেন্ট",
+      "pick_date_range": "একটি তারিখ সীমা বাছুন",
+      "clear": "পরিষ্কার",
+      "table_header_issue": "সমস্যা",
+      "table_header_status": "অবস্থা",
+      "table_header_reported_by": "কর্তা",
+      "table_header_user_type": "ব্যবহারকারীর ধরন",
+      "table_header_apartment": "অ্যাপার্টমেন্ট",
+      "table_header_owner": "মালিক",
+      "table_header_reported_at": "রিপোর্টের সময়",
+      "table_header_actions": "কার্যকলাপ",
+      "delete_dialog_title": "আপনি কি নিশ্চিত?",
+      "delete_dialog_description": "এই কাজটি ফিরিয়ে আনা যাবে না। এটি স্থায়ীভাবে समस्या \"{name}\" মুছে ফেলবে।"
+    },
+    "edit_page": {
+      "title": "সমস্যা সম্পাদনা করুন",
+      "description": "এই সমস্যার জন্য বিবরণ আপডেট করুন।"
+    },
+    "new_page": {
+      "title": "নতুন সমস্যা তৈরি করুন",
+      "description": "একটি নতুন সমস্যা রিপোর্ট করতে বিবরণ পূরণ করুন।"
+    },
+    "form": {
+      "name_label": "সমস্যার নাম",
+      "name_placeholder": "যেমন, ছিদ্রযুক্ত কল",
+      "description_label": "বিবরণ",
+      "description_placeholder": "সমস্যার একটি বিস্তারিত বিবরণ দিন।",
+      "status_label": "অবস্থা",
+      "status_placeholder": "একটি অবস্থা নির্বাচন করুন",
+      "status_open": "খোলা",
+      "status_in_progress": "চলমান",
+      "status_closed": "বন্ধ",
+      "created_by_label": "সমস্যা তৈরি করেছেন",
+      "created_by_placeholder": "একজন ব্যক্তিকে নির্বাচন করুন",
+      "cancel": "বাতিল",
+      "save": "সমস্যা সংরক্ষণ করুন"
+    },
+    "validation": {
+      "name_required": "সমস্যার নাম আবশ্যক।",
+      "description_required": "বিবরণ আবশ্যক।",
+      "created_by_required": "দয়া করে সমস্যা কে তৈরি করেছে তা নির্বাচন করুন।"
+    },
+    "toast": {
+      "update_success": "সমস্যা সফলভাবে আপডেট করা হয়েছে।",
+      "add_success": "নতুন समस्या সফলভাবে তৈরি করা হয়েছে।",
+      "delete_success": "সমস্যা \"{name}\" মুছে ফেলা হয়েছে।"
+    },
+    "common": {
+      "success": "সফল",
+      "continue": "চালিয়ে যান",
+      "cancel": "বাতিল"
+    }
+  },
+  "Ledger": {
+    "page": {
+      "tab_income": "আয়",
+      "tab_expense": "ব্যয়",
+      "add_transaction": "লেনদেন যোগ করুন",
+      "search_placeholder": "লেনদেন অনুসন্ধান করুন...",
+      "filter_category_placeholder": "ক্যাটাগরি অনুযায়ী ফিল্টার করুন",
+      "all_categories": "সমস্ত ক্যাটাগরি",
+      "pick_date_range": "একটি তারিখ সীমা বাছুন",
+      "clear": "পরিষ্কার",
+      "income_title": "আয়",
+      "income_description": "সমস্ত রক্ষণাবেক্ষণ-সম্পর্কিত আয়ের একটি রেকর্ড।",
+      "expense_title": "ব্যয়",
+      "expense_description": "সমস্ত রক্ষণাবেক্ষণ-সম্পর্কিত ব্যয়ের একটি রেকর্ড।",
+      "table_header_description": "বিবরণ",
+      "table_header_category": "ক্যাটাগরি",
+      "table_header_date": "তারিখ",
+      "table_header_amount": "পরিমাণ",
+      "table_header_actions": "কার্যকলাপ",
+      "delete_dialog_title": "আপনি কি নিশ্চিত?",
+      "delete_dialog_description": "এই কাজটি ফিরিয়ে আনা যাবে না। এটি স্থায়ীভাবে লেনদেন \"{description}\" মুছে ফেলবে।"
+    },
+    "edit_page": {
+      "title": "লেনদেন সম্পাদনা করুন",
+      "description": "এই লেনদেনের জন্য বিবরণ আপডেট করুন।"
+    },
+    "new_page": {
+      "title": "নতুন লেনদেন যোগ করুন",
+      "description": "একটি নতুন লেনদেন যোগ করতে বিবরণ পূরণ করুন।"
+    },
+    "form": {
+      "description_label": "বিবরণ",
+      "description_placeholder": "যেমন, मासिक ভাড়া",
+      "amount_label": "পরিমাণ",
+      "amount_placeholder": "যেমন, ১২০০",
+      "date_label": "তারিখ",
+      "pick_date": "একটি তারিখ বাছুন",
+      "type_label": "ধরন",
+      "type_placeholder": "ধরন নির্বাচন করুন",
+      "income": "আয়",
+      "expense": "ব্যয়",
+      "category_label": "ক্যাটাগরি",
+      "category_placeholder": "ক্যাটাগরি নির্বাচন করুন",
+      "cancel": "বাতিল",
+      "save": "লেনদেন সংরক্ষণ করুন"
+    },
+    "validation": {
+      "description_required": "বিবরণ আবশ্যক।",
+      "amount_positive": "পরিমাণ ধনাত্মক হতে হবে।",
+      "date_required": "একটি তারিখ আবশ্যক।",
+      "category_required": "ক্যাটাগরি আবশ্যক।"
+    },
+    "toast": {
+      "update_success": "লেনদেন সফলভাবে আপডেট করা হয়েছে।",
+      "add_success": "নতুন লেনদেন সফলভাবে যোগ করা হয়েছে।",
+      "delete_success": "লেনদেন \"{description}\" মুছে ফেলা হয়েছে।"
+    },
+    "suggestions": {
+      "loading": "লোড হচ্ছে...",
+      "no_results": "কোনো পরামর্শ পাওয়া যায়নি।"
+    },
+    "common": {
+      "success": "সফল"
+    }
+  },
+  "Dashboard": {
+    "page": {
+      "revenue_title": "মোট আয়",
+      "revenue_description": "সর্বকালের আয়",
+      "expenses_title": "মোট ব্যয়",
+      "expenses_description": "সর্বকালের ব্যয়",
+      "profit_title": "নীট লাভ",
+      "profit_description": "সর্বকালের লাভ",
+      "tenants_title": "সক্রিয় ভাড়াটিয়া",
+      "tenants_description": "বর্তমানে বসবাসকারী",
+      "chart_title": "আয় বনাম ব্যয় ওভারভিউ",
+      "chart_description": "শেষ ৬ মাসের পারফরম্যান্স।",
+      "recent_transactions_title": "সাম্প্রতিক লেনদেন",
+      "recent_transactions_description": "সবচেয়ে সাম্প্রতিক আয় এবং ব্যয়ের একটি লগ।",
+      "table_header_description": "বিবরণ",
+      "table_header_category": "ক্যাটাগরি",
+      "table_header_amount": "পরিমাণ"
+    }
+  },
+  "Registry": {
+    "page": {
+      "title": "মালিক ও ভাড়াটে",
+      "description": "সমস্ত সম্পত্তি মালিক এবং ভাড়াটেদের পরিচালনা করুন।",
+      "add_person": "ব্যক্তি যোগ করুন",
+      "table_header_name": "নাম",
+      "table_header_type": "ধরন",
+      "table_header_property": "সম্পত্তি",
+      "table_header_committee_role": "কমিটির ভূমিকা",
+      "table_header_status": "অবস্থা",
+      "table_header_contact": "যোগাযোগ",
+      "table_header_actions": "কার্যকলাপ",
+      "status_active": "সক্রিয়",
+      "status_inactive": "নিষ্ক্রিয়",
+      "not_applicable": "প্রযোজ্য নয়"
+    },
+    "edit_page": {
+      "title": "ব্যক্তি সম্পাদনা করুন",
+      "description": "{name} এর জন্য বিবরণ আপডেট করুন।"
+    },
+    "new_page": {
+      "title": "নতুন ব্যক্তি যোগ করুন",
+      "description": "একটি নতুন মালিক বা ভাড়াটে যোগ করতে বিবরণ পূরণ করুন।"
+    },
+    "form": {
+      "name_label": "পুরো নাম",
+      "name_placeholder": "যেমন, জন ডো",
+      "type_label": "ধরন",
+      "type_placeholder": "একটি ধরন নির্বাচন করুন",
+      "owner": "মালিক",
+      "tenant": "ভাড়াটিয়া",
+      "status_label": "অবস্থা",
+      "status_placeholder": "একটি অবস্থা নির্বাচন করুন",
+      "status_active": "সক্রিয়",
+      "status_inactive": "নিষ্ক্রিয়",
+      "apartment_label": "অ্যাপার্টমেন্ট",
+      "apartment_placeholder": "একটি অ্যাপার্টমেন্ট নির্বাচন করুন",
+      "phone1_label": "ফোন ১",
+      "phone1_placeholder": "प्राथमिक ফোন নম্বর",
+      "phone2_label": "ফোন ২ (ঐচ্ছিক)",
+      "phone2_placeholder": "মাধ্যমিক ফোন নম্বর",
+      "email_label": "যোগাযোগের ইমেল",
+      "email_placeholder": "যেমন, john.doe@example.com",
+      "nid_label": "এনআইডি",
+      "nid_placeholder": "জাতীয় পরিচয়পত্র নম্বর",
+      "committee_role_label": "কমিটির ভূমিকা",
+      "committee_role_placeholder": "একটি কমিটির ভূমিকা নির্বাচন করুন",
+      "committee_role_none": "কোনোটিই নয়",
+      "cancel": "বাতিল",
+      "save": "ব্যক্তি সংরক্ষণ করুন"
+    },
+    "validation": {
+      "name_required": "নাম আবশ্যক।",
+      "apartment_required": "অ্যাপার্টমেন্ট আবশ্যক।",
+      "email_invalid": "অবৈধ ইমেল ঠিকানা।",
+      "phone_required": "ফোন নম্বর আবশ্যক।",
+      "nid_required_for_tenant": "ভাড়াটেদের জন্য এনআইডি আবশ্যক।"
+    },
+    "toast": {
+      "update_success": "ব্যক্তি সফলভাবে আপডেট করা হয়েছে।",
+      "add_success": "নতুন ব্যক্তি সফলভাবে যোগ করা হয়েছে।"
+    },
+    "common": {
+      "success": "সফল"
+    }
+  },
+  "Reports": {
+    "page": {
+      "title": "আর্থিক রিপোর্ট",
+      "description": "বিস্তারিত রিপোর্ট সহ আপনার আয় এবং ব্যয় বিশ্লেষণ করুন।",
+      "select_preset": "একটি প্রিসেট নির্বাচন করুন",
+      "this_week": "এই সপ্তাহ",
+      "this_month": "এই মাস",
+      "last_month": "গত মাস",
+      "this_year": "এই বছর",
+      "pick_date_range": "একটি তারিখ সীমা বাছুন",
+      "clear": "পরিষ্কার",
+      "pie_income_title": "বিভাগ অনুসারে আয়",
+      "pie_expense_title": "বিভাগ অনুসারে ব্যয়",
+      "bar_chart_title": "আয় বনাম ব্যয়",
+      "bar_chart_description": "আয় এবং ব্যয় ডেটার বার চার্ট।",
+      "bar_chart_date_range_default": "শেষ ১২ মাস",
+      "download_csv": "CSV ডাউনলোড করুন",
+      "download_pdf": "PDF ডাউনলোড করুন",
+      "table_header_month": "মাস",
+      "table_header_income": "আয়",
+      "table_header_expense": "ব্যয়",
+      "table_footer_total": "মোট",
+      "no_data": "নির্বাচিত সময়ের জন্য কোনো ডেটা নেই।",
+      "transaction_history_title": "লেনদেনের ইতিহাস",
+      "transaction_history_description": "নির্বাচিত তারিখ সীমার মধ্যে সমস্ত লেনদেনের একটি বিস্তারিত লগ।"
+    },
+    "history_table": {
+      "header_date": "তারিখ",
+      "header_description": "বিবরণ",
+      "header_category": "ক্যাটাগরি",
+      "header_type": "ধরন",
+      "header_amount": "পরিমাণ",
+      "type_income": "আয়",
+      "type_expense": "ব্যয়"
+    },
+    "pie_chart": {
+      "description": "মোট: ${total}",
+      "table_header_category": "বিভাগ",
+      "table_header_amount": "পরিমাণ",
+      "table_header_percentage": "শতাংশ"
+    },
+    "pdf": {
+      "report_title": "আয় বনাম ব্যয় রিপোর্ট",
+      "transaction_history_title": "লেনদেন ইতিহাস রিপোর্ট",
+      "date_range": "তারিখ সীমা: {dateStr}"
+    }
+  },
+  "Settings": {
+    "page": {
+      "title": "সেটিংস",
+      "description": "অ্যাপ্লিকেশন সেটিংস এবং কনফিগারেশন পরিচালনা করুন।",
+      "property_details_title": "সম্পত্তির বিবরণ",
+      "property_details_description": "সম্পত্তির ঠিকানা এবং অন্যান্য বিবরণ আপডেট করুন।",
+      "appearance_title": "অ্যাপের ধরণ",
+      "appearance_description": "অ্যাপ্লিকেশনটির চেহারা এবং অনুভূতি কাস্টমাইজ করুন।"
+    },
+    "form": {
+      "house_name_label": "বাড়ির নাম",
+      "house_name_placeholder": "যেমন, रोज ভিলা",
+      "house_no_label": "বাড়ি নং",
+      "house_no_placeholder": "যেমন, ১২৩/বি",
+      "road_no_label": "রোড নং",
+      "road_no_placeholder": "যেমন, রোড ৫",
+      "post_office_label": "ডাকঘর",
+      "post_office_placeholder": "যেমন, বনানী",
+      "thana_label": "থানা",
+      "thana_placeholder": "যেমন, বনানী",
+      "district_label": "জেলা",
+      "district_placeholder": "একটি জেলা নির্বাচন করুন",
+      "save": "পরিবর্তনগুলি সংরক্ষণ করুন",
+      "district_search_placeholder": "জেলা অনুসন্ধান করুন...",
+      "district_search_empty": "কোনো জেলা পাওয়া যায়নি।"
+    },
+    "appearance_form": {
+      "language_label": "ভাষা",
+      "language_placeholder": "একটি ভাষা নির্বাচন করুন",
+      "language_english": "ইংরেজি",
+      "language_bengali": "বাংলা",
+      "save": "পরিবর্তনগুলি সংরক্ষণ করুন",
+      "toast": {
+        "save_success_title": "সেটিংস সংরক্ষিত",
+        "save_success_description": "অ্যাপের ধরণ সফলভাবে আপডেট করা হয়েছে।"
+      }
+    },
+    "validation": {
+      "house_name_required": "বাড়ির নাম আবশ্যক।",
+      "house_no_required": "বাড়ি নং আবশ্যক।",
+      "road_no_required": "রোড নং আবশ্যক।",
+      "post_office_required": "ডাকঘর আবশ্যক।",
+      "thana_required": "থানা আবশ্যক।",
+      "district_required": "জেলা আবশ্যক।"
+    },
+    "toast": {
+      "save_success_title": "সেটিংস সংরক্ষিত",
+      "save_success_description": "সম্পত্তির বিবরণ সফলভাবে আপডেট করা হয়েছে।"
+    }
+  },
+  "Staff": {
+    "page": {
+      "title": "কর্মী",
+      "description": "সমস্ত কর্মীদের পরিচালনা করুন।",
+      "add_staff": "কর্মী যোগ করুন",
+      "search_placeholder": "নাম, ফোন ইত্যাদি দিয়ে অনুসন্ধান করুন...",
+      "filter_status_placeholder": "অবস্থা দ্বারা ফিল্টার করুন",
+      "all_statuses": "সমস্ত অবস্থা",
+      "active": "সক্রিয়",
+      "inactive": "নিষ্ক্রিয়",
+      "filter_type_placeholder": "ধরন দ্বারা ফিল্টার করুন",
+      "all_types": "সমস্ত ধরন",
+      "manager": "ম্যানেজার",
+      "guard": "প্রহরী",
+      "housekeeper": "গৃহকর্মী",
+      "driver": "ড্রাইভার",
+      "sweeper": "সুইপার",
+      "others": "অন্যান্য",
+      "filter_district_placeholder": "জেলা দ্বারা ফিল্টার করুন",
+      "all_districts": "সমস্ত জেলা",
+      "table_header_name": "নাম",
+      "table_header_phone": "ফোন",
+      "table_header_type": "ধরন",
+      "table_header_status": "অবস্থা",
+      "table_header_apartment": "অ্যাপার্টমেন্ট",
+      "table_header_home_district": "নিজ জেলা",
+      "table_header_actions": "কার্যকলাপ",
+      "delete_dialog_title": "আপনি কি নিশ্চিত?",
+      "delete_dialog_description": "এই কাজটি ফিরিয়ে আনা যাবে না। এটি স্থায়ীভাবে কর্মী \"{name}\" মুছে ফেলবে।"
+    },
+    "edit_page": {
+      "title": "কর্মী সম্পাদনা করুন",
+      "description": "{name} এর জন্য বিবরণ আপডেট করুন।"
+    },
+    "new_page": {
+      "title": "নতুন কর্মী যোগ করুন",
+      "description": "একটি নতুন কর্মী যোগ করতে বিবরণ পূরণ করুন।"
+    },
+    "form": {
+      "full_name_label": "পুরো নাম",
+      "full_name_placeholder": "যেমন, জন ডো",
+      "address_label": "ঠিকানা",
+      "house_no_label": "বাড়ি নং",
+      "house_no_placeholder": "যেমন, १२३",
+      "road_no_label": "রোড নং",
+      "road_no_placeholder": "যেমন, ৪/এ",
+      "post_office_label": "ডাকঘর",
+      "post_office_placeholder": "যেমন, গুলশান",
+      "thana_label": "থানা",
+      "thana_placeholder": "যেমন, গুলশান",
+      "district_label": "জেলা",
+      "district_placeholder": "একটি জেলা নির্বাচন করুন",
+      "nid_label": "এনআইডি",
+      "nid_placeholder": "জাতীয় পরিচয়পত্র নম্বর",
+      "type_label": "ধরন",
+      "type_placeholder": "কর্মীর ধরন নির্বাচন করুন",
+      "guard": "প্রহরী",
+      "manager": "ম্যানেজার",
+      "housekeeper": "গৃহকর্মী",
+      "driver": "ড্রাইভার",
+      "sweeper": "সুইপার",
+      "others": "অন্যান্য",
+      "phone1_label": "ফোন ১",
+      "phone1_placeholder": "प्राथमिक ফোন নম্বর",
+      "phone2_label": "ফোন ২ (ঐচ্ছিক)",
+      "phone2_placeholder": "মাধ্যমিক फोन নম্বর",
+      "status_label": "অবস্থা",
+      "status_placeholder": "একটি অবস্থা নির্বাচন করুন",
+      "status_active": "সক্রিয়",
+      "status_inactive": "নিষ্ক্রিয়",
+      "apartment_label": "অ্যাপার্টমেন্ট (ঐচ্ছিক)",
+      "apartment_placeholder": "একটি অ্যাপার্টমেন্ট বরাদ্দ করুন",
+      "apartment_none": "কোনোটিই নয়",
+      "is_present_label": "বর্তমানে कार्यरत",
+      "is_present_description": "এই কর্মী কি বর্তমানে कार्यरत আছেন?",
+      "join_date_label": "যোগদানের তারিখ",
+      "leave_date_label": "ত্যাগের তারিখ",
+      "pick_date": "একটি তারিখ বাছুন",
+      "cancel": "বাতিল",
+      "save": "কর্মী সংরক্ষণ করুন"
+    },
+    "validation": {
+      "full_name_required": "পুরো নাম আবশ্যক।",
+      "house_no_required": "বাড়ি নং আবশ্যক।",
+      "road_no_required": "রোড নং আবশ্যক।",
+      "post_office_required": "ডাকঘর আবশ্যক।",
+      "thana_required": "থানা আবশ্যক।",
+      "district_required": "জেলা আবশ্যক।",
+      "nid_required": "একটি বৈধ এনআইডি আবশ্যক।",
+      "phone1_required": "प्राथमिक ফোন নম্বর আবশ্যক।",
+      "join_date_required": "যোগদানের তারিখ আবশ্যক।",
+      "leave_date_required": "কর্মী বর্তমানে कार्यरत না থাকলে ত্যাগের তারিখ আবশ্যক।"
+    },
+    "toast": {
+      "update_success": "কর্মী সফলভাবে আপডেট করা হয়েছে।",
+      "add_success": "নতুন কর্মী সফলভাবে যোগ করা হয়েছে।",
+      "delete_success": "কর্মী \"{name}\" মুছে ফেলা হয়েছে।"
+    },
+    "common": {
+      "success": "সফল",
+      "not_applicable": "প্রযোজ্য নয়"
+    }
+  },
+  "Common": {
+    "edit": "সম্পাদনা",
+    "delete": "মুছে ফেলুন",
+    "cancel": "বাতিল",
+    "continue": "চালিয়ে যান",
+    "open_menu": "মেনু খুলুন",
+    "success": "সफल",
+    "na": "প্র/ন"
+  },
+  "Login": {
+    "page": {
+      "title": "PropTracker",
+      "description": "চালিয়ে যেতে আপনার অ্যাকাউন্টে সাইন ইন করুন।",
+      "phone_label": "ফোন নম্বর",
+      "phone_placeholder": "আপনার ফোন নম্বর লিখুন",
+      "password_label": "পাসওয়ার্ড",
+      "password_placeholder": "আপনার পাসওয়ার্ড লিখুন",
+      "submit_button": "সাইন ইন",
+      "submit_button_loading": "সাইন ইন করা হচ্ছে...",
+      "register_prompt": "অ্যাকাউন্ট নেই?",
+      "register_link": "নিবন্ধন করুন"
+    },
+    "validation": {
+      "phone_required": "ফোন নম্বর আবশ্যক।",
+      "password_required": "পাসওয়ার্ড আবশ্যক।"
+    },
+    "toast": {
+      "success_title": "লগইন সফল",
+      "success_description": "আবার স্বাগতম!"
+    }
+  },
+  "Register": {
+    "page": {
+      "title": "একটি অ্যাকাউন্ট তৈরি করুন",
+      "description": "নিবন্ধন করতে নীচের বিবরণ পূরণ করুন।",
+      "phone_label": "ফোন নম্বর",
+      "phone_placeholder": "আপনার फोन নম্বর লিখুন",
+      "password_label": "পাসওয়ার্ড",
+      "password_placeholder": "আপনার পাসওয়ার্ড লিখুন",
+      "confirm_password_label": "পাসওয়ার্ড নিশ্চিত করুন",
+      "confirm_password_placeholder": "আপনার পাসওয়ার্ড নিশ্চিত করুন",
+      "role_label": "ভূমিকা",
+      "role_placeholder": "একটি ভূমিকা নির্বাচন করুন",
+      "role_president": "সভাপতি",
+      "role_secretary": "সচিব",
+      "submit_button": "অ্যাকাউন্ট তৈরি করুন",
+      "submit_button_loading": "অ্যাকাউন্ট তৈরি করা হচ্ছে...",
+      "login_prompt": "ইতিমধ্যে একটি অ্যাকাউন্ট আছে?",
+      "login_link": "সাইন ইন করুন"
+    },
+    "validation": {
+      "phone_required": "ফোন নম্বর আবশ্যক।",
+      "password_required": "পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।",
+      "passwords_dont_match": "পাসওয়ার্ড মিলছে না।"
+    },
+    "toast": {
+      "success_title": "নিবন্ধন सफल",
+      "success_description": "আপনি এখন আপনার নতুন অ্যাকাউন্ট দিয়ে সাইন ইন করতে পারেন।"
+    }
+  }
+}

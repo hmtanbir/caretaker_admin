@@ -1,0 +1,693 @@
+
+{
+  "Sidebar": {
+    "dashboard": "Dashboard",
+    "registry": "Registry",
+    "apartments": "Apartments",
+    "ledger": "Ledger",
+    "settings": "Settings",
+    "categories": "Categories",
+    "issues": "Issues",
+    "committee": "Committee",
+    "staff": "Staff",
+    "reports": "Reports",
+    "committee_role": "Committee Role",
+    "committee_type": "Committee Type",
+    "logout": "Logout"
+  },
+  "Header": {
+    "dashboard": "Dashboard",
+    "registry": "Owners & Tenants",
+    "apartments": "Apartments",
+    "ledger": "Financial Ledger",
+    "settings": "Settings",
+    "categories": "Maintenance Categories",
+    "issues": "Issues",
+    "committee": "Committee",
+    "staff": "Staff",
+    "reports": "Reports",
+    "committee_role": "Committee Role",
+    "committee_type": "Committee Type",
+    "language": "Language",
+    "english": "English",
+    "bengali": "বাংলা"
+  },
+  "Apartments": {
+    "page": {
+      "title": "Apartments",
+      "description": "Manage all apartments in the property.",
+      "add_apartment": "Add Apartment",
+      "table_header_name": "Apartment Name",
+      "table_header_floor": "Floor",
+      "table_header_size": "Size (sqft)",
+      "table_header_actions": "Actions",
+      "menu_open": "Open menu",
+      "menu_edit": "Edit",
+      "menu_delete": "Delete",
+      "delete_dialog_title": "Are you absolutely sure?",
+      "delete_dialog_description": "This action cannot be undone. This will permanently delete the apartment \"{name}\"."
+    },
+    "form": {
+      "edit_title": "Edit Apartment",
+      "add_title": "Add New Apartment",
+      "edit_description": "Update the details of the existing apartment.",
+      "add_description": "Fill in the details to add a new apartment.",
+      "name_label": "Apartment Name",
+      "name_placeholder": "e.g., Unit 101",
+      "floor_label": "Floor",
+      "floor_placeholder": "e.g., 1",
+      "size_label": "Size (sqft)",
+      "size_placeholder": "e.g., 850",
+      "cancel": "Cancel",
+      "save": "Save Apartment"
+    },
+    "validation": {
+      "name_required": "Apartment name is required.",
+      "floor_positive": "Floor number must be a positive number.",
+      "size_positive": "Size must be a positive number."
+    },
+    "toast": {
+      "update_success": "The apartment has been updated successfully.",
+      "add_success": "The new apartment has been added successfully.",
+      "delete_success": "Apartment \"{name}\" has been deleted."
+    },
+    "common": {
+      "success": "Success"
+    }
+  },
+  "Categories": {
+    "page": {
+      "title": "Maintenance Categories",
+      "description": "Manage categories for your income and expenses.",
+      "add_category": "Add Category",
+      "search_placeholder": "Search categories...",
+      "filter_type_placeholder": "Filter by type",
+      "all_types": "All Types",
+      "income": "Income",
+      "expense": "Expense",
+      "table_header_name": "Category Name",
+      "table_header_type": "Type",
+      "table_header_actions": "Actions",
+      "delete_dialog_title": "Are you absolutely sure?",
+      "delete_dialog_description": "This action cannot be undone. This will permanently delete the category \"{name}\"."
+    },
+    "edit_page": {
+      "title": "Edit Category",
+      "description": "Update the details for {name}."
+    },
+    "new_page": {
+      "title": "Add New Category",
+      "description": "Fill in the details to add a new maintenance category."
+    },
+    "form": {
+      "name_label": "Category Name",
+      "name_placeholder": "e.g., Plumbing",
+      "type_label": "Type",
+      "type_placeholder": "Select a type",
+      "income": "Income",
+      "expense": "Expense",
+      "cancel": "Cancel",
+      "save": "Save Category"
+    },
+    "validation": {
+      "name_required": "Name is required"
+    },
+    "toast": {
+      "update_success": "The category has been updated successfully.",
+      "add_success": "The new category has been added successfully.",
+      "delete_success": "Category \"{name}\" has been deleted."
+    },
+    "common": {
+      "success": "Success"
+    }
+  },
+  "Committee": {
+    "page": {
+      "title": "Committee",
+      "description": "A list of all committee members.",
+      "search_placeholder": "Search by name...",
+      "filter_role_placeholder": "Filter by role",
+      "all_roles": "All Roles",
+      "filter_apartment_placeholder": "Filter by apartment",
+      "all_apartments": "All Apartments",
+      "table_header_name": "Name",
+      "table_header_role": "Committee Role",
+      "table_header_apartments": "Apartments"
+    }
+  },
+  "CommitteeRole": {
+    "page": {
+      "title": "Committee Roles",
+      "description": "Manage the roles of committees for your property.",
+      "add_role": "Add Committee Role",
+      "search_placeholder": "Search committee roles...",
+      "table_header_name": "Name",
+      "table_header_actions": "Actions",
+      "delete_dialog_title": "Are you absolutely sure?",
+      "delete_dialog_description": "This action cannot be undone. This will permanently delete the committee role \"{name}\"."
+    },
+    "edit_page": {
+      "title": "Edit Committee Role",
+      "description": "Update the name for {name}."
+    },
+    "new_page": {
+      "title": "Add New Committee Role",
+      "description": "Fill in the name to add a new committee role."
+    },
+    "form": {
+      "name_label": "Name",
+      "name_placeholder": "e.g., President",
+      "cancel": "Cancel",
+      "save": "Save Committee Role"
+    },
+    "validation": {
+      "name_required": "Name is required."
+    },
+    "toast": {
+      "update_success": "The committee role has been updated successfully.",
+      "add_success": "The new committee role has been added successfully.",
+      "delete_success": "Committee Role \"{name}\" has been deleted."
+    },
+    "common": {
+      "success": "Success"
+    }
+  },
+  "CommitteeType": {
+    "page": {
+      "title": "Committee Types",
+      "description": "Manage the types of committees for your property.",
+      "add_type": "Add Committee Type",
+      "search_placeholder": "Search committee types...",
+      "table_header_name": "Name",
+      "table_header_actions": "Actions",
+      "delete_dialog_title": "Are you absolutely sure?",
+      "delete_dialog_description": "This action cannot be undone. This will permanently delete the committee type \"{name}\"."
+    },
+    "edit_page": {
+      "title": "Edit Committee Type",
+      "description": "Update the name for {name}."
+    },
+    "new_page": {
+      "title": "Add New Committee Type",
+      "description": "Fill in the name to add a new committee type."
+    },
+    "form": {
+      "name_label": "Name",
+      "name_placeholder": "e.g., Executive Committee",
+      "cancel": "Cancel",
+      "save": "Save Committee Type"
+    },
+    "validation": {
+      "name_required": "Name is required."
+    },
+    "toast": {
+      "update_success": "The committee type has been updated successfully.",
+      "add_success": "The new committee type has been added successfully.",
+      "delete_success": "Committee Type \"{name}\" has been deleted."
+    },
+    "common": {
+      "success": "Success"
+    }
+  },
+  "Issues": {
+    "page": {
+      "title": "Issues",
+      "description": "Manage all reported issues.",
+      "add_issue": "Add Issue",
+      "search_placeholder": "Search issues...",
+      "filter_status_placeholder": "Filter by status",
+      "all_statuses": "All Statuses",
+      "status_open": "Open",
+      "status_in_progress": "In Progress",
+      "status_closed": "Closed",
+      "filter_creator_placeholder": "Filter by creator",
+      "all_creators": "All Creators",
+      "filter_user_type_placeholder": "Filter by user type",
+      "all_user_types": "All User Types",
+      "owner": "Owner",
+      "tenant": "Tenant",
+      "filter_apartment_placeholder": "Filter by apartment",
+      "all_apartments": "All Apartments",
+      "pick_date_range": "Pick a date range",
+      "clear": "Clear",
+      "table_header_issue": "Issue",
+      "table_header_status": "Status",
+      "table_header_reported_by": "Reported By",
+      "table_header_user_type": "User Type",
+      "table_header_apartment": "Apartment",
+      "table_header_owner": "Owner",
+      "table_header_reported_at": "Reported At",
+      "table_header_actions": "Actions",
+      "delete_dialog_title": "Are you absolutely sure?",
+      "delete_dialog_description": "This action cannot be undone. This will permanently delete the issue \"{name}\"."
+    },
+    "edit_page": {
+      "title": "Edit Issue",
+      "description": "Update the details for this issue."
+    },
+    "new_page": {
+      "title": "Create New Issue",
+      "description": "Fill in the details to report a new issue."
+    },
+    "form": {
+      "name_label": "Issue Name",
+      "name_placeholder": "e.g., Leaky Faucet",
+      "description_label": "Description",
+      "description_placeholder": "Provide a detailed description of the issue.",
+      "status_label": "Status",
+      "status_placeholder": "Select a status",
+      "status_open": "Open",
+      "status_in_progress": "In Progress",
+      "status_closed": "Closed",
+      "created_by_label": "Issue Created By",
+      "created_by_placeholder": "Select a person",
+      "cancel": "Cancel",
+      "save": "Save Issue"
+    },
+    "validation": {
+      "name_required": "Issue name is required.",
+      "description_required": "Description is required.",
+      "created_by_required": "Please select who created the issue."
+    },
+    "toast": {
+      "update_success": "The issue has been updated successfully.",
+      "add_success": "The new issue has been created successfully.",
+      "delete_success": "Issue \"{name}\" has been deleted."
+    },
+    "common": {
+      "success": "Success",
+      "continue": "Continue",
+      "cancel": "Cancel"
+    }
+  },
+  "Ledger": {
+    "page": {
+      "tab_income": "Income",
+      "tab_expense": "Expenses",
+      "add_transaction": "Add Transaction",
+      "search_placeholder": "Search transactions...",
+      "filter_category_placeholder": "Filter by category",
+      "all_categories": "All Categories",
+      "pick_date_range": "Pick a date range",
+      "clear": "Clear",
+      "income_title": "Income",
+      "income_description": "A record of all maintenance-related income.",
+      "expense_title": "Expenses",
+      "expense_description": "A record of all maintenance-related expenses.",
+      "table_header_description": "Description",
+      "table_header_category": "Category",
+      "table_header_date": "Date",
+      "table_header_amount": "Amount",
+      "table_header_actions": "Actions",
+      "delete_dialog_title": "Are you absolutely sure?",
+      "delete_dialog_description": "This action cannot be undone. This will permanently delete the transaction \"{description}\"."
+    },
+    "edit_page": {
+      "title": "Edit Transaction",
+      "description": "Update the details for this transaction."
+    },
+    "new_page": {
+      "title": "Add New Transaction",
+      "description": "Fill in the details to add a new transaction."
+    },
+    "form": {
+      "description_label": "Description",
+      "description_placeholder": "e.g., Monthly Rent",
+      "amount_label": "Amount",
+      "amount_placeholder": "e.g., 1200",
+      "date_label": "Date",
+      "pick_date": "Pick a date",
+      "type_label": "Type",
+      "type_placeholder": "Select type",
+      "income": "Income",
+      "expense": "Expense",
+      "category_label": "Category",
+      "category_placeholder": "Select category",
+      "cancel": "Cancel",
+      "save": "Save Transaction"
+    },
+    "validation": {
+      "description_required": "Description is required.",
+      "amount_positive": "Amount must be positive.",
+      "date_required": "A date is required.",
+      "category_required": "Category is required."
+    },
+    "toast": {
+      "update_success": "The transaction has been updated successfully.",
+      "add_success": "The new transaction has been added successfully.",
+      "delete_success": "Transaction \"{description}\" has been deleted."
+    },
+    "suggestions": {
+      "loading": "Loading...",
+      "no_results": "No suggestions found."
+    },
+    "common": {
+      "success": "Success"
+    }
+  },
+  "Dashboard": {
+    "page": {
+      "revenue_title": "Total Revenue",
+      "revenue_description": "All time income",
+      "expenses_title": "Total Expenses",
+      "expenses_description": "All time expenses",
+      "profit_title": "Net Profit",
+      "profit_description": "All time profit",
+      "tenants_title": "Active Tenants",
+      "tenants_description": "Currently residing",
+      "chart_title": "Income vs. Expense Overview",
+      "chart_description": "Last 6 months performance.",
+      "recent_transactions_title": "Recent Transactions",
+      "recent_transactions_description": "A log of the most recent income and expenses.",
+      "table_header_description": "Description",
+      "table_header_category": "Category",
+      "table_header_amount": "Amount"
+    }
+  },
+  "Registry": {
+    "page": {
+      "title": "Owners & Tenants",
+      "description": "Manage all property owners and tenants.",
+      "add_person": "Add Person",
+      "table_header_name": "Name",
+      "table_header_type": "Type",
+      "table_header_property": "Property",
+      "table_header_committee_role": "Committee Role",
+      "table_header_status": "Status",
+      "table_header_contact": "Contact",
+      "table_header_actions": "Actions",
+      "status_active": "active",
+      "status_inactive": "inactive",
+      "not_applicable": "N/A"
+    },
+    "edit_page": {
+      "title": "Edit Person",
+      "description": "Update the details for {name}."
+    },
+    "new_page": {
+      "title": "Add New Person",
+      "description": "Fill in the details to add a new owner or tenant."
+    },
+    "form": {
+      "name_label": "Full Name",
+      "name_placeholder": "e.g., John Doe",
+      "type_label": "Type",
+      "type_placeholder": "Select a type",
+      "owner": "Owner",
+      "tenant": "Tenant",
+      "status_label": "Status",
+      "status_placeholder": "Select a status",
+      "status_active": "Active",
+      "status_inactive": "Inactive",
+      "apartment_label": "Apartment",
+      "apartment_placeholder": "Select an apartment",
+      "phone1_label": "Phone 1",
+      "phone1_placeholder": "Primary phone number",
+      "phone2_label": "Phone 2 (Optional)",
+      "phone2_placeholder": "Secondary phone number",
+      "email_label": "Contact Email",
+      "email_placeholder": "e.g., john.doe@example.com",
+      "nid_label": "NID",
+      "nid_placeholder": "National ID number",
+      "committee_role_label": "Committee Role",
+      "committee_role_placeholder": "Select a committee role",
+      "committee_role_none": "None",
+      "cancel": "Cancel",
+      "save": "Save Person"
+    },
+    "validation": {
+      "name_required": "Name is required",
+      "apartment_required": "Apartment is required",
+      "email_invalid": "Invalid email address",
+      "phone_required": "Phone number is required",
+      "nid_required_for_tenant": "NID is required for tenants."
+    },
+    "toast": {
+      "update_success": "The person has been updated successfully.",
+      "add_success": "The new person has been added successfully."
+    },
+    "common": {
+      "success": "Success"
+    }
+  },
+  "Reports": {
+    "page": {
+      "title": "Financial Reports",
+      "description": "Analyze your income and expenses with detailed reports.",
+      "select_preset": "Select a preset",
+      "this_week": "This Week",
+      "this_month": "This Month",
+      "last_month": "Last Month",
+      "this_year": "This Year",
+      "pick_date_range": "Pick a date range",
+      "clear": "Clear",
+      "pie_income_title": "Income by Category",
+      "pie_expense_title": "Expense by Category",
+      "bar_chart_title": "Income vs. Expense",
+      "bar_chart_description": "Last 12 months performance.",
+      "bar_chart_date_range_default": "Last 12 months",
+      "download_csv": "Download CSV",
+      "download_pdf": "Download PDF",
+      "table_header_month": "Month",
+      "table_header_income": "Income",
+      "table_header_expense": "Expense",
+      "table_footer_total": "Total",
+      "no_data": "No data for the selected period.",
+      "transaction_history_title": "Transaction History",
+      "transaction_history_description": "A detailed log of all transactions in the selected date range."
+    },
+    "history_table": {
+      "header_date": "Date",
+      "header_description": "Description",
+      "header_category": "Category",
+      "header_type": "Type",
+      "header_amount": "Amount",
+      "type_income": "Income",
+      "type_expense": "Expense"
+    },
+    "pie_chart": {
+      "description": "Total: ${total}",
+      "table_header_category": "Category",
+      "table_header_amount": "Amount",
+      "table_header_percentage": "Percentage"
+    },
+    "pdf": {
+      "report_title": "Income vs. Expense Report",
+      "transaction_history_title": "Transaction History Report",
+      "date_range": "Date Range: {dateStr}"
+    }
+  },
+  "Settings": {
+    "page": {
+      "title": "Settings",
+      "description": "Manage application settings and configurations.",
+      "property_details_title": "Property Details",
+      "property_details_description": "Update the property address and other details.",
+      "appearance_title": "Appearance",
+      "appearance_description": "Customize the look and feel of the application."
+    },
+    "form": {
+      "house_name_label": "House Name",
+      "house_name_placeholder": "e.g., Rose Villa",
+      "house_no_label": "House No",
+      "house_no_placeholder": "e.g., 123/B",
+      "road_no_label": "Road No",
+      "road_no_placeholder": "e.g., Road 5",
+      "post_office_label": "Post Office",
+      "post_office_placeholder": "e.g., Banani",
+      "thana_label": "Thana",
+      "thana_placeholder": "e.g., Banani",
+      "district_label": "District",
+      "district_placeholder": "Select a district",
+      "save": "Save Changes",
+      "district_search_placeholder": "Search district...",
+      "district_search_empty": "No district found."
+    },
+    "appearance_form": {
+      "language_label": "Language",
+      "language_placeholder": "Select a language",
+      "language_english": "English",
+      "language_bengali": "Bengali",
+      "save": "Save Changes",
+      "toast": {
+        "save_success_title": "Settings Saved",
+        "save_success_description": "Appearance settings have been updated."
+      }
+    },
+    "validation": {
+      "house_name_required": "House Name is required.",
+      "house_no_required": "House No. is required.",
+      "road_no_required": "Road No. is required.",
+      "post_office_required": "Post Office is required.",
+      "thana_required": "Thana is required.",
+      "district_required": "District is required."
+    },
+    "toast": {
+      "save_success_title": "Settings Saved",
+      "save_success_description": "The property details have been updated successfully."
+    }
+  },
+  "Staff": {
+    "page": {
+      "title": "Staff",
+      "description": "Manage all staff members.",
+      "add_staff": "Add Staff",
+      "search_placeholder": "Search by name, phone, etc...",
+      "filter_status_placeholder": "Filter by status",
+      "all_statuses": "All Statuses",
+      "active": "Active",
+      "inactive": "Inactive",
+      "filter_type_placeholder": "Filter by type",
+      "all_types": "All Types",
+      "manager": "Manager",
+      "guard": "Guard",
+      "housekeeper": "Housekeeper",
+      "driver": "Driver",
+      "sweeper": "Sweeper",
+      "others": "Others",
+      "filter_district_placeholder": "Filter by district",
+      "all_districts": "All Districts",
+      "table_header_name": "Name",
+      "table_header_phone": "Phone",
+      "table_header_type": "Type",
+      "table_header_status": "Status",
+      "table_header_apartment": "Apartment",
+      "table_header_home_district": "Home District",
+      "table_header_actions": "Actions",
+      "delete_dialog_title": "Are you absolutely sure?",
+      "delete_dialog_description": "This action cannot be undone. This will permanently delete the staff member \"{name}\"."
+    },
+    "edit_page": {
+      "title": "Edit Staff Member",
+      "description": "Update the details for {name}."
+    },
+    "new_page": {
+      "title": "Add New Staff Member",
+      "description": "Fill in the details to add a new staff member."
+    },
+    "form": {
+      "full_name_label": "Full Name",
+      "full_name_placeholder": "e.g., John Doe",
+      "address_label": "Address",
+      "house_no_label": "House No",
+      "house_no_placeholder": "e.g., 123",
+      "road_no_label": "Road No",
+      "road_no_placeholder": "e.g., 4/A",
+      "post_office_label": "Post Office",
+      "post_office_placeholder": "e.g., Gulshan",
+      "thana_label": "Thana",
+      "thana_placeholder": "e.g., Gulshan",
+      "district_label": "District",
+      "district_placeholder": "Select a district",
+      "nid_label": "NID",
+      "nid_placeholder": "National ID number",
+      "type_label": "Type",
+      "type_placeholder": "Select staff type",
+      "guard": "Guard",
+      "manager": "Manager",
+      "housekeeper": "Housekeeper",
+      "driver": "Driver",
+      "sweeper": "Sweeper",
+      "others": "Others",
+      "phone1_label": "Phone 1",
+      "phone1_placeholder": "Primary phone number",
+      "phone2_label": "Phone 2 (Optional)",
+      "phone2_placeholder": "Secondary phone number",
+      "status_label": "Status",
+      "status_placeholder": "Select a status",
+      "status_active": "Active",
+      "status_inactive": "Inactive",
+      "apartment_label": "Apartment (Optional)",
+      "apartment_placeholder": "Assign an apartment",
+      "apartment_none": "None",
+      "is_present_label": "Presently Working",
+      "is_present_description": "Is this staff member currently working?",
+      "join_date_label": "Join Date",
+      "leave_date_label": "Leave Date",
+      "pick_date": "Pick a date",
+      "cancel": "Cancel",
+      "save": "Save Staff"
+    },
+    "validation": {
+      "full_name_required": "Full name is required.",
+      "house_no_required": "House No. is required.",
+      "road_no_required": "Road No. is required.",
+      "post_office_required": "Post Office is required.",
+      "thana_required": "Thana is required.",
+      "district_required": "District is required.",
+      "nid_required": "A valid NID is required.",
+      "phone1_required": "Primary phone number is required.",
+      "join_date_required": "Join date is required.",
+      "leave_date_required": "Leave date is required when staff is not presently working."
+    },
+    "toast": {
+      "update_success": "The staff member has been updated successfully.",
+      "add_success": "The new staff member has been added successfully.",
+      "delete_success": "Staff member \"{name}\" has been deleted."
+    },
+    "common": {
+      "success": "Success",
+      "not_applicable": "N/A"
+    }
+  },
+  "Common": {
+    "edit": "Edit",
+    "delete": "Delete",
+    "cancel": "Cancel",
+    "continue": "Continue",
+    "open_menu": "Open menu",
+    "success": "Success",
+    "na": "N/A"
+  },
+  "Login": {
+    "page": {
+      "title": "PropTracker",
+      "description": "Sign in to your account to continue.",
+      "phone_label": "Phone Number",
+      "phone_placeholder": "Enter your phone number",
+      "password_label": "Password",
+      "password_placeholder": "Enter your password",
+      "submit_button": "Sign In",
+      "submit_button_loading": "Signing In...",
+      "register_prompt": "Don't have an account?",
+      "register_link": "Register"
+    },
+    "validation": {
+      "phone_required": "Phone number is required.",
+      "password_required": "Password is required."
+    },
+    "toast": {
+      "success_title": "Login Successful",
+      "success_description": "Welcome back!"
+    }
+  },
+  "Register": {
+    "page": {
+      "title": "Create an Account",
+      "description": "Fill in the details below to register.",
+      "phone_label": "Phone Number",
+      "phone_placeholder": "Enter your phone number",
+      "password_label": "Password",
+      "password_placeholder": "Enter your password",
+      "confirm_password_label": "Confirm Password",
+      "confirm_password_placeholder": "Confirm your password",
+      "role_label": "Role",
+      "role_placeholder": "Select a role",
+      "role_president": "President",
+      "role_secretary": "Secretary",
+      "submit_button": "Create Account",
+      "submit_button_loading": "Creating Account...",
+      "login_prompt": "Already have an account?",
+      "login_link": "Sign In"
+    },
+    "validation": {
+      "phone_required": "Phone number is required.",
+      "password_required": "Password must be at least 6 characters.",
+      "passwords_dont_match": "Passwords don't match"
+    },
+    "toast": {
+      "success_title": "Registration Successful",
+      "success_description": "You can now sign in with your new account."
+    }
+  }
+}

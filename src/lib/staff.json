@@ -1,0 +1,56 @@
+{
+    "staff": [
+        {
+            "id": "staff1",
+            "fullName": "Mark Roberson",
+            "houseNo": "123",
+            "roadNo": "Main St",
+            "postOffice": "Anytown PO",
+            "thana": "Anytown",
+            "district": "Dhaka",
+            "nid": "1234567890123",
+            "phone1": "555-0101",
+            "phone2": "555-0102",
+            "type": "Manager",
+            "status": "active",
+            "joinDate": "2022-01-15",
+            "leaveDate": null,
+            "isPresent": true,
+            "apartment": "Unit 101"
+        },
+        {
+            "id": "staff2",
+            "fullName": "David Copperfield",
+            "houseNo": "456",
+            "roadNo": "Oak Ave",
+            "postOffice": "Anytown PO",
+            "thana": "Anytown",
+            "district": "Chittagong",
+            "nid": "2345678901234",
+            "phone1": "555-0103",
+            "type": "Guard",
+            "status": "active",
+            "joinDate": "2023-03-20",
+            "leaveDate": null,
+            "isPresent": true,
+            "apartment": null
+        },
+        {
+            "id": "staff3",
+            "fullName": "Sarah Connor",
+            "houseNo": "789",
+            "roadNo": "Pine Ln",
+            "postOffice": "Anytown PO",
+            "thana": "Anytown",
+            "district": "Sylhet",
+            "nid": "3456789012345",
+            "phone1": "555-0104",
+            "type": "Housekeeper",
+            "status": "inactive",
+            "joinDate": "2021-08-10",
+            "leaveDate": "2024-05-30",
+            "isPresent": false,
+            "apartment": null
+        }
+    ]
+}
