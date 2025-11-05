@@ -78,12 +78,12 @@ export type Staff = {
   nid: string;
   phone1: string;
   phone2?: string;
-  type: 'Guard' | 'Manager' | 'Housekeeper' | 'Driver' | 'Sweeper' | 'Others';
-  status: 'active' | 'inactive';
+  type: string;
+  status: string;
   joinDate: string;
-  leaveDate?: string;
+  leaveDate?: string | null;
   isPresent: boolean;
-  apartment?: string;
+  apartment?: string | null;
 };
 
 

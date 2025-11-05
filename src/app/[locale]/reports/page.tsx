@@ -1,7 +1,6 @@
-
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import type { DateRange } from 'react-day-picker';
 import {
   startOfMonth,
@@ -141,11 +140,8 @@ export default function ReportsPage() {
   const downloadFullReportPDF = async () => {
     const doc = new jsPDF('p', 'pt', 'a4');
     doc.addFileToVFS('NotoSansBengali-Regular.ttf', notoSansBengaliNormal);
-    doc.addFont(
-      'NotoSansBengali-Regular.ttf',
-      'noto_sans_bengali_normal',
-      'normal'
-    );
+    doc.addFont('NotoSansBengali-Regular.ttf', 'noto_sans_bengali_normal', 'normal');
+    doc.setFont('noto_sans_bengali_normal', 'normal');
 
     const didDrawCellHook = (data: any) => {
       doc.setFont('noto_sans_bengali_normal', 'normal');
@@ -264,12 +260,12 @@ export default function ReportsPage() {
     doc.setTextColor(100);
     doc.text(t('pdf.date_range', { dateStr }), 40, 60);
 
-    (doc as any).autoTable({
-      html: '#transaction-history-table',
-      startY: 80,
-      headStyles: { fillColor: [41, 128, 185] },
-      didDrawCell: didDrawCellHook,
-    });
+    // (doc as any).autoTable({
+    //   html: '#transaction-history-table',
+    //   startY: 80,
+    //   headStyles: { fillColor: [41, 128, 185] },
+    //   didDrawCell: didDrawCellHook,
+    // });
 
     doc.save('transaction_history.pdf');
   };
@@ -361,13 +357,11 @@ export default function ReportsPage() {
       <div className="grid gap-4 md:grid-cols-2">
         <CategoryPieChart
           id="income-pie-chart"
-          tableId="income-pie-chart-table"
           title={t('page.pie_income_title')}
           data={incomeData}
         />
         <CategoryPieChart
           id="expense-pie-chart"
-          tableId="expense-pie-chart-table"
           title={t('page.pie_expense_title')}
           data={expenseData}
         />
