@@ -63,6 +63,7 @@ import { useTranslations } from 'next-intl';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { notoSansBengaliNormal } from '@/lib/fonts';
+import generatePDF from '@/utils/generate-pdf';
 
 export default function ReportsPage() {
   const t = useTranslations('Reports');
@@ -139,112 +140,47 @@ export default function ReportsPage() {
     monthlyChartData?.reduce((sum, item) => sum + item.Expense, 0) || 0;
 
   const downloadFullReportPDF = async () => {
-    const doc = new jsPDF('p', 'pt', 'a4');
-    doc.addFileToVFS('NotoSansBengali-Regular.ttf', notoSansBengaliNormal);
-    doc.addFont('NotoSansBengali-Regular.ttf', 'NotoSansBengali', 'normal');
-    doc.setFont('NotoSansBengali', 'normal');
-
-    let currentY = 40;
-    const leftMargin = 40;
-    const headStyles = { fillColor: [41, 128, 185] };
-
-    // Main Title
-    doc.setFont('noto_sans_bengali_normal');
-    doc.text(t('pdf.report_title'), leftMargin, currentY);
-    currentY += 30;
-
-    // Date Range
-    doc.setFontSize(11);
-    doc.setTextColor(100);
-    const fromDate = dateRange?.from ?? new Date();
-    const toDate = dateRange?.to ?? new Date();
-    const dateStr = `${format(fromDate, 'LLL dd, y')} - ${format(
-      toDate,
-      'LLL dd, y'
-    )}`;
-    doc.text(t('pdf.date_range', { dateStr }), leftMargin, currentY);
-    currentY += 30;
-
-    // Income by Category
-    if (incomeData && incomeData.tableData.length > 0) {
-      doc.text(t('page.pie_income_title'), leftMargin, currentY);
-      currentY += 25;
-
-      autoTable(doc,{
-        html: '#income-pie-chart-table',
-        startY: currentY
-      });
-      currentY = (doc as any).lastAutoTable.finalY + 40;
-    }
-
-    // Expense by Category
-    if (expenseData && expenseData.tableData.length > 0) {
-      doc.text(t('page.pie_expense_title'), leftMargin, currentY);
-      currentY += 25;
-
-      autoTable(doc,{
-        html: '#expense-pie-chart-table',
-        startY: currentY
-      });
-
-      currentY = (doc as any).lastAutoTable.finalY + 40;
-    }
-
-    // Income vs Expense Summary
-    if (monthlyChartData && monthlyChartData.length > 0) {
-      doc.text(t('page.bar_chart_title'), leftMargin, currentY);
-      currentY += 25;
-
-      autoTable(doc,{
-        html: '#income-expense-summary-table',
-        startY: currentY,
-      });
-
-      currentY = (doc as any).lastAutoTable.finalY + 40;
-    }
-
-    // Transaction History
-    if (transactionHistory && transactionHistory.length > 0) {
-      doc.text(t('page.transaction_history_title'), leftMargin, currentY);
-      currentY += 25;
-
-      autoTable(doc,{
-        html: '#transaction-history-table',
-        startY: currentY,
-        headStyles: { fillColor: [41, 128, 185] },
-      });
-    }
-
-    doc.save('financial_report.pdf');
+    generatePDF({
+      title: t('page.title'),
+      dateRangeTitle: t('pdf.header_date'),
+      includeDateRange: true,
+      dateRange: dateRange,
+      filename: 'financial_report.pdf',
+      sections: [
+        {
+          title: t('page.pie_income_title'),
+          tableSelector: '#income-pie-chart-table',
+          options: { headStyles: { fillColor: [41, 128, 185] } }
+        },
+        {
+          title: t('page.pie_expense_title'),
+          tableSelector: '#expense-pie-chart-table',
+          options: { headStyles: { fillColor: [41, 128, 185] } }
+        },
+        {
+          title: t('page.transaction_history_title'),
+          tableSelector: '#transaction-history-table',
+          options: { headStyles: { fillColor: [41, 128, 185] } }
+        }
+      ]
+    });
   };
 
   const downloadTransactionHistoryPDF = () => {
-    if (!transactionHistory || transactionHistory.length === 0) return;
-
-    const doc = new jsPDF('p', 'pt', 'a4');
-    doc.addFileToVFS('NotoSansBengali-Regular.ttf', notoSansBengaliNormal);
-    doc.addFont('NotoSansBengali-Regular.ttf', 'noto_sans_bengali_normal', 'normal');
-
-    doc.setFont('noto_sans_bengali_normal');
-    doc.text(t('history_table.title'), 40, 40);
-
-    const fromDate = dateRange?.from ?? new Date();
-    const toDate = dateRange?.to ?? new Date();
-    const dateStr = `${format(fromDate, 'LLL dd, y')} - ${format(
-      toDate,
-      'LLL dd, y'
-    )}`;
-    doc.setFontSize(11);
-    doc.setTextColor(100);
-    doc.text(t('pdf.header_date', { dateStr }), 40, 60);
-
-    autoTable(doc,{
-      html: '#transaction-history-table',
-      startY: 40,
-      headStyles: { fillColor: [41, 128, 185] },
+    generatePDF({
+      title: t('page.transaction_history_title'),
+      dateRangeTitle: t('pdf.header_date'),
+      includeDateRange: true,
+      dateRange: dateRange,
+      filename: 'transaction_history.pdf',
+      sections: [
+        {
+          title: t('page.transaction_history_title'),
+          tableSelector: '#transaction-history-table',
+          options: { headStyles: { fillColor: [41, 128, 185] } }
+        }
+      ]
     });
-
-    doc.save('transaction_history.pdf');
   };
 
   return (
