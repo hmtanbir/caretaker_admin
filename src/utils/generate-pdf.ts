@@ -2,7 +2,6 @@ import jsPDF from 'jspdf';
 import { autoTable } from 'jspdf-autotable';
 import { format } from 'date-fns';
 import { notoSansBengaliNormal } from '@/lib/fonts';
-import ignore from 'ignore';
 
 type AutoTableOptions = Record<string, any>;
 
