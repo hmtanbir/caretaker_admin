@@ -50,8 +50,8 @@ function isLoginRoute(pathname: string) {
 export default async function RootLayout({ children, params }: RootLayoutProps) {
   const { requestLocale } = params;
   const messages = await getMessages();
-  const pathname = headers().get('x-next-pathname') || '';
-  const loginRoute = isLoginRoute(pathname);
+  // const pathname = await headers().get('x-next-pathname') || '';
+  // const loginRoute = isLoginRoute(pathname);
 
   return (
     <html
@@ -60,7 +60,8 @@ export default async function RootLayout({ children, params }: RootLayoutProps) 
     >
       <body className="font-body antialiased bg-background text-foreground min-h-screen flex flex-col">
         <NextIntlClientProvider messages={messages}>
-          {loginRoute ? children : <AppLayout>{children}</AppLayout>}
+          {/*{loginRoute ? children : <AppLayout>{children}</AppLayout>}*/}
+          <AppLayout>{children}</AppLayout>
           <Toaster />
         </NextIntlClientProvider>
       </body>

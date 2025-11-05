@@ -419,7 +419,7 @@
       "no_data": "No data for the selected period."
     },
     "pie_chart": {
-      "description": "Total: ${total}",
+      "description": "Total: {total}",
       "table_header_category": "Category",
       "table_header_amount": "Amount",
       "table_header_percentage": "Percentage"
@@ -437,7 +437,9 @@
 
     },
     "pdf": {
-      "report_title": "Income vs. Expense Report",  
+      "report_title": "Income vs. Expense Report",
+      "transaction_history_title": "Transaction History",
+      "date_range": "Date: {dateStr}",
       "header_date": "Date",
       "header_category": "Category",
       "header_type": "Type",

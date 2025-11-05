@@ -1,6 +1,7 @@
+
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import type { DateRange } from 'react-day-picker';
 import {
   startOfMonth,
@@ -57,7 +58,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import jsPDF from 'jspdf';
-import 'jspdf-autotable';
+import { autoTable } from 'jspdf-autotable'
 import { useTranslations } from 'next-intl';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -140,20 +141,15 @@ export default function ReportsPage() {
   const downloadFullReportPDF = async () => {
     const doc = new jsPDF('p', 'pt', 'a4');
     doc.addFileToVFS('NotoSansBengali-Regular.ttf', notoSansBengaliNormal);
-    doc.addFont('NotoSansBengali-Regular.ttf', 'noto_sans_bengali_normal', 'normal');
-    doc.setFont('noto_sans_bengali_normal', 'normal');
-
-    const didDrawCellHook = (data: any) => {
-      doc.setFont('noto_sans_bengali_normal', 'normal');
-    };
+    doc.addFont('NotoSansBengali-Regular.ttf', 'NotoSansBengali', 'normal');
+    doc.setFont('NotoSansBengali', 'normal');
 
     let currentY = 40;
     const leftMargin = 40;
     const headStyles = { fillColor: [41, 128, 185] };
 
     // Main Title
-    doc.setFont('noto_sans_bengali_normal', 'normal');
-    doc.setFontSize(18);
+    doc.setFont('noto_sans_bengali_normal');
     doc.text(t('pdf.report_title'), leftMargin, currentY);
     currentY += 30;
 
@@ -171,60 +167,51 @@ export default function ReportsPage() {
 
     // Income by Category
     if (incomeData && incomeData.tableData.length > 0) {
-      doc.setFont('noto_sans_bengali_normal', 'normal');
-      doc.setFontSize(14);
       doc.text(t('page.pie_income_title'), leftMargin, currentY);
       currentY += 25;
-      (doc as any).autoTable({
+
+      autoTable(doc,{
         html: '#income-pie-chart-table',
-        startY: currentY,
-        headStyles,
-        didDrawCell: didDrawCellHook,
+        startY: currentY
       });
       currentY = (doc as any).lastAutoTable.finalY + 40;
     }
 
     // Expense by Category
     if (expenseData && expenseData.tableData.length > 0) {
-      doc.setFont('noto_sans_bengali_normal', 'normal');
-      doc.setFontSize(14);
       doc.text(t('page.pie_expense_title'), leftMargin, currentY);
       currentY += 25;
-      (doc as any).autoTable({
+
+      autoTable(doc,{
         html: '#expense-pie-chart-table',
-        startY: currentY,
-        headStyles,
-        didDrawCell: didDrawCellHook,
+        startY: currentY
       });
+
       currentY = (doc as any).lastAutoTable.finalY + 40;
     }
 
     // Income vs Expense Summary
     if (monthlyChartData && monthlyChartData.length > 0) {
-      doc.setFont('noto_sans_bengali_normal', 'normal');
-      doc.setFontSize(14);
       doc.text(t('page.bar_chart_title'), leftMargin, currentY);
       currentY += 25;
-      (doc as any).autoTable({
+
+      autoTable(doc,{
         html: '#income-expense-summary-table',
         startY: currentY,
-        headStyles,
-        didDrawCell: didDrawCellHook,
       });
+
       currentY = (doc as any).lastAutoTable.finalY + 40;
     }
 
     // Transaction History
     if (transactionHistory && transactionHistory.length > 0) {
-      doc.setFont('noto_sans_bengali_normal', 'normal');
-      doc.setFontSize(14);
       doc.text(t('page.transaction_history_title'), leftMargin, currentY);
       currentY += 25;
-      (doc as any).autoTable({
+
+      autoTable(doc,{
         html: '#transaction-history-table',
         startY: currentY,
-        headStyles,
-        didDrawCell: didDrawCellHook,
+        headStyles: { fillColor: [41, 128, 185] },
       });
     }
 
@@ -236,19 +223,10 @@ export default function ReportsPage() {
 
     const doc = new jsPDF('p', 'pt', 'a4');
     doc.addFileToVFS('NotoSansBengali-Regular.ttf', notoSansBengaliNormal);
-    doc.addFont(
-      'NotoSansBengali-Regular.ttf',
-      'noto_sans_bengali_normal',
-      'normal'
-    );
+    doc.addFont('NotoSansBengali-Regular.ttf', 'noto_sans_bengali_normal', 'normal');
 
-    const didDrawCellHook = (data: any) => {
-      doc.setFont('noto_sans_bengali_normal', 'normal');
-    };
-
-    doc.setFont('noto_sans_bengali_normal', 'normal');
-    doc.setFontSize(18);
-    doc.text(t('pdf.transaction_history_title'), 40, 40);
+    doc.setFont('noto_sans_bengali_normal');
+    doc.text(t('history_table.title'), 40, 40);
 
     const fromDate = dateRange?.from ?? new Date();
     const toDate = dateRange?.to ?? new Date();
@@ -258,110 +236,107 @@ export default function ReportsPage() {
     )}`;
     doc.setFontSize(11);
     doc.setTextColor(100);
-    doc.text(t('pdf.date_range', { dateStr }), 40, 60);
+    doc.text(t('pdf.header_date', { dateStr }), 40, 60);
 
-    // (doc as any).autoTable({
-    //   html: '#transaction-history-table',
-    //   startY: 80,
-    //   headStyles: { fillColor: [41, 128, 185] },
-    //   didDrawCell: didDrawCellHook,
-    // });
+    autoTable(doc,{
+      html: '#transaction-history-table',
+      startY: 40,
+      headStyles: { fillColor: [41, 128, 185] },
+    });
 
     doc.save('transaction_history.pdf');
   };
 
   return (
     <div className="flex-1 space-y-4 p-4 md:p-8 pt-6">
-      <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-        <div>
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div className="flex-1">
           <h2 className="text-3xl font-bold tracking-tight">
             {t('page.title')}
           </h2>
           <p className="text-muted-foreground">{t('page.description')}</p>
         </div>
-        <div className="flex w-full flex-col sm:flex-row md:w-auto items-center gap-2">
-          <div className="flex w-full sm:w-auto items-center gap-2">
-            <Select onValueChange={handleDatePresetChange}>
-              <SelectTrigger className="w-full md:w-[180px]">
-                <SelectValue placeholder={t('page.select_preset')} />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="this_week">{t('page.this_week')}</SelectItem>
-                <SelectItem value="this_month">
-                  {t('page.this_month')}
-                </SelectItem>
-                <SelectItem value="last_month">
-                  {t('page.last_month')}
-                </SelectItem>
-                <SelectItem value="this_year">{t('page.this_year')}</SelectItem>
-              </SelectContent>
-            </Select>
-            <Popover>
-              <PopoverTrigger asChild>
-                <Button
-                  variant={'outline'}
-                  className={cn(
-                    'w-full md:w-[240px] justify-start text-left font-normal',
-                    !dateRange && 'text-muted-foreground'
-                  )}
-                >
-                  <CalendarIcon className="mr-2 h-4 w-4" />
-                  {dateRange?.from ? (
-                    dateRange.to ? (
-                      <>
-                        {format(dateRange.from, 'LLL dd, y')} -{' '}
-                        {format(dateRange.to, 'LLL dd, y')}
-                      </>
-                    ) : (
-                      format(dateRange.from, 'LLL dd, y')
-                    )
+        <div className="flex flex-wrap items-center gap-2">
+          <Select onValueChange={handleDatePresetChange}>
+            <SelectTrigger className="w-full sm:w-auto">
+              <SelectValue placeholder={t('page.select_preset')} />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="this_week">{t('page.this_week')}</SelectItem>
+              <SelectItem value="this_month">
+                {t('page.this_month')}
+              </SelectItem>
+              <SelectItem value="last_month">
+                {t('page.last_month')}
+              </SelectItem>
+              <SelectItem value="this_year">{t('page.this_year')}</SelectItem>
+            </SelectContent>
+          </Select>
+          <Popover>
+            <PopoverTrigger asChild>
+              <Button
+                variant={'outline'}
+                className={cn(
+                  'w-full sm:w-auto justify-start text-left font-normal',
+                  !dateRange && 'text-muted-foreground'
+                )}
+              >
+                <CalendarIcon className="mr-2 h-4 w-4" />
+                {dateRange?.from ? (
+                  dateRange.to ? (
+                    <>
+                      {format(dateRange.from, 'LLL dd, y')} -{' '}
+                      {format(dateRange.to, 'LLL dd, y')}
+                    </>
                   ) : (
-                    <span>{t('page.pick_date_range')}</span>
-                  )}
+                    format(dateRange.from, 'LLL dd, y')
+                  )
+                ) : (
+                  <span>{t('page.pick_date_range')}</span>
+                )}
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent className="w-auto p-0" align="end">
+              <Calendar
+                initialFocus
+                mode="range"
+                defaultMonth={dateRange?.from}
+                selected={dateRange}
+                onSelect={setDateRange}
+                numberOfMonths={2}
+              />
+              <div className="p-2 border-t">
+                <Button
+                  variant="outline"
+                  className="w-full"
+                  onClick={() => setDateRange(undefined)}
+                >
+                  {t('page.clear')}
                 </Button>
-              </PopoverTrigger>
-              <PopoverContent className="w-auto p-0" align="end">
-                <Calendar
-                  initialFocus
-                  mode="range"
-                  defaultMonth={dateRange?.from}
-                  selected={dateRange}
-                  onSelect={setDateRange}
-                  numberOfMonths={2}
-                />
-                <div className="p-2 border-t">
-                  <Button
-                    variant="outline"
-                    className="w-full"
-                    onClick={() => setDateRange(undefined)}
-                  >
-                    {t('page.clear')}
-                  </Button>
-                </div>
-              </PopoverContent>
-            </Popover>
-          </div>
-          <div className="flex w-full sm:w-auto items-center gap-2">
-            <Button
-              variant="outline"
-              className="w-full"
-              onClick={downloadFullReportPDF}
-            >
-              <Download className="mr-2 h-4 w-4" />
-              {t('page.download_pdf')}
-            </Button>
-          </div>
+              </div>
+            </PopoverContent>
+          </Popover>
+          <Button
+            variant="outline"
+            className="w-full sm:w-auto"
+            onClick={downloadFullReportPDF}
+          >
+            <Download className="mr-2 h-4 w-4" />
+            {t('page.download_pdf')}
+          </Button>
         </div>
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">
         <CategoryPieChart
           id="income-pie-chart"
+          tableId="income-pie-chart-table"
           title={t('page.pie_income_title')}
           data={incomeData}
         />
         <CategoryPieChart
           id="expense-pie-chart"
+          tableId="expense-pie-chart-table"
           title={t('page.pie_expense_title')}
           data={expenseData}
         />
@@ -373,9 +348,9 @@ export default function ReportsPage() {
           <CardDescription>
             {dateRange?.from && dateRange?.to
               ? `${format(dateRange.from, 'LLL dd, y')} - ${format(
-                  dateRange.to,
-                  'LLL dd, y'
-                )}`
+                dateRange.to,
+                'LLL dd, y'
+              )}`
               : t('page.bar_chart_date_range_default')}
           </CardDescription>
         </CardHeader>
@@ -388,41 +363,43 @@ export default function ReportsPage() {
             </div>
           )}
           {monthlyChartData && monthlyChartData.length > 0 ? (
-            <Table id="income-expense-summary-table">
-              <TableHeader>
-                <TableRow>
-                  <TableHead>{t('page.table_header_month')}</TableHead>
-                  <TableHead>{t('page.table_header_income')}</TableHead>
-                  <TableHead className="text-right">
-                    {t('page.table_header_expense')}
-                  </TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {monthlyChartData.map((item) => (
-                  <TableRow key={item.month}>
-                    <TableCell>{item.month}</TableCell>
-                    <TableCell>${item.Income.toLocaleString()}</TableCell>
-                    <TableCell className="text-right">
-                      ${item.Expense.toLocaleString()}
+            <div className="overflow-x-auto">
+              <Table id="income-expense-summary-table">
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>{t('page.table_header_month')}</TableHead>
+                    <TableHead>{t('page.table_header_income')}</TableHead>
+                    <TableHead className="text-right">
+                      {t('page.table_header_expense')}
+                    </TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {monthlyChartData.map((item) => (
+                    <TableRow key={item.month}>
+                      <TableCell>{item.month}</TableCell>
+                      <TableCell>${item.Income.toLocaleString()}</TableCell>
+                      <TableCell className="text-right">
+                        ${item.Expense.toLocaleString()}
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+                <TableFooter>
+                  <TableRow>
+                    <TableCell className="font-bold">
+                      {t('page.table_footer_total')}
+                    </TableCell>
+                    <TableCell className="font-bold">
+                      ${totalYearlyIncome.toLocaleString()}
+                    </TableCell>
+                    <TableCell className="text-right font-bold">
+                      ${totalYearlyExpense.toLocaleString()}
                     </TableCell>
                   </TableRow>
-                ))}
-              </TableBody>
-              <TableFooter>
-                <TableRow>
-                  <TableCell className="font-bold">
-                    {t('page.table_footer_total')}
-                  </TableCell>
-                  <TableCell className="font-bold">
-                    ${totalYearlyIncome.toLocaleString()}
-                  </TableCell>
-                  <TableCell className="text-right font-bold">
-                    ${totalYearlyExpense.toLocaleString()}
-                  </TableCell>
-                </TableRow>
-              </TableFooter>
-            </Table>
+                </TableFooter>
+              </Table>
+            </div>
           ) : (
             <div className="flex h-[100px] items-center justify-center text-muted-foreground">
               {t('page.no_data')}
@@ -432,14 +409,14 @@ export default function ReportsPage() {
       </Card>
 
       <Card>
-        <CardHeader className="flex flex-col md:flex-row items-start md:items-center justify-between">
-          <div>
+        <CardHeader className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div className="flex-1">
             <CardTitle>{t('page.transaction_history_title')}</CardTitle>
             <CardDescription>
               {t('page.transaction_history_description')}
             </CardDescription>
           </div>
-          <div className="mt-4 md:mt-0 flex gap-2">
+          <div className="flex w-full flex-col sm:flex-row sm:w-auto gap-2">
             <Button
               variant="outline"
               onClick={() => {
@@ -487,58 +464,60 @@ export default function ReportsPage() {
         </CardHeader>
         <CardContent>
           {transactionHistory && transactionHistory.length > 0 ? (
-            <Table className="mt-4" id="transaction-history-table">
-              <TableHeader>
-                <TableRow>
-                  <TableHead>{t('history_table.header_date')}</TableHead>
-                  <TableHead>
-                    {t('history_table.header_description')}
-                  </TableHead>
-                  <TableHead>
-                    {t('history_table.header_category')}
-                  </TableHead>
-                  <TableHead>{t('history_table.header_type')}</TableHead>
-                  <TableHead className="text-right">
-                    {t('history_table.header_amount')}
-                  </TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {transactionHistory.map((transaction) => (
-                  <TableRow key={transaction.id}>
-                    <TableCell>
-                      {format(new Date(transaction.date), 'PPP')}
-                    </TableCell>
-                    <TableCell>{transaction.description}</TableCell>
-                    <TableCell>{transaction.category}</TableCell>
-                    <TableCell>
-                      <Badge
-                        variant={
-                          transaction.type === 'Income'
-                            ? 'outline'
-                            : 'secondary'
-                        }
-                      >
-                        {t(
-                          `history_table.type_${transaction.type.toLowerCase()}`
-                        )}
-                      </Badge>
-                    </TableCell>
-                    <TableCell
-                      className={cn(
-                        'text-right font-medium',
-                        transaction.type === 'Income'
-                          ? 'text-green-600'
-                          : 'text-red-600'
-                      )}
-                    >
-                      {transaction.type === 'Income' ? '+' : '-'}$
-                      {transaction.amount.toLocaleString()}
-                    </TableCell>
+            <div className="overflow-x-auto">
+              <Table className="mt-4" id="transaction-history-table">
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>{t('history_table.header_date')}</TableHead>
+                    <TableHead>
+                      {t('history_table.header_description')}
+                    </TableHead>
+                    <TableHead>
+                      {t('history_table.header_category')}
+                    </TableHead>
+                    <TableHead>{t('history_table.header_type')}</TableHead>
+                    <TableHead className="text-right">
+                      {t('history_table.header_amount')}
+                    </TableHead>
                   </TableRow>
-                ))}
-              </TableBody>
-            </Table>
+                </TableHeader>
+                <TableBody>
+                  {transactionHistory.map((transaction) => (
+                    <TableRow key={transaction.id}>
+                      <TableCell>
+                        {format(new Date(transaction.date), 'PPP')}
+                      </TableCell>
+                      <TableCell>{transaction.description}</TableCell>
+                      <TableCell>{transaction.category}</TableCell>
+                      <TableCell>
+                        <Badge
+                          variant={
+                            transaction.type === 'Income'
+                              ? 'outline'
+                              : 'secondary'
+                          }
+                        >
+                          {t(
+                            `history_table.type_${transaction.type.toLowerCase()}`
+                          )}
+                        </Badge>
+                      </TableCell>
+                      <TableCell
+                        className={cn(
+                          'text-right font-medium',
+                          transaction.type === 'Income'
+                            ? 'text-green-600'
+                            : 'text-red-600'
+                        )}
+                      >
+                        {transaction.type === 'Income' ? '+' : '-'}$
+                        {transaction.amount.toLocaleString()}
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
           ) : (
             <div className="flex h-[200px] items-center justify-center text-muted-foreground">
               {t('page.no_data')}
@@ -549,3 +528,5 @@ export default function ReportsPage() {
     </div>
   );
 }
+
+    

@@ -39,9 +39,10 @@ type CategoryPieChartProps = {
   title: string;
   data: CategoricalChartData | null;
   id: string;
+  tableId?: string;
 };
 
-export function CategoryPieChart({ title, data, id }: CategoryPieChartProps) {
+export function CategoryPieChart({ title, data, id, tableId }: CategoryPieChartProps) {
   if (!data) {
     return (
         <Card id={id}>
@@ -100,7 +101,7 @@ export function CategoryPieChart({ title, data, id }: CategoryPieChartProps) {
                 </PieChart>
               </ResponsiveContainer>
             </div>
-            <Table className="mt-4">
+            <Table className="mt-4" id={tableId}>
               <TableHeader>
                 <TableRow>
                   <TableHead>Category</TableHead>
