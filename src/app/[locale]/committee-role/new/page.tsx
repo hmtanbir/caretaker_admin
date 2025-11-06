@@ -1,10 +1,11 @@
 'use client';
 
+import { useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
+
 import { CommitteeRoleForm } from '@/components/committee-role/committee-role-form';
 import type { CommitteeRole } from '@/lib/types';
-import { useRouter } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
-import { usePathname } from 'next/navigation';
 
 export default function NewCommitteeRolePage() {
   const router = useRouter();
@@ -31,12 +32,8 @@ export default function NewCommitteeRolePage() {
     <div className="flex-1 space-y-4 p-4 md:p-8 pt-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-3xl font-bold tracking-tight">
-            Add New Committee Role
-          </h2>
-          <p className="text-muted-foreground">
-            Fill in the name to add a new committee role.
-          </p>
+          <h2 className="text-3xl font-bold tracking-tight">Add New Committee Role</h2>
+          <p className="text-muted-foreground">Fill in the name to add a new committee role.</p>
         </div>
       </div>
       <CommitteeRoleForm onSave={handleSave} onCancel={handleCancel} />

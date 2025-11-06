@@ -1,10 +1,11 @@
-
 'use client';
 
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
+import { useTranslations } from 'next-intl';
+
 import { Button } from '@/components/ui/button';
 import {
   Form,
@@ -24,7 +25,6 @@ import {
 } from '@/components/ui/select';
 import { getDistricts } from '@/lib/data';
 import { useToast } from '@/hooks/use-toast';
-import { useTranslations } from 'next-intl';
 
 export function PropertySettingsForm() {
   const t = useTranslations('Settings');
@@ -41,7 +41,7 @@ export function PropertySettingsForm() {
   const { toast } = useToast();
 
   const form = useForm<PropertySettingsFormData>({
-    resolver: zodResolver(propertySettingsSchema)
+    resolver: zodResolver(propertySettingsSchema),
   });
 
   useEffect(() => {
@@ -132,27 +132,24 @@ export function PropertySettingsForm() {
             control={form.control}
             name="district"
             render={({ field }) => (
-                <FormItem>
-                  <FormLabel>{t('property-form.district_label')}</FormLabel>
-                  <Select
-                    onValueChange={field.onChange}
-                    defaultValue={field.value}
-                  >
-                    <FormControl>
-                      <SelectTrigger>
-                        <SelectValue placeholder={t('property-form.district_placeholder')} />
-                      </SelectTrigger>
-                    </FormControl>
-                    <SelectContent>
-                      {districts.map((district) => (
-                        <SelectItem key={district} value={district}>
-                          {district}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                  <FormMessage />
-                </FormItem>
+              <FormItem>
+                <FormLabel>{t('property-form.district_label')}</FormLabel>
+                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                  <FormControl>
+                    <SelectTrigger>
+                      <SelectValue placeholder={t('property-form.district_placeholder')} />
+                    </SelectTrigger>
+                  </FormControl>
+                  <SelectContent>
+                    {districts.map((district) => (
+                      <SelectItem key={district} value={district}>
+                        {district}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                <FormMessage />
+              </FormItem>
             )}
           />
         </div>

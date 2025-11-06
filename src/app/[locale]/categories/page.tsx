@@ -1,8 +1,10 @@
-
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
+import { MoreHorizontal, PlusCircle, Edit, Trash2, Search } from 'lucide-react';
+import { usePathname } from 'next/navigation';
+
 import { getMaintenanceCategories } from '@/lib/data';
 import type { MaintenanceCategory } from '@/lib/types';
 import { Button } from '@/components/ui/button';
@@ -29,8 +31,6 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Badge } from '@/components/ui/badge';
-import { MoreHorizontal, PlusCircle, Edit, Trash2, Search } from 'lucide-react';
-import { usePathname } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
 import {
   AlertDialog,
@@ -50,9 +50,9 @@ export default function CategoriesPage() {
   const locale = pathname.split('/')[1] || 'en';
   const { toast } = useToast();
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
-  const [categoryToDelete, setCategoryToDelete] = useState<
-    MaintenanceCategory | undefined
-  >(undefined);
+  const [categoryToDelete, setCategoryToDelete] = useState<MaintenanceCategory | undefined>(
+    undefined
+  );
   const [searchTerm, setSearchTerm] = useState('');
   const [filterType, setFilterType] = useState('all');
 
@@ -66,9 +66,7 @@ export default function CategoriesPage() {
         if (filterType === 'all') return true;
         return category.type.toLowerCase() === filterType;
       })
-      .filter((category) =>
-        category.name.toLowerCase().includes(searchTerm.toLowerCase())
-      );
+      .filter((category) => category.name.toLowerCase().includes(searchTerm.toLowerCase()));
   }, [categories, searchTerm, filterType]);
 
   const handleDelete = (category: MaintenanceCategory) => {
@@ -93,12 +91,8 @@ export default function CategoriesPage() {
     <div className="flex-1 space-y-4 p-4 md:p-8 pt-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-3xl font-bold tracking-tight">
-            Maintenance Categories
-          </h2>
-          <p className="text-muted-foreground">
-            Manage categories for your income and expenses.
-          </p>
+          <h2 className="text-3xl font-bold tracking-tight">Maintenance Categories</h2>
+          <p className="text-muted-foreground">Manage categories for your income and expenses.</p>
         </div>
         <Button asChild>
           <Link href={`/${locale}/categories/new`}>
@@ -145,7 +139,7 @@ export default function CategoriesPage() {
               {filteredCategories.map((category) => (
                 <TableRow key={category.id}>
                   <TableCell className="font-medium">
-                     <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-3">
                       {category.color && (
                         <div
                           className="h-4 w-4 rounded-full"
@@ -157,9 +151,7 @@ export default function CategoriesPage() {
                   </TableCell>
                   <TableCell>
                     <Badge
-                      variant={
-                        category.type === 'Income' ? 'outline' : 'secondary'
-                      }
+                      variant={category.type === 'Income' ? 'outline' : 'secondary'}
                       className={
                         category.type === 'Income'
                           ? 'text-green-600 border-green-600'
@@ -179,9 +171,7 @@ export default function CategoriesPage() {
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end">
                         <DropdownMenuItem asChild>
-                          <Link
-                            href={`/${locale}/categories/${category.id}/edit`}
-                          >
+                          <Link href={`/${locale}/categories/${category.id}/edit`}>
                             <Edit className="mr-2 h-4 w-4" />
                             <span>Edit</span>
                           </Link>
@@ -202,25 +192,20 @@ export default function CategoriesPage() {
           </Table>
         </CardContent>
       </Card>
-      <AlertDialog
-        open={isDeleteDialogOpen}
-        onOpenChange={setIsDeleteDialogOpen}
-      >
+      <AlertDialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
             <AlertDialogDescription>
-              This action cannot be undone. This will permanently delete the
-              category "{categoryToDelete?.name}".
+              This action cannot be undone. This will permanently delete the category "
+              {categoryToDelete?.name}".
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel onClick={() => setCategoryToDelete(undefined)}>
               Cancel
             </AlertDialogCancel>
-            <AlertDialogAction onClick={confirmDelete}>
-              Continue
-            </AlertDialogAction>
+            <AlertDialogAction onClick={confirmDelete}>Continue</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

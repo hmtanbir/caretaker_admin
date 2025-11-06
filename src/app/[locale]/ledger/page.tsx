@@ -1,15 +1,23 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import {
+  PlusCircle,
+  MoreHorizontal,
+  Edit,
+  Trash2,
+  Search,
+  Calendar as CalendarIcon,
+} from 'lucide-react';
+import { format } from 'date-fns';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import type { DateRange } from 'react-day-picker';
+import { useTranslations } from 'next-intl';
+
 import type { Transaction, MaintenanceCategory } from '@/lib/types';
 import { getTransactions, getMaintenanceCategories } from '@/lib/data';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import {
   Table,
   TableBody,
@@ -20,14 +28,6 @@ import {
 } from '@/components/ui/table';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
-import {
-  PlusCircle,
-  MoreHorizontal,
-  Edit,
-  Trash2,
-  Search,
-  Calendar as CalendarIcon,
-} from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import {
   AlertDialog,
@@ -52,20 +52,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from '@/components/ui/popover';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Calendar } from '@/components/ui/calendar';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
-import { format } from 'date-fns';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import type { DateRange } from 'react-day-picker';
 import { cn } from '@/lib/utils';
-import { useTranslations } from 'next-intl';
 
 export default function LedgerPage() {
   const t = useTranslations('Ledger.page');
@@ -73,9 +64,9 @@ export default function LedgerPage() {
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [categories, setCategories] = useState<MaintenanceCategory[]>([]);
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
-  const [transactionToDelete, setTransactionToDelete] = useState<
-    Transaction | undefined
-  >(undefined);
+  const [transactionToDelete, setTransactionToDelete] = useState<Transaction | undefined>(
+    undefined
+  );
   const { toast } = useToast();
   const pathname = usePathname();
   const locale = pathname.split('/')[1] || 'en';
@@ -96,12 +87,8 @@ export default function LedgerPage() {
 
     return transactions
       .filter((t) => t.type === typeToFilter)
-      .filter((t) =>
-        t.description.toLowerCase().includes(searchTerm.toLowerCase())
-      )
-      .filter((t) =>
-        categoryFilter === 'all' ? true : t.category === categoryFilter
-      )
+      .filter((t) => t.description.toLowerCase().includes(searchTerm.toLowerCase()))
+      .filter((t) => (categoryFilter === 'all' ? true : t.category === categoryFilter))
       .filter((t) => {
         if (!dateRange?.from) return true;
         const transactionDate = new Date(t.date);
@@ -125,9 +112,7 @@ export default function LedgerPage() {
 
   const confirmDelete = () => {
     if (transactionToDelete) {
-      setTransactions(
-        transactions.filter((t) => t.id !== transactionToDelete.id)
-      );
+      setTransactions(transactions.filter((t) => t.id !== transactionToDelete.id));
       toast({
         title: 'Success',
         description: `Transaction "${transactionToDelete.description}" has been deleted.`,
@@ -138,11 +123,7 @@ export default function LedgerPage() {
     setTransactionToDelete(undefined);
   };
 
-  const renderTable = (
-    data: Transaction[],
-    title: string,
-    description: string
-  ) => (
+  const renderTable = (data: Transaction[], title: string, description: string) => (
     <Card>
       <CardHeader>
         <CardTitle>{title}</CardTitle>
@@ -164,16 +145,12 @@ export default function LedgerPage() {
               <TableRow key={item.id}>
                 <TableCell className="font-medium">{item.description}</TableCell>
                 <TableCell>
-                  <Badge
-                    variant={item.type === 'Income' ? 'outline' : 'secondary'}
-                  >
+                  <Badge variant={item.type === 'Income' ? 'outline' : 'secondary'}>
                     {item.category}
                   </Badge>
                 </TableCell>
                 <TableCell>{format(new Date(item.date), 'PPP')}</TableCell>
-                <TableCell className="font-medium">
-                  ${item.amount.toLocaleString()}
-                </TableCell>
+                <TableCell className="font-medium">${item.amount.toLocaleString()}</TableCell>
                 <TableCell className="text-right">
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
@@ -226,9 +203,7 @@ export default function LedgerPage() {
         <SelectContent>
           <SelectItem value="all">{t('all_categories')}</SelectItem>
           {categories
-            .filter(
-              (cat) => cat.type.toLowerCase() === activeTab.toLowerCase()
-            )
+            .filter((cat) => cat.type.toLowerCase() === activeTab.toLowerCase())
             .map((cat) => (
               <SelectItem key={cat.id} value={cat.name}>
                 {cat.name}
@@ -250,8 +225,7 @@ export default function LedgerPage() {
             {dateRange?.from ? (
               dateRange.to ? (
                 <>
-                  {format(dateRange.from, 'LLL dd, y')} -{' '}
-                  {format(dateRange.to, 'LLL dd, y')}
+                  {format(dateRange.from, 'LLL dd, y')} - {format(dateRange.to, 'LLL dd, y')}
                 </>
               ) : (
                 format(dateRange.from, 'LLL dd, y')
@@ -262,17 +236,19 @@ export default function LedgerPage() {
           </Button>
         </PopoverTrigger>
         <PopoverContent className="w-auto p-0" align="end">
-            <Calendar
-              initialFocus
-              mode="range"
-              defaultMonth={dateRange?.from}
-              selected={dateRange}
-              onSelect={setDateRange}
-              numberOfMonths={2}
-            />
-            <div className="p-2 border-t">
-                <Button variant="outline" className="w-full" onClick={() => setDateRange(undefined)}>{t('clear')}</Button>
-            </div>
+          <Calendar
+            initialFocus
+            mode="range"
+            defaultMonth={dateRange?.from}
+            selected={dateRange}
+            onSelect={setDateRange}
+            numberOfMonths={2}
+          />
+          <div className="p-2 border-t">
+            <Button variant="outline" className="w-full" onClick={() => setDateRange(undefined)}>
+              {t('clear')}
+            </Button>
+          </div>
         </PopoverContent>
       </Popover>
     </div>
@@ -280,11 +256,7 @@ export default function LedgerPage() {
 
   return (
     <div className="flex-1 space-y-4 p-4 md:p-8 pt-6">
-      <Tabs
-        value={activeTab}
-        onValueChange={setActiveTab}
-        className="space-y-4"
-      >
+      <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
         <div className="flex items-center">
           <TabsList>
             <TabsTrigger value="income">{t('tab_income')}</TabsTrigger>
@@ -301,37 +273,26 @@ export default function LedgerPage() {
         </div>
         <TabsContent value="income" className="space-y-4">
           {renderFilters()}
-          {renderTable(
-            filteredTransactions,
-            t('income_title'),
-            t('income_description')
-          )}
+          {renderTable(filteredTransactions, t('income_title'), t('income_description'))}
         </TabsContent>
         <TabsContent value="expense" className="space-y-4">
           {renderFilters()}
-          {renderTable(
-            filteredTransactions,
-            t('expense_title'),
-            t('expense_description')
-          )}
+          {renderTable(filteredTransactions, t('expense_title'), t('expense_description'))}
         </TabsContent>
       </Tabs>
-      <AlertDialog
-        open={isDeleteDialogOpen}
-        onOpenChange={setIsDeleteDialogOpen}
-      >
+      <AlertDialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>{t('delete_dialog_title')}</AlertDialogTitle>
             <AlertDialogDescription>
-              {t('delete_dialog_description', {description: transactionToDelete?.description ?? ''})}
+              {t('delete_dialog_description', {
+                description: transactionToDelete?.description ?? '',
+              })}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>{tCommon('cancel')}</AlertDialogCancel>
-            <AlertDialogAction onClick={confirmDelete}>
-              {tCommon('continue')}
-            </AlertDialogAction>
+            <AlertDialogAction onClick={confirmDelete}>{tCommon('continue')}</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

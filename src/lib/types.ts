@@ -1,7 +1,6 @@
-
 export type Transaction = {
   id: string;
-  type: "Income" | "Expense";
+  type: 'Income' | 'Expense';
   amount: number;
   date: string;
   category: string;
@@ -19,11 +18,11 @@ export type MaintenanceCategory = {
 export type Person = {
   id: string;
   name: string;
-  type: "Owner" | "Tenant";
+  type: 'Owner' | 'Tenant';
   property: string;
   contact: string;
   initials: string;
-  status: "active" | "inactive";
+  status: 'active' | 'inactive';
   phone1: string;
   phone2?: string;
   nid?: string;
@@ -47,9 +46,9 @@ export type Issue = {
   id: string;
   name: string;
   description: string;
-  status: "Open" | "In Progress" | "Closed";
+  status: 'Open' | 'In Progress' | 'Closed';
   createdBy: string;
-  userType: "Tenant" | "Owner";
+  userType: 'Tenant' | 'Owner';
   createdAt: string;
   apartment: string;
   ownerName: string;
@@ -86,7 +85,6 @@ export type Staff = {
   apartment?: string | null;
 };
 
-
 export type CategoricalChartData = {
   data: { name: string; value: number; color?: string }[];
   tableData: { category: string; amount: number; percentage: string }[];
@@ -94,6 +92,6 @@ export type CategoricalChartData = {
 };
 
 export type CommitteeType = {
-    id: string,
-    name: string
-}
+  id: string;
+  name: string;
+};

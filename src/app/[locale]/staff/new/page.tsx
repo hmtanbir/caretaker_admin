@@ -1,10 +1,11 @@
 'use client';
 
-import { StaffForm, type StaffFormData } from '@/components/staff/staff-form';
 import { useRouter } from 'next/navigation';
-import { useToast } from '@/hooks/use-toast';
 import { usePathname } from 'next/navigation';
 import { format } from 'date-fns';
+
+import { useToast } from '@/hooks/use-toast';
+import { StaffForm, type StaffFormData } from '@/components/staff/staff-form';
 
 export default function NewStaffPage() {
   const router = useRouter();
@@ -37,9 +38,7 @@ export default function NewStaffPage() {
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-3xl font-bold tracking-tight">Add New Staff Member</h2>
-          <p className="text-muted-foreground">
-            Fill in the details to add a new staff member.
-          </p>
+          <p className="text-muted-foreground">Fill in the details to add a new staff member.</p>
         </div>
       </div>
       <StaffForm onSave={handleSave} onCancel={handleCancel} />

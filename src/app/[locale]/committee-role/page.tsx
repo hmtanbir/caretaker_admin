@@ -2,6 +2,9 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
+import { MoreHorizontal, PlusCircle, Edit, Trash2, Search } from 'lucide-react';
+import { usePathname } from 'next/navigation';
+
 import { getCommitteeRoles } from '@/lib/data';
 import type { CommitteeRole } from '@/lib/types';
 import { Button } from '@/components/ui/button';
@@ -20,7 +23,6 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { MoreHorizontal, PlusCircle, Edit, Trash2, Search } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import {
   AlertDialog,
@@ -33,15 +35,12 @@ import {
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
 import { Input } from '@/components/ui/input';
-import { usePathname } from 'next/navigation';
 
 export default function CommitteeRolePage() {
   const [committeeRoles, setCommitteeRoles] = useState<CommitteeRole[]>([]);
   const { toast } = useToast();
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
-  const [itemToDelete, setItemToDelete] = useState<CommitteeRole | undefined>(
-    undefined
-  );
+  const [itemToDelete, setItemToDelete] = useState<CommitteeRole | undefined>(undefined);
   const [searchTerm, setSearchTerm] = useState('');
   const pathname = usePathname();
   const locale = pathname.split('/')[1] || 'en';
@@ -63,9 +62,7 @@ export default function CommitteeRolePage() {
 
   const confirmDelete = () => {
     if (itemToDelete) {
-      setCommitteeRoles(
-        committeeRoles.filter((item) => item.id !== itemToDelete.id)
-      );
+      setCommitteeRoles(committeeRoles.filter((item) => item.id !== itemToDelete.id));
       toast({
         title: 'Success',
         description: `Committee Role "${itemToDelete.name}" has been deleted.`,
@@ -80,12 +77,8 @@ export default function CommitteeRolePage() {
     <div className="flex-1 space-y-4 p-4 md:p-8 pt-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-3xl font-bold tracking-tight">
-            Committee Roles
-          </h2>
-          <p className="text-muted-foreground">
-            Manage the roles of committees for your property.
-          </p>
+          <h2 className="text-3xl font-bold tracking-tight">Committee Roles</h2>
+          <p className="text-muted-foreground">Manage the roles of committees for your property.</p>
         </div>
         <Button asChild>
           <Link href={`/${locale}/committee-role/new`}>
@@ -131,9 +124,7 @@ export default function CommitteeRolePage() {
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end">
                         <DropdownMenuItem asChild>
-                          <Link
-                            href={`/${locale}/committee-role/${item.id}/edit`}
-                          >
+                          <Link href={`/${locale}/committee-role/${item.id}/edit`}>
                             <Edit className="mr-2 h-4 w-4" />
                             <span>Edit</span>
                           </Link>
@@ -154,25 +145,18 @@ export default function CommitteeRolePage() {
           </Table>
         </CardContent>
       </Card>
-      <AlertDialog
-        open={isDeleteDialogOpen}
-        onOpenChange={setIsDeleteDialogOpen}
-      >
+      <AlertDialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
             <AlertDialogDescription>
-              This action cannot be undone. This will permanently delete the
-              committee role "{itemToDelete?.name}".
+              This action cannot be undone. This will permanently delete the committee role "
+              {itemToDelete?.name}".
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel onClick={() => setItemToDelete(undefined)}>
-              Cancel
-            </AlertDialogCancel>
-            <AlertDialogAction onClick={confirmDelete}>
-              Continue
-            </AlertDialogAction>
+            <AlertDialogCancel onClick={() => setItemToDelete(undefined)}>Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={confirmDelete}>Continue</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

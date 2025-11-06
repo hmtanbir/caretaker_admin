@@ -1,22 +1,17 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
+
 import { CommitteeRoleForm } from '@/components/committee-role/committee-role-form';
 import type { CommitteeRole } from '@/lib/types';
 import { getCommitteeRoleById } from '@/lib/data';
-import { useRouter } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
 import { Skeleton } from '@/components/ui/skeleton';
-import { usePathname } from 'next/navigation';
 
-export default function EditCommitteeRolePage({
-  params,
-}: {
-  params: { id: string };
-}) {
-  const [committeeRole, setCommitteeRole] = useState<CommitteeRole | null>(
-    null
-  );
+export default function EditCommitteeRolePage({ params }: { params: { id: string } }) {
+  const [committeeRole, setCommitteeRole] = useState<CommitteeRole | null>(null);
   const router = useRouter();
   const { toast } = useToast();
   const pathname = usePathname();
@@ -59,12 +54,8 @@ export default function EditCommitteeRolePage({
     <div className="flex-1 space-y-4 p-4 md:p-8 pt-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-3xl font-bold tracking-tight">
-            Edit Committee Role
-          </h2>
-          <p className="text-muted-foreground">
-            Update the name for {committeeRole.name}.
-          </p>
+          <h2 className="text-3xl font-bold tracking-tight">Edit Committee Role</h2>
+          <p className="text-muted-foreground">Update the name for {committeeRole.name}.</p>
         </div>
       </div>
       <CommitteeRoleForm

@@ -1,19 +1,25 @@
-
 'use client';
 
 import * as React from 'react';
 import { Paintbrush } from 'lucide-react';
+
 import { Button } from '@/components/ui/button';
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from '@/components/ui/popover';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { cn } from '@/lib/utils';
 
 const colorPalette = [
-  '#ef4444', '#f97316', '#eab308', '#84cc16', '#22c55e', '#14b8a6', 
-  '#06b6d4', '#3b82f6', '#8b5cf6', '#d946ef', '#ec4899', '#78716c'
+  '#ef4444',
+  '#f97316',
+  '#eab308',
+  '#84cc16',
+  '#22c55e',
+  '#14b8a6',
+  '#06b6d4',
+  '#3b82f6',
+  '#8b5cf6',
+  '#d946ef',
+  '#ec4899',
+  '#78716c',
 ];
 
 interface ColorPickerProps {
@@ -34,10 +40,7 @@ export function ColorPicker({ color, setColor }: ColorPickerProps) {
         >
           <div className="flex w-full items-center gap-2">
             {color ? (
-              <div
-                className="h-4 w-4 rounded-full border"
-                style={{ backgroundColor: color }}
-              />
+              <div className="h-4 w-4 rounded-full border" style={{ backgroundColor: color }} />
             ) : (
               <Paintbrush className="h-4 w-4" />
             )}

@@ -1,10 +1,11 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
+import { useLocale } from 'next-intl';
+
 import { usePathname, useRouter } from '@/navigation';
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import { useIsMobile } from '@/hooks/use-mobile';
-import { useTranslations } from 'next-intl';
-import { useLocale } from 'next-intl';
 import {
   Select,
   SelectContent,

@@ -9,9 +9,6 @@ import path from 'path';
 const fontName = 'NotoSansBengali-Regular.ttf';
 const fontPath = path.resolve('public/fonts', fontName);
 const outputPath = path.resolve('src/lib/fonts.ts');
-
-console.log('🔤 Converting', fontName, 'to Base64...');
-
 const fontBuffer = fs.readFileSync(fontPath);
 const base64Font = fontBuffer.toString('base64');
 
@@ -22,4 +19,3 @@ export const notoSansBengaliNormal = "${base64Font}";
 `;
 
 fs.writeFileSync(outputPath, output);
-console.log('✅ Base64 font written to lib/fonts.ts');

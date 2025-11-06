@@ -1,6 +1,7 @@
 import jsPDF from 'jspdf';
 import { autoTable } from 'jspdf-autotable';
 import { format } from 'date-fns';
+
 import { notoSansBengaliNormal } from '@/lib/fonts';
 
 type AutoTableOptions = Record<string, any>;
@@ -11,10 +12,12 @@ type TableSection = {
   options?: Partial<AutoTableOptions>;
 };
 
-type DateRange = {
-  from?: Date;
-  to?: Date;
-} | undefined;
+type DateRange =
+  | {
+      from?: Date;
+      to?: Date;
+    }
+  | undefined;
 
 type PDFConfig = {
   title: string;

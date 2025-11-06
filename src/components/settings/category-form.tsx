@@ -1,9 +1,9 @@
-
 'use client';
 
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
+
 import { Button } from '@/components/ui/button';
 import {
   Form,
@@ -60,7 +60,7 @@ export function CategoryForm({ category, onSave, onCancel }: CategoryFormProps) 
       <form onSubmit={form.handleSubmit(onSubmit)}>
         <Card>
           <CardContent className="space-y-6 pt-6">
-             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <FormField
                 control={form.control}
                 name="name"
@@ -74,16 +74,13 @@ export function CategoryForm({ category, onSave, onCancel }: CategoryFormProps) 
                   </FormItem>
                 )}
               />
-               <FormField
+              <FormField
                 control={form.control}
                 name="type"
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Type</FormLabel>
-                    <Select
-                      onValueChange={field.onChange}
-                      defaultValue={field.value}
-                    >
+                    <Select onValueChange={field.onChange} defaultValue={field.value}>
                       <FormControl>
                         <SelectTrigger>
                           <SelectValue placeholder="Select a type" />
@@ -99,17 +96,14 @@ export function CategoryForm({ category, onSave, onCancel }: CategoryFormProps) 
                 )}
               />
             </div>
-             <FormField
+            <FormField
               control={form.control}
               name="color"
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>Color</FormLabel>
-                   <FormControl>
-                    <ColorPicker
-                      color={field.value}
-                      setColor={field.onChange}
-                    />
+                  <FormControl>
+                    <ColorPicker color={field.value} setColor={field.onChange} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>

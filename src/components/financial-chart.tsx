@@ -1,7 +1,8 @@
-"use client";
+'use client';
 
-import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis, Tooltip } from "recharts";
-import type { MonthlyData } from "@/lib/types";
+import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis, Tooltip } from 'recharts';
+
+import type { MonthlyData } from '@/lib/types';
 
 export function FinancialChart({ data }: { data: MonthlyData[] }) {
   return (
@@ -22,21 +23,13 @@ export function FinancialChart({ data }: { data: MonthlyData[] }) {
           tickFormatter={(value) => `$${value}`}
         />
         <Tooltip
-            contentStyle={{
-                backgroundColor: 'hsl(var(--background))',
-                borderColor: 'hsl(var(--border))',
-            }}
+          contentStyle={{
+            backgroundColor: 'hsl(var(--background))',
+            borderColor: 'hsl(var(--border))',
+          }}
         />
-        <Bar
-          dataKey="Income"
-          fill="#22c55e"
-          radius={[4, 4, 0, 0]}
-        />
-        <Bar
-          dataKey="Expense"
-          fill="#ef4444"
-          radius={[4, 4, 0, 0]}
-        />
+        <Bar dataKey="Income" fill="#22c55e" radius={[4, 4, 0, 0]} />
+        <Bar dataKey="Expense" fill="#ef4444" radius={[4, 4, 0, 0]} />
       </BarChart>
     </ResponsiveContainer>
   );

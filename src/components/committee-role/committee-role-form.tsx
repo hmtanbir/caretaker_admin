@@ -3,6 +3,7 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
+
 import { Button } from '@/components/ui/button';
 import {
   Form,
@@ -28,11 +29,7 @@ type CommitteeRoleFormProps = {
   onCancel: () => void;
 };
 
-export function CommitteeRoleForm({
-  committeeRole,
-  onSave,
-  onCancel,
-}: CommitteeRoleFormProps) {
+export function CommitteeRoleForm({ committeeRole, onSave, onCancel }: CommitteeRoleFormProps) {
   const form = useForm<CommitteeRoleFormData>({
     resolver: zodResolver(committeeRoleSchema),
     defaultValues: committeeRole

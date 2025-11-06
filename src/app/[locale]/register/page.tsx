@@ -4,6 +4,9 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
+import { Building2 } from 'lucide-react';
+import { useTranslations } from 'next-intl';
+
 import { Button } from '@/components/ui/button';
 import {
   Form,
@@ -31,9 +34,7 @@ import {
 } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter, Link } from '@/navigation';
-import { Building2 } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
-import { useTranslations } from 'next-intl';
 
 export default function RegisterPage() {
   const t = useTranslations('Register');
@@ -44,9 +45,7 @@ export default function RegisterPage() {
   const registerSchema = z
     .object({
       phone: z.string().min(1, { message: t('validation.phone_required') }),
-      password: z
-        .string()
-        .min(6, { message: t('validation.password_required') }),
+      password: z.string().min(6, { message: t('validation.password_required') }),
       confirmPassword: z.string(),
       role: z.enum(['President', 'Secretary']),
     })
@@ -168,12 +167,8 @@ export default function RegisterPage() {
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        <SelectItem value="President">
-                          {t('page.role_president')}
-                        </SelectItem>
-                        <SelectItem value="Secretary">
-                          {t('page.role_secretary')}
-                        </SelectItem>
+                        <SelectItem value="President">{t('page.role_president')}</SelectItem>
+                        <SelectItem value="Secretary">{t('page.role_secretary')}</SelectItem>
                       </SelectContent>
                     </Select>
                     <FormMessage />
@@ -181,9 +176,7 @@ export default function RegisterPage() {
                 )}
               />
               <Button type="submit" className="w-full" disabled={isLoading}>
-                {isLoading
-                  ? t('page.submit_button_loading')
-                  : t('page.submit_button')}
+                {isLoading ? t('page.submit_button_loading') : t('page.submit_button')}
               </Button>
             </form>
           </Form>
@@ -192,10 +185,7 @@ export default function RegisterPage() {
           <Separator className="my-4" />
           <p className="text-muted-foreground">
             {t('page.login_prompt')}
-            <Link
-              href="/login"
-              className="ml-1 text-primary hover:underline"
-            >
+            <Link href="/login" className="ml-1 text-primary hover:underline">
               {t('page.login_link')}
             </Link>
           </p>

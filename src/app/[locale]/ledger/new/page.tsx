@@ -1,13 +1,11 @@
 'use client';
 
-import {
-  TransactionForm,
-  type TransactionFormData,
-} from '@/components/ledger/transaction-form';
 import { useRouter } from 'next/navigation';
-import { useToast } from '@/hooks/use-toast';
 import { usePathname } from 'next/navigation';
 import { format } from 'date-fns';
+
+import { useToast } from '@/hooks/use-toast';
+import { TransactionForm, type TransactionFormData } from '@/components/ledger/transaction-form';
 import { getSuggestions } from '@/lib/data';
 
 export default function NewTransactionPage() {
@@ -36,12 +34,8 @@ export default function NewTransactionPage() {
     <div className="flex-1 space-y-4 p-4 md:p-8 pt-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-3xl font-bold tracking-tight">
-            Add New Transaction
-          </h2>
-          <p className="text-muted-foreground">
-            Fill in the details to add a new transaction.
-          </p>
+          <h2 className="text-3xl font-bold tracking-tight">Add New Transaction</h2>
+          <p className="text-muted-foreground">Fill in the details to add a new transaction.</p>
         </div>
       </div>
       <TransactionForm
