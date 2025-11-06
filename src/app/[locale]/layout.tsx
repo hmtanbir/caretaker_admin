@@ -1,11 +1,10 @@
 import type { Metadata } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
-import { AppLayout } from "@/components/layout/app-layout";
 import { getMessages } from 'next-intl/server';
 import { Alegreya, PT_Sans, Noto_Sans_Bengali, Elsie_Swash_Caps } from 'next/font/google';
 import React from 'react';
-import { headers } from 'next/headers';
 
+import { AppLayout } from '@/components/layout/app-layout';
 import '../globals.css';
 import { Toaster } from '@/components/ui/toaster';
 
@@ -43,9 +42,9 @@ type RootLayoutProps = {
   params: { requestLocale: string };
 };
 
-function isLoginRoute(pathname: string) {
-    return pathname.includes('/login');
-}
+// function isLoginRoute(pathname: string) {
+//   return pathname.includes('/login');
+// }
 
 export default async function RootLayout({ children, params }: RootLayoutProps) {
   const { requestLocale } = params;

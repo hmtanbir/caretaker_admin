@@ -1,14 +1,7 @@
 'use client';
 
-import {
-  Bar,
-  BarChart,
-  ResponsiveContainer,
-  XAxis,
-  YAxis,
-  Tooltip,
-  Legend,
-} from 'recharts';
+import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis, Tooltip, Legend } from 'recharts';
+
 import type { MonthlyData } from '@/lib/types';
 
 type IncomeExpenseBarChartProps = {
@@ -41,16 +34,8 @@ export function IncomeExpenseBarChart({ data }: IncomeExpenseBarChartProps) {
             }}
           />
           <Legend />
-          <Bar
-            dataKey="Income"
-            fill="#22c55e"
-            radius={[4, 4, 0, 0]}
-          />
-          <Bar
-            dataKey="Expense"
-            fill="#ef4444"
-            radius={[4, 4, 0, 0]}
-          />
+          <Bar dataKey="Income" fill="#22c55e" radius={[4, 4, 0, 0]} />
+          <Bar dataKey="Expense" fill="#ef4444" radius={[4, 4, 0, 0]} />
         </BarChart>
       </ResponsiveContainer>
     </div>

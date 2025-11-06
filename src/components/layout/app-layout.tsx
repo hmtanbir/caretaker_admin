@@ -1,7 +1,8 @@
-import { SidebarProvider, Sidebar, SidebarInset } from "@/components/ui/sidebar";
-import { SidebarNav } from "@/components/layout/sidebar-nav";
-import { Header } from "@/components/layout/header";
-import { Suspense } from "react";
+import { Suspense } from 'react';
+
+import { SidebarProvider, Sidebar, SidebarInset } from '@/components/ui/sidebar';
+import { SidebarNav } from '@/components/layout/sidebar-nav';
+import { Header } from '@/components/layout/header';
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
   return (

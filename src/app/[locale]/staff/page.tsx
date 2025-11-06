@@ -2,6 +2,9 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
+import { MoreHorizontal, PlusCircle, Edit, Trash2, Search } from 'lucide-react';
+import { usePathname } from 'next/navigation';
+
 import { getStaff, getDistricts } from '@/lib/data';
 import type { Staff } from '@/lib/types';
 import { Button } from '@/components/ui/button';
@@ -28,8 +31,6 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Badge } from '@/components/ui/badge';
-import { MoreHorizontal, PlusCircle, Edit, Trash2, Search } from 'lucide-react';
-import { usePathname } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
 import {
   AlertDialog,
@@ -50,9 +51,7 @@ export default function StaffPage() {
   const locale = pathname.split('/')[1] || 'en';
   const { toast } = useToast();
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
-  const [staffToDelete, setStaffToDelete] = useState<Staff | undefined>(
-    undefined
-  );
+  const [staffToDelete, setStaffToDelete] = useState<Staff | undefined>(undefined);
 
   // Filters
   const [searchTerm, setSearchTerm] = useState('');
@@ -73,13 +72,12 @@ export default function StaffPage() {
       const phoneMatch = s.phone1.includes(searchTerm);
       const apartmentMatch = s.apartment?.toLowerCase().includes(lowercasedSearchTerm) || false;
       const districtSearchMatch = s.district.toLowerCase().includes(lowercasedSearchTerm);
-      
+
       const searchMatch = nameMatch || phoneMatch || apartmentMatch || districtSearchMatch;
 
       const statusMatch = statusFilter === 'all' || s.status === statusFilter;
       const typeMatch = typeFilter === 'all' || s.type === typeFilter;
-      const districtMatch =
-        districtFilter === 'all' || s.district === districtFilter;
+      const districtMatch = districtFilter === 'all' || s.district === districtFilter;
 
       return searchMatch && statusMatch && typeMatch && districtMatch;
     });
@@ -185,19 +183,13 @@ export default function StaffPage() {
             <TableBody>
               {filteredStaff.map((person) => (
                 <TableRow key={person.id}>
-                  <TableCell className="font-medium">
-                    {person.fullName}
-                  </TableCell>
+                  <TableCell className="font-medium">{person.fullName}</TableCell>
                   <TableCell>{person.phone1}</TableCell>
                   <TableCell>
                     <Badge variant="secondary">{person.type}</Badge>
                   </TableCell>
                   <TableCell>
-                    <Badge
-                      variant={
-                        person.status === 'active' ? 'outline' : 'destructive'
-                      }
-                    >
+                    <Badge variant={person.status === 'active' ? 'outline' : 'destructive'}>
                       {person.status}
                     </Badge>
                   </TableCell>
@@ -234,23 +226,18 @@ export default function StaffPage() {
           </Table>
         </CardContent>
       </Card>
-      <AlertDialog
-        open={isDeleteDialogOpen}
-        onOpenChange={setIsDeleteDialogOpen}
-      >
+      <AlertDialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
             <AlertDialogDescription>
-              This action cannot be undone. This will permanently delete the
-              staff member "{staffToDelete?.fullName}".
+              This action cannot be undone. This will permanently delete the staff member "
+              {staffToDelete?.fullName}".
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction onClick={confirmDelete}>
-              Continue
-            </AlertDialogAction>
+            <AlertDialogAction onClick={confirmDelete}>Continue</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

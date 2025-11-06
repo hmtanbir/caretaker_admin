@@ -1,12 +1,11 @@
 'use client';
 
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-} from '@/components/ui/card';
+import { DollarSign, TrendingUp, TrendingDown, Users } from 'lucide-react';
+import { format } from 'date-fns';
+import { useTranslations } from 'next-intl';
+import { useEffect, useState } from 'react';
+
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import {
   Table,
   TableBody,
@@ -16,17 +15,9 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
-import {
-  getFinancialSummary,
-  getRecentTransactions,
-  getMonthlyChartData,
-} from '@/lib/data';
-import { DollarSign, TrendingUp, TrendingDown, Users } from 'lucide-react';
+import { getFinancialSummary, getRecentTransactions, getMonthlyChartData } from '@/lib/data';
 import type { MonthlyData, Transaction } from '@/lib/types';
 import { FinancialChart } from '@/components/financial-chart';
-import { format } from 'date-fns';
-import { useTranslations } from 'next-intl';
-import { useEffect, useState } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
 
 type FinancialSummary = {
@@ -39,9 +30,7 @@ type FinancialSummary = {
 export default function DashboardPage() {
   const t = useTranslations('Dashboard.page');
   const [summary, setSummary] = useState<FinancialSummary | null>(null);
-  const [recentTransactions, setRecentTransactions] = useState<
-    Transaction[] | null
-  >(null);
+  const [recentTransactions, setRecentTransactions] = useState<Transaction[] | null>(null);
   const [chartData, setChartData] = useState<MonthlyData[] | null>(null);
 
   useEffect(() => {
@@ -86,16 +75,12 @@ export default function DashboardPage() {
           ? metricCards.map((metric) => (
               <Card key={metric.title}>
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                  <CardTitle className="text-sm font-medium">
-                    {metric.title}
-                  </CardTitle>
+                  <CardTitle className="text-sm font-medium">{metric.title}</CardTitle>
                   <metric.icon className="h-4 w-4 text-muted-foreground" />
                 </CardHeader>
                 <CardContent>
                   <div className="text-2xl font-bold">{metric.value}</div>
-                  <p className="text-xs text-muted-foreground">
-                    {metric.description}
-                  </p>
+                  <p className="text-xs text-muted-foreground">{metric.description}</p>
                 </CardContent>
               </Card>
             ))
@@ -119,19 +104,13 @@ export default function DashboardPage() {
             <CardDescription>{t('chart_description')}</CardDescription>
           </CardHeader>
           <CardContent className="pl-2">
-            {chartData ? (
-              <FinancialChart data={chartData} />
-            ) : (
-              <Skeleton className="h-[350px]" />
-            )}
+            {chartData ? <FinancialChart data={chartData} /> : <Skeleton className="h-[350px]" />}
           </CardContent>
         </Card>
         <Card className="col-span-4 lg:col-span-3">
           <CardHeader>
             <CardTitle>{t('recent_transactions_title')}</CardTitle>
-            <CardDescription>
-              {t('recent_transactions_description')}
-            </CardDescription>
+            <CardDescription>{t('recent_transactions_description')}</CardDescription>
           </CardHeader>
           <CardContent>
             {recentTransactions ? (
@@ -140,18 +119,14 @@ export default function DashboardPage() {
                   <TableRow>
                     <TableHead>{t('table_header_description')}</TableHead>
                     <TableHead>{t('table_header_category')}</TableHead>
-                    <TableHead className="text-right">
-                      {t('table_header_amount')}
-                    </TableHead>
+                    <TableHead className="text-right">{t('table_header_amount')}</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {recentTransactions.map((transaction) => (
                     <TableRow key={transaction.id}>
                       <TableCell>
-                        <div className="font-medium">
-                          {transaction.description}
-                        </div>
+                        <div className="font-medium">{transaction.description}</div>
                         <div className="text-sm text-muted-foreground md:inline">
                           {format(new Date(transaction.date), 'PPP')}
                         </div>
@@ -159,11 +134,7 @@ export default function DashboardPage() {
                       <TableCell>{transaction.category}</TableCell>
                       <TableCell className="text-right">
                         <Badge
-                          variant={
-                            transaction.type === 'Income'
-                              ? 'outline'
-                              : 'secondary'
-                          }
+                          variant={transaction.type === 'Income' ? 'outline' : 'secondary'}
                           className={
                             transaction.type === 'Income'
                               ? 'text-green-600 border-green-600'
@@ -179,17 +150,17 @@ export default function DashboardPage() {
                 </TableBody>
               </Table>
             ) : (
-               <div className="space-y-4">
+              <div className="space-y-4">
                 {Array.from({ length: 5 }).map((_, index) => (
-                    <div key={index} className="flex justify-between items-center">
-                        <div className="space-y-2">
-                            <Skeleton className="h-4 w-32" />
-                            <Skeleton className="h-3 w-24" />
-                        </div>
-                        <Skeleton className="h-6 w-20 rounded-full" />
+                  <div key={index} className="flex justify-between items-center">
+                    <div className="space-y-2">
+                      <Skeleton className="h-4 w-32" />
+                      <Skeleton className="h-3 w-24" />
                     </div>
+                    <Skeleton className="h-6 w-20 rounded-full" />
+                  </div>
                 ))}
-               </div>
+              </div>
             )}
           </CardContent>
         </Card>

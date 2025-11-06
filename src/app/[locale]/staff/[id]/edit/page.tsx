@@ -1,19 +1,16 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { format } from 'date-fns';
+
 import { StaffForm, type StaffFormData } from '@/components/staff/staff-form';
 import type { Staff } from '@/lib/types';
 import { getStaffById } from '@/lib/data';
-import { useRouter } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
 import { Skeleton } from '@/components/ui/skeleton';
-import { format } from 'date-fns';
 
-export default function EditStaffPage({
-  params,
-}: {
-  params: { id: string; locale: string };
-}) {
+export default function EditStaffPage({ params }: { params: { id: string; locale: string } }) {
   const [staff, setStaff] = useState<Staff | null>(null);
   const router = useRouter();
   const { toast } = useToast();
@@ -23,7 +20,7 @@ export default function EditStaffPage({
   }, [params.id]);
 
   const handleSave = (data: StaffFormData) => {
-     const staffData = {
+    const staffData = {
       ...data,
       joinDate: format(data.joinDate, 'yyyy-MM-dd'),
       leaveDate: data.leaveDate ? format(data.leaveDate, 'yyyy-MM-dd') : undefined,
@@ -63,12 +60,8 @@ export default function EditStaffPage({
     <div className="flex-1 space-y-4 p-4 md:p-8 pt-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-3xl font-bold tracking-tight">
-            Edit Staff Member
-          </h2>
-          <p className="text-muted-foreground">
-            Update the details for {staff.fullName}.
-          </p>
+          <h2 className="text-3xl font-bold tracking-tight">Edit Staff Member</h2>
+          <p className="text-muted-foreground">Update the details for {staff.fullName}.</p>
         </div>
       </div>
       <StaffForm staff={staff} onSave={handleSave} onCancel={handleCancel} />

@@ -1,18 +1,15 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
+
 import { IssueForm, type IssueFormData } from '@/components/issues/issue-form';
 import type { Issue } from '@/lib/types';
 import { getIssueById } from '@/lib/data';
-import { useRouter } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
 import { Skeleton } from '@/components/ui/skeleton';
 
-export default function EditIssuePage({
-  params,
-}: {
-  params: { id: string; locale: string };
-}) {
+export default function EditIssuePage({ params }: { params: { id: string; locale: string } }) {
   const [issue, setIssue] = useState<Issue | null>(null);
   const router = useRouter();
   const { toast } = useToast();
@@ -57,19 +54,11 @@ export default function EditIssuePage({
     <div className="flex-1 space-y-4 p-4 md:p-8 pt-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-3xl font-bold tracking-tight">
-            Edit Issue
-          </h2>
-          <p className="text-muted-foreground">
-            Update the details for this issue.
-          </p>
+          <h2 className="text-3xl font-bold tracking-tight">Edit Issue</h2>
+          <p className="text-muted-foreground">Update the details for this issue.</p>
         </div>
       </div>
-      <IssueForm
-        issue={issue}
-        onSave={handleSave}
-        onCancel={handleCancel}
-      />
+      <IssueForm issue={issue} onSave={handleSave} onCancel={handleCancel} />
     </div>
   );
 }

@@ -1,7 +1,6 @@
-
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import type { DateRange } from 'react-day-picker';
 import {
   startOfMonth,
@@ -13,20 +12,13 @@ import {
   endOfYear,
   format,
 } from 'date-fns';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
+import { Calendar as CalendarIcon, Download } from 'lucide-react';
+import { useTranslations } from 'next-intl';
+
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Calendar } from '@/components/ui/calendar';
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from '@/components/ui/popover';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import {
   Select,
   SelectContent,
@@ -34,18 +26,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { Calendar as CalendarIcon, Download } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import type {
-  CategoricalChartData,
-  MonthlyData,
-  Transaction,
-} from '@/lib/types';
-import {
-  getCategoricalChartData,
-  getYearlyChartData,
-  getTransactionsInRange,
-} from '@/lib/data';
+import type { CategoricalChartData, MonthlyData, Transaction } from '@/lib/types';
+import { getCategoricalChartData, getYearlyChartData, getTransactionsInRange } from '@/lib/data';
 import { CategoryPieChart } from '@/components/reports/category-pie-chart';
 import { IncomeExpenseBarChart } from '@/components/reports/income-expense-bar-chart';
 import {
@@ -57,12 +40,8 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import jsPDF from 'jspdf';
-import { autoTable } from 'jspdf-autotable'
-import { useTranslations } from 'next-intl';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
-import { notoSansBengaliNormal } from '@/lib/fonts';
 import generatePDF from '@/utils/generate-pdf';
 
 export default function ReportsPage() {
@@ -72,29 +51,19 @@ export default function ReportsPage() {
     to: endOfYear(new Date()),
   });
 
-  const [incomeData, setIncomeData] = useState<CategoricalChartData | null>(
-    null
-  );
-  const [expenseData, setExpenseData] = useState<CategoricalChartData | null>(
-    null
-  );
-  const [monthlyChartData, setMonthlyChartData] = useState<
-    MonthlyData[] | null
-  >(null);
-  const [transactionHistory, setTransactionHistory] = useState<
-    Transaction[] | null
-  >(null);
+  const [incomeData, setIncomeData] = useState<CategoricalChartData | null>(null);
+  const [expenseData, setExpenseData] = useState<CategoricalChartData | null>(null);
+  const [monthlyChartData, setMonthlyChartData] = useState<MonthlyData[] | null>(null);
+  const [transactionHistory, setTransactionHistory] = useState<Transaction[] | null>(null);
 
   useEffect(() => {
     if (dateRange?.from && dateRange.to) {
-      getCategoricalChartData(
-        { from: dateRange.from, to: dateRange.to },
-        'Income'
-      ).then(setIncomeData);
-      getCategoricalChartData(
-        { from: dateRange.from, to: dateRange.to },
-        'Expense'
-      ).then(setExpenseData);
+      getCategoricalChartData({ from: dateRange.from, to: dateRange.to }, 'Income').then(
+        setIncomeData,
+      );
+      getCategoricalChartData({ from: dateRange.from, to: dateRange.to }, 'Expense').then(
+        setExpenseData,
+      );
       getTransactionsInRange({
         from: dateRange.from,
         to: dateRange.to,
@@ -134,10 +103,8 @@ export default function ReportsPage() {
     }
   };
 
-  const totalYearlyIncome =
-    monthlyChartData?.reduce((sum, item) => sum + item.Income, 0) || 0;
-  const totalYearlyExpense =
-    monthlyChartData?.reduce((sum, item) => sum + item.Expense, 0) || 0;
+  const totalYearlyIncome = monthlyChartData?.reduce((sum, item) => sum + item.Income, 0) || 0;
+  const totalYearlyExpense = monthlyChartData?.reduce((sum, item) => sum + item.Expense, 0) || 0;
 
   const downloadFullReportPDF = async () => {
     generatePDF({
@@ -150,19 +117,19 @@ export default function ReportsPage() {
         {
           title: t('page.pie_income_title'),
           tableSelector: '#income-pie-chart-table',
-          options: { headStyles: { fillColor: [41, 128, 185] } }
+          options: { headStyles: { fillColor: [41, 128, 185] } },
         },
         {
           title: t('page.pie_expense_title'),
           tableSelector: '#expense-pie-chart-table',
-          options: { headStyles: { fillColor: [41, 128, 185] } }
+          options: { headStyles: { fillColor: [41, 128, 185] } },
         },
         {
           title: t('page.transaction_history_title'),
           tableSelector: '#transaction-history-table',
-          options: { headStyles: { fillColor: [41, 128, 185] } }
-        }
-      ]
+          options: { headStyles: { fillColor: [41, 128, 185] } },
+        },
+      ],
     });
   };
 
@@ -177,9 +144,9 @@ export default function ReportsPage() {
         {
           title: t('page.transaction_history_title'),
           tableSelector: '#transaction-history-table',
-          options: { headStyles: { fillColor: [41, 128, 185] } }
-        }
-      ]
+          options: { headStyles: { fillColor: [41, 128, 185] } },
+        },
+      ],
     });
   };
 
@@ -187,9 +154,7 @@ export default function ReportsPage() {
     <div className="flex-1 space-y-4 p-4 md:p-8 pt-6">
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div className="flex-1">
-          <h2 className="text-3xl font-bold tracking-tight">
-            {t('page.title')}
-          </h2>
+          <h2 className="text-3xl font-bold tracking-tight">{t('page.title')}</h2>
           <p className="text-muted-foreground">{t('page.description')}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -199,12 +164,8 @@ export default function ReportsPage() {
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="this_week">{t('page.this_week')}</SelectItem>
-              <SelectItem value="this_month">
-                {t('page.this_month')}
-              </SelectItem>
-              <SelectItem value="last_month">
-                {t('page.last_month')}
-              </SelectItem>
+              <SelectItem value="this_month">{t('page.this_month')}</SelectItem>
+              <SelectItem value="last_month">{t('page.last_month')}</SelectItem>
               <SelectItem value="this_year">{t('page.this_year')}</SelectItem>
             </SelectContent>
           </Select>
@@ -214,15 +175,14 @@ export default function ReportsPage() {
                 variant={'outline'}
                 className={cn(
                   'w-full sm:w-auto justify-start text-left font-normal',
-                  !dateRange && 'text-muted-foreground'
+                  !dateRange && 'text-muted-foreground',
                 )}
               >
                 <CalendarIcon className="mr-2 h-4 w-4" />
                 {dateRange?.from ? (
                   dateRange.to ? (
                     <>
-                      {format(dateRange.from, 'LLL dd, y')} -{' '}
-                      {format(dateRange.to, 'LLL dd, y')}
+                      {format(dateRange.from, 'LLL dd, y')} - {format(dateRange.to, 'LLL dd, y')}
                     </>
                   ) : (
                     format(dateRange.from, 'LLL dd, y')
@@ -252,11 +212,7 @@ export default function ReportsPage() {
               </div>
             </PopoverContent>
           </Popover>
-          <Button
-            variant="outline"
-            className="w-full sm:w-auto"
-            onClick={downloadFullReportPDF}
-          >
+          <Button variant="outline" className="w-full sm:w-auto" onClick={downloadFullReportPDF}>
             <Download className="mr-2 h-4 w-4" />
             {t('page.download_pdf')}
           </Button>
@@ -283,10 +239,7 @@ export default function ReportsPage() {
           <CardTitle>{t('page.bar_chart_title')}</CardTitle>
           <CardDescription>
             {dateRange?.from && dateRange?.to
-              ? `${format(dateRange.from, 'LLL dd, y')} - ${format(
-                dateRange.to,
-                'LLL dd, y'
-              )}`
+              ? `${format(dateRange.from, 'LLL dd, y')} - ${format(dateRange.to, 'LLL dd, y')}`
               : t('page.bar_chart_date_range_default')}
           </CardDescription>
         </CardHeader>
@@ -305,9 +258,7 @@ export default function ReportsPage() {
                   <TableRow>
                     <TableHead>{t('page.table_header_month')}</TableHead>
                     <TableHead>{t('page.table_header_income')}</TableHead>
-                    <TableHead className="text-right">
-                      {t('page.table_header_expense')}
-                    </TableHead>
+                    <TableHead className="text-right">{t('page.table_header_expense')}</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -315,17 +266,13 @@ export default function ReportsPage() {
                     <TableRow key={item.month}>
                       <TableCell>{item.month}</TableCell>
                       <TableCell>${item.Income.toLocaleString()}</TableCell>
-                      <TableCell className="text-right">
-                        ${item.Expense.toLocaleString()}
-                      </TableCell>
+                      <TableCell className="text-right">${item.Expense.toLocaleString()}</TableCell>
                     </TableRow>
                   ))}
                 </TableBody>
                 <TableFooter>
                   <TableRow>
-                    <TableCell className="font-bold">
-                      {t('page.table_footer_total')}
-                    </TableCell>
+                    <TableCell className="font-bold">{t('page.table_footer_total')}</TableCell>
                     <TableCell className="font-bold">
                       ${totalYearlyIncome.toLocaleString()}
                     </TableCell>
@@ -348,22 +295,14 @@ export default function ReportsPage() {
         <CardHeader className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div className="flex-1">
             <CardTitle>{t('page.transaction_history_title')}</CardTitle>
-            <CardDescription>
-              {t('page.transaction_history_description')}
-            </CardDescription>
+            <CardDescription>{t('page.transaction_history_description')}</CardDescription>
           </div>
           <div className="flex w-full flex-col sm:flex-row sm:w-auto gap-2">
             <Button
               variant="outline"
               onClick={() => {
                 if (!transactionHistory) return;
-                const headers = [
-                  'Date',
-                  'Description',
-                  'Category',
-                  'Type',
-                  'Amount',
-                ];
+                const headers = ['Date', 'Description', 'Category', 'Type', 'Amount'];
                 const rows = transactionHistory.map((t) =>
                   [
                     format(new Date(t.date), 'yyyy-MM-dd'),
@@ -371,11 +310,10 @@ export default function ReportsPage() {
                     t.category,
                     t.type,
                     t.amount,
-                  ].join(',')
+                  ].join(','),
                 );
                 const csvContent =
-                  'data:text/csv;charset=utf-8,' +
-                  [headers.join(','), ...rows].join('\n');
+                  'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows].join('\n');
                 const link = document.createElement('a');
                 link.setAttribute('href', encodeURI(csvContent));
                 link.setAttribute('download', 'transaction_history.csv');
@@ -405,45 +343,27 @@ export default function ReportsPage() {
                 <TableHeader>
                   <TableRow>
                     <TableHead>{t('history_table.header_date')}</TableHead>
-                    <TableHead>
-                      {t('history_table.header_description')}
-                    </TableHead>
-                    <TableHead>
-                      {t('history_table.header_category')}
-                    </TableHead>
+                    <TableHead>{t('history_table.header_description')}</TableHead>
+                    <TableHead>{t('history_table.header_category')}</TableHead>
                     <TableHead>{t('history_table.header_type')}</TableHead>
-                    <TableHead className="text-right">
-                      {t('history_table.header_amount')}
-                    </TableHead>
+                    <TableHead className="text-right">{t('history_table.header_amount')}</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {transactionHistory.map((transaction) => (
                     <TableRow key={transaction.id}>
-                      <TableCell>
-                        {format(new Date(transaction.date), 'PPP')}
-                      </TableCell>
+                      <TableCell>{format(new Date(transaction.date), 'PPP')}</TableCell>
                       <TableCell>{transaction.description}</TableCell>
                       <TableCell>{transaction.category}</TableCell>
                       <TableCell>
-                        <Badge
-                          variant={
-                            transaction.type === 'Income'
-                              ? 'outline'
-                              : 'secondary'
-                          }
-                        >
-                          {t(
-                            `history_table.type_${transaction.type.toLowerCase()}`
-                          )}
+                        <Badge variant={transaction.type === 'Income' ? 'outline' : 'secondary'}>
+                          {t(`history_table.type_${transaction.type.toLowerCase()}`)}
                         </Badge>
                       </TableCell>
                       <TableCell
                         className={cn(
                           'text-right font-medium',
-                          transaction.type === 'Income'
-                            ? 'text-green-600'
-                            : 'text-red-600'
+                          transaction.type === 'Income' ? 'text-green-600' : 'text-red-600',
                         )}
                       >
                         {transaction.type === 'Income' ? '+' : '-'}$
@@ -464,5 +384,3 @@ export default function ReportsPage() {
     </div>
   );
 }
-
-    

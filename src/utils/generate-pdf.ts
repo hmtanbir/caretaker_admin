@@ -1,9 +1,15 @@
 import jsPDF from 'jspdf';
-import { autoTable } from 'jspdf-autotable';
+import { autoTable, UserOptions } from 'jspdf-autotable';
 import { format } from 'date-fns';
+
 import { notoSansBengaliNormal } from '@/lib/fonts';
 
-type AutoTableOptions = Record<string, any>;
+type AutoTableOptions = UserOptions;
+type JsPdfWithAutoTable = jsPDF & {
+  lastAutoTable?: {
+    finalY?: number;
+  };
+};
 
 type TableSection = {
   title: string;
@@ -11,10 +17,12 @@ type TableSection = {
   options?: Partial<AutoTableOptions>;
 };
 
-type DateRange = {
-  from?: Date;
-  to?: Date;
-} | undefined;
+type DateRange =
+  | {
+      from?: Date;
+      to?: Date;
+    }
+  | undefined;
 
 type PDFConfig = {
   title: string;
@@ -69,7 +77,7 @@ const drawTableSection = (
   doc: jsPDF,
   section: TableSection,
   startY: number,
-  showTitle: boolean
+  showTitle: boolean,
 ): number => {
   let currentY = startY;
 
@@ -87,7 +95,7 @@ const drawTableSection = (
   });
 
   // Return the next Y position safely (finalY + spacing)
-  const finalY = (doc as any).lastAutoTable?.finalY || currentY;
+  const finalY = (doc as JsPdfWithAutoTable).lastAutoTable?.finalY || currentY;
   return finalY + 30; // spacing before next section
 };
 

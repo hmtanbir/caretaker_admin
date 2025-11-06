@@ -5,6 +5,10 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { format, parseISO } from 'date-fns';
+import { Calendar as CalendarIcon } from 'lucide-react';
+
+import { Separator } from '../ui/separator';
+
 import { Button } from '@/components/ui/button';
 import {
   Form,
@@ -26,16 +30,10 @@ import {
 import { Card, CardContent } from '@/components/ui/card';
 import type { Staff, Apartment } from '@/lib/types';
 import { getApartments, getDistricts } from '@/lib/data';
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from '@/components/ui/popover';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Calendar } from '@/components/ui/calendar';
-import { Calendar as CalendarIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Switch } from '@/components/ui/switch';
-import { Separator } from '../ui/separator';
 
 const staffSchema = z
   .object({
@@ -48,14 +46,7 @@ const staffSchema = z
     nid: z.string().min(10, 'A valid NID is required.'),
     phone1: z.string().min(1, 'Primary phone number is required.'),
     phone2: z.string().optional(),
-    type: z.enum([
-      'Guard',
-      'Manager',
-      'Housekeeper',
-      'Driver',
-      'Sweeper',
-      'Others',
-    ]),
+    type: z.enum(['Guard', 'Manager', 'Housekeeper', 'Driver', 'Sweeper', 'Others']),
     status: z.enum(['active', 'inactive']),
     joinDate: z.date({ required_error: 'Join date is required.' }),
     leaveDate: z.date().optional(),
@@ -219,10 +210,7 @@ export function StaffForm({ staff, onSave, onCancel }: StaffFormProps) {
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel>District</FormLabel>
-                      <Select
-                        onValueChange={field.onChange}
-                        defaultValue={field.value}
-                      >
+                      <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
                           <SelectTrigger>
                             <SelectValue placeholder="Select a district" />
@@ -265,10 +253,7 @@ export function StaffForm({ staff, onSave, onCancel }: StaffFormProps) {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Type</FormLabel>
-                    <Select
-                      onValueChange={field.onChange}
-                      defaultValue={field.value}
-                    >
+                    <Select onValueChange={field.onChange} defaultValue={field.value}>
                       <FormControl>
                         <SelectTrigger>
                           <SelectValue placeholder="Select staff type" />
@@ -325,10 +310,7 @@ export function StaffForm({ staff, onSave, onCancel }: StaffFormProps) {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Status</FormLabel>
-                    <Select
-                      onValueChange={field.onChange}
-                      defaultValue={field.value}
-                    >
+                    <Select onValueChange={field.onChange} defaultValue={field.value}>
                       <FormControl>
                         <SelectTrigger>
                           <SelectValue placeholder="Select a status" />
@@ -349,10 +331,7 @@ export function StaffForm({ staff, onSave, onCancel }: StaffFormProps) {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Apartment (Optional)</FormLabel>
-                    <Select
-                      onValueChange={field.onChange}
-                      value={field.value || 'none'}
-                    >
+                    <Select onValueChange={field.onChange} value={field.value || 'none'}>
                       <FormControl>
                         <SelectTrigger>
                           <SelectValue placeholder="Assign an apartment" />
@@ -379,18 +358,11 @@ export function StaffForm({ staff, onSave, onCancel }: StaffFormProps) {
               render={({ field }) => (
                 <FormItem className="flex flex-row items-center justify-between rounded-lg border p-4">
                   <div className="space-y-0.5">
-                    <FormLabel className="text-base">
-                      Presently Working
-                    </FormLabel>
-                    <FormDescription>
-                      Is this staff member currently working?
-                    </FormDescription>
+                    <FormLabel className="text-base">Presently Working</FormLabel>
+                    <FormDescription>Is this staff member currently working?</FormDescription>
                   </div>
                   <FormControl>
-                    <Switch
-                      checked={field.value}
-                      onCheckedChange={field.onChange}
-                    />
+                    <Switch checked={field.value} onCheckedChange={field.onChange} />
                   </FormControl>
                 </FormItem>
               )}
@@ -413,11 +385,7 @@ export function StaffForm({ staff, onSave, onCancel }: StaffFormProps) {
                               !field.value && 'text-muted-foreground'
                             )}
                           >
-                            {field.value ? (
-                              format(field.value, 'PPP')
-                            ) : (
-                              <span>Pick a date</span>
-                            )}
+                            {field.value ? format(field.value, 'PPP') : <span>Pick a date</span>}
                             <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
                           </Button>
                         </FormControl>
@@ -452,11 +420,7 @@ export function StaffForm({ staff, onSave, onCancel }: StaffFormProps) {
                               !field.value && 'text-muted-foreground'
                             )}
                           >
-                            {field.value ? (
-                              format(field.value, 'PPP')
-                            ) : (
-                              <span>Pick a date</span>
-                            )}
+                            {field.value ? format(field.value, 'PPP') : <span>Pick a date</span>}
                             <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
                           </Button>
                         </FormControl>

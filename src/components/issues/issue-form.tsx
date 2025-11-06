@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
+
 import { Button } from '@/components/ui/button';
 import {
   Form,
@@ -41,11 +42,7 @@ type IssueFormProps = {
   onCancel: () => void;
 };
 
-export function IssueForm({
-  issue,
-  onSave,
-  onCancel,
-}: IssueFormProps) {
+export function IssueForm({ issue, onSave, onCancel }: IssueFormProps) {
   const [people, setPeople] = useState<Person[]>([]);
   const form = useForm<IssueFormData>({
     resolver: zodResolver(issueSchema),
@@ -108,10 +105,7 @@ export function IssueForm({
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Status</FormLabel>
-                    <Select
-                      onValueChange={field.onChange}
-                      defaultValue={field.value}
-                    >
+                    <Select onValueChange={field.onChange} defaultValue={field.value}>
                       <FormControl>
                         <SelectTrigger>
                           <SelectValue placeholder="Select a status" />

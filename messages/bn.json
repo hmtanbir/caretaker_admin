@@ -463,7 +463,7 @@
       "delete_dialog_description": "এই কাজটি ফিরিয়ে আনা যাবে না। এটি স্থায়ীভাবে কমিটির ভূমিকা \"{name}\" মুছে ফেলবে।"
     },
     "edit_page": {
-      "title":  "কমিটির পদ সম্পাদনা করুন",
+      "title": "কমিটির পদ সম্পাদনা করুন",
       "description": "{name} এর জন্য নাম আপডেট করুন"
     },
     "new_page": {
@@ -534,7 +534,7 @@
       "table_header_amount": "পরিমাণ",
       "table_header_percentage": "শতাংশ"
     },
-    "history_table" : {
+    "history_table": {
       "title": "লেনদেনের ইতিহাসের প্রতিবেদন",
       "description": "একটি নির্দিষ্ট তারিখের লেনদেনের ইতিহাস",
       "header_date": "তারিখ",

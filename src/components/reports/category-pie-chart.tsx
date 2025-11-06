@@ -1,21 +1,8 @@
-
 'use client';
 
-import {
-  PieChart,
-  Pie,
-  Cell,
-  Tooltip,
-  ResponsiveContainer,
-  Legend,
-} from 'recharts';
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-} from '@/components/ui/card';
+import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer, Legend } from 'recharts';
+
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import {
   Table,
   TableBody,
@@ -45,22 +32,22 @@ type CategoryPieChartProps = {
 export function CategoryPieChart({ title, data, id, tableId }: CategoryPieChartProps) {
   if (!data) {
     return (
-        <Card id={id}>
-            <CardHeader>
-                <Skeleton className="h-6 w-1/2" />
-                <Skeleton className="h-4 w-3/4 mt-1" />
-            </CardHeader>
-            <CardContent>
-                <div className="flex items-center justify-center h-[200px]">
-                    <Skeleton className="h-48 w-48 rounded-full" />
-                </div>
-                 <Skeleton className="h-32 w-full mt-4" />
-            </CardContent>
-        </Card>
+      <Card id={id}>
+        <CardHeader>
+          <Skeleton className="h-6 w-1/2" />
+          <Skeleton className="h-4 w-3/4 mt-1" />
+        </CardHeader>
+        <CardContent>
+          <div className="flex items-center justify-center h-[200px]">
+            <Skeleton className="h-48 w-48 rounded-full" />
+          </div>
+          <Skeleton className="h-32 w-full mt-4" />
+        </CardContent>
+      </Card>
     );
   }
-  
-  const description = `Total: $${data.total.toLocaleString()}`
+
+  const description = `Total: $${data.total.toLocaleString()}`;
 
   return (
     <Card id={id}>

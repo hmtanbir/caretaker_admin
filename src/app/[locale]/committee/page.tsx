@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import { Search } from 'lucide-react';
+
 import { getCommittees, getApartments, getCommitteeRoles } from '@/lib/data';
 import type { Committee, Apartment, CommitteeRole } from '@/lib/types';
 import { Card, CardContent } from '@/components/ui/card';
@@ -21,7 +23,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { Search } from 'lucide-react';
 
 export default function CommitteePage() {
   const [committees, setCommittees] = useState<Committee[]>([]);
@@ -39,16 +40,10 @@ export default function CommitteePage() {
 
   const filteredCommittees = useMemo(() => {
     return committees
+      .filter((committee) => committee.name.toLowerCase().includes(searchTerm.toLowerCase()))
+      .filter((committee) => (roleFilter === 'all' ? true : committee.committeeRole === roleFilter))
       .filter((committee) =>
-        committee.name.toLowerCase().includes(searchTerm.toLowerCase())
-      )
-      .filter((committee) =>
-        roleFilter === 'all' ? true : committee.committeeRole === roleFilter
-      )
-      .filter((committee) =>
-        apartmentFilter === 'all'
-          ? true
-          : committee.apartments.includes(apartmentFilter)
+        apartmentFilter === 'all' ? true : committee.apartments.includes(apartmentFilter),
       );
   }, [committees, searchTerm, roleFilter, apartmentFilter]);
 
@@ -57,9 +52,7 @@ export default function CommitteePage() {
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-3xl font-bold tracking-tight">Committee</h2>
-          <p className="text-muted-foreground">
-            A list of all committee members.
-          </p>
+          <p className="text-muted-foreground">A list of all committee members.</p>
         </div>
       </div>
       <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
@@ -115,7 +108,7 @@ export default function CommitteePage() {
                 <TableRow key={committee.id}>
                   <TableCell className="font-medium">{committee.name}</TableCell>
                   <TableCell>
-                     <Badge variant="secondary">{committee.committeeRole}</Badge>
+                    <Badge variant="secondary">{committee.committeeRole}</Badge>
                   </TableCell>
                   <TableCell>
                     <div className="flex flex-wrap gap-1">

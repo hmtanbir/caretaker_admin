@@ -1,19 +1,25 @@
-
 'use client';
 
 import * as React from 'react';
 import { Paintbrush } from 'lucide-react';
+
 import { Button } from '@/components/ui/button';
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from '@/components/ui/popover';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { cn } from '@/lib/utils';
 
 const colorPalette = [
-  '#ef4444', '#f97316', '#eab308', '#84cc16', '#22c55e', '#14b8a6', 
-  '#06b6d4', '#3b82f6', '#8b5cf6', '#d946ef', '#ec4899', '#78716c'
+  '#ef4444',
+  '#f97316',
+  '#eab308',
+  '#84cc16',
+  '#22c55e',
+  '#14b8a6',
+  '#06b6d4',
+  '#3b82f6',
+  '#8b5cf6',
+  '#d946ef',
+  '#ec4899',
+  '#78716c',
 ];
 
 interface ColorPickerProps {
@@ -29,15 +35,12 @@ export function ColorPicker({ color, setColor }: ColorPickerProps) {
           variant={'outline'}
           className={cn(
             'w-full justify-start text-left font-normal',
-            !color && 'text-muted-foreground'
+            !color && 'text-muted-foreground',
           )}
         >
           <div className="flex w-full items-center gap-2">
             {color ? (
-              <div
-                className="h-4 w-4 rounded-full border"
-                style={{ backgroundColor: color }}
-              />
+              <div className="h-4 w-4 rounded-full border" style={{ backgroundColor: color }} />
             ) : (
               <Paintbrush className="h-4 w-4" />
             )}
@@ -52,7 +55,7 @@ export function ColorPicker({ color, setColor }: ColorPickerProps) {
               key={c}
               className={cn(
                 'h-8 w-8 rounded-full border-2 transition-transform hover:scale-110',
-                color === c ? 'border-primary' : 'border-transparent'
+                color === c ? 'border-primary' : 'border-transparent',
               )}
               style={{ backgroundColor: c }}
               onClick={() => setColor(c)}

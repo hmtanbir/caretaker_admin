@@ -1,10 +1,12 @@
 'use client';
 
+import { PlusCircle, MoreHorizontal, Edit } from 'lucide-react';
+import Link from 'next/link';
+import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
+
 import { getPeople } from '@/lib/data';
-import {
-  Card,
-  CardContent,
-} from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import {
   Table,
   TableBody,
@@ -13,12 +15,9 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { PlusCircle, MoreHorizontal, Edit } from 'lucide-react';
-import Link from 'next/link';
-import { useEffect, useState } from 'react';
 import type { Person } from '@/lib/types';
 import {
   DropdownMenu,
@@ -26,7 +25,6 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { usePathname } from 'next/navigation';
 
 export default function RegistryPage() {
   const [people, setPeople] = useState<Person[]>([]);
@@ -41,12 +39,8 @@ export default function RegistryPage() {
     <div className="flex-1 space-y-4 p-4 md:p-8 pt-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-3xl font-bold tracking-tight">
-            Owners & Tenants
-          </h2>
-          <p className="text-muted-foreground">
-            Manage all property owners and tenants.
-          </p>
+          <h2 className="text-3xl font-bold tracking-tight">Owners & Tenants</h2>
+          <p className="text-muted-foreground">Manage all property owners and tenants.</p>
         </div>
         <Button asChild>
           <Link href={`/${locale}/registry/new`}>
@@ -82,9 +76,7 @@ export default function RegistryPage() {
                   </TableCell>
                   <TableCell>
                     <Badge
-                      variant={
-                        person.type === 'Owner' ? 'default' : 'secondary'
-                      }
+                      variant={person.type === 'Owner' ? 'default' : 'secondary'}
                       className={
                         person.type === 'Owner'
                           ? 'bg-primary/20 text-primary-foreground hover:bg-primary/30'
@@ -96,7 +88,7 @@ export default function RegistryPage() {
                   </TableCell>
                   <TableCell>{person.property}</TableCell>
                   <TableCell>{person.committeeRole || 'N/A'}</TableCell>
-                   <TableCell>
+                  <TableCell>
                     <Badge variant={person.status === 'active' ? 'outline' : 'secondary'}>
                       {person.status}
                     </Badge>

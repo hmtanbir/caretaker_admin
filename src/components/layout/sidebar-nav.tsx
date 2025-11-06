@@ -1,15 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname, useRouter } from '@/navigation';
-import {
-  SidebarHeader,
-  SidebarMenu,
-  SidebarMenuItem,
-  SidebarMenuButton,
-  SidebarFooter,
-  SidebarContent,
-} from '@/components/ui/sidebar';
 import {
   Building2,
   LayoutDashboard,
@@ -23,11 +14,21 @@ import {
   UserCog,
   PieChart,
   LogOut,
-  UserSquare,
 } from 'lucide-react';
-import { cn } from '@/lib/utils';
 import { useTranslations } from 'next-intl';
+
 import { Button } from '../ui/button';
+
+import { usePathname, useRouter } from '@/navigation';
+import {
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuItem,
+  SidebarMenuButton,
+  SidebarFooter,
+  SidebarContent,
+} from '@/components/ui/sidebar';
+import { cn } from '@/lib/utils';
 
 export function SidebarNav() {
   const pathname = usePathname();
@@ -131,11 +132,7 @@ export function SidebarNav() {
         </SidebarMenu>
       </SidebarContent>
       <SidebarFooter>
-        <Button
-          variant="ghost"
-          className="w-full justify-start"
-          onClick={handleLogout}
-        >
+        <Button variant="ghost" className="w-full justify-start" onClick={handleLogout}>
           <LogOut className="mr-2 h-4 w-4" />
           <span>{t('logout')}</span>
         </Button>

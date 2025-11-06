@@ -4,6 +4,9 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
+import { Building2 } from 'lucide-react';
+import { useTranslations } from 'next-intl';
+
 import { Button } from '@/components/ui/button';
 import {
   Form,
@@ -24,9 +27,7 @@ import {
 } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter, Link } from '@/navigation';
-import { Building2 } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
-import { useTranslations } from 'next-intl';
 
 export default function LoginPage() {
   const t = useTranslations('Login');
@@ -115,9 +116,7 @@ export default function LoginPage() {
                 )}
               />
               <Button type="submit" className="w-full" disabled={isLoading}>
-                {isLoading
-                  ? t('page.submit_button_loading')
-                  : t('page.submit_button')}
+                {isLoading ? t('page.submit_button_loading') : t('page.submit_button')}
               </Button>
             </form>
           </Form>
@@ -126,10 +125,7 @@ export default function LoginPage() {
           <Separator className="my-4" />
           <p className="text-muted-foreground">
             {t('page.register_prompt')}
-            <Link
-              href="/register"
-              className="ml-1 text-primary hover:underline"
-            >
+            <Link href="/register" className="ml-1 text-primary hover:underline">
               {t('page.register_link')}
             </Link>
           </p>

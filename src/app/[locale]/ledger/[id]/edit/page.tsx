@@ -1,18 +1,15 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import {
-  TransactionForm,
-  type TransactionFormData,
-} from '@/components/ledger/transaction-form';
+import { useRouter } from 'next/navigation';
+import { format } from 'date-fns';
+
+import { TransactionForm, type TransactionFormData } from '@/components/ledger/transaction-form';
 import type { Transaction } from '@/lib/types';
 import { getTransactions } from '@/lib/data'; // Assuming a function to get a single transaction by ID
-import { useRouter } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
 import { Skeleton } from '@/components/ui/skeleton';
-import { format } from 'date-fns';
 import { getSuggestions } from '@/lib/data';
-
 
 export default function EditTransactionPage({
   params,
@@ -68,12 +65,8 @@ export default function EditTransactionPage({
     <div className="flex-1 space-y-4 p-4 md:p-8 pt-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-3xl font-bold tracking-tight">
-            Edit Transaction
-          </h2>
-          <p className="text-muted-foreground">
-            Update the details for this transaction.
-          </p>
+          <h2 className="text-3xl font-bold tracking-tight">Edit Transaction</h2>
+          <p className="text-muted-foreground">Update the details for this transaction.</p>
         </div>
       </div>
       <TransactionForm

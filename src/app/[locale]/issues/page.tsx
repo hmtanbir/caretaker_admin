@@ -2,6 +2,19 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
+import {
+  MoreHorizontal,
+  PlusCircle,
+  Edit,
+  Trash2,
+  Search,
+  Calendar as CalendarIcon,
+} from 'lucide-react';
+import { usePathname } from 'next/navigation';
+import { format } from 'date-fns';
+import type { DateRange } from 'react-day-picker';
+import { useTranslations } from 'next-intl';
+
 import { getIssues, getPeople, getApartments } from '@/lib/data';
 import type { Issue, Person, Apartment } from '@/lib/types';
 import { Button } from '@/components/ui/button';
@@ -28,15 +41,6 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Badge } from '@/components/ui/badge';
-import {
-  MoreHorizontal,
-  PlusCircle,
-  Edit,
-  Trash2,
-  Search,
-  Calendar as CalendarIcon,
-} from 'lucide-react';
-import { usePathname } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
 import {
   AlertDialog,
@@ -49,16 +53,9 @@ import {
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
 import { Input } from '@/components/ui/input';
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from '@/components/ui/popover';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Calendar } from '@/components/ui/calendar';
-import { format } from 'date-fns';
-import type { DateRange } from 'react-day-picker';
 import { cn } from '@/lib/utils';
-import { useTranslations } from 'next-intl';
 
 export default function IssuesPage() {
   const t = useTranslations('Issues.page');
@@ -70,9 +67,7 @@ export default function IssuesPage() {
   const locale = pathname.split('/')[1] || 'en';
   const { toast } = useToast();
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
-  const [issueToDelete, setIssueToDelete] = useState<Issue | undefined>(
-    undefined
-  );
+  const [issueToDelete, setIssueToDelete] = useState<Issue | undefined>(undefined);
 
   // Filters
   const [searchTerm, setSearchTerm] = useState('');
@@ -90,21 +85,11 @@ export default function IssuesPage() {
 
   const filteredIssues = useMemo(() => {
     return issues
-      .filter((issue) =>
-        issue.name.toLowerCase().includes(searchTerm.toLowerCase())
-      )
-      .filter((issue) =>
-        statusFilter === 'all' ? true : issue.status === statusFilter
-      )
-      .filter((issue) =>
-        createdByFilter === 'all' ? true : issue.createdBy === createdByFilter
-      )
-      .filter((issue) =>
-        userTypeFilter === 'all' ? true : issue.userType === userTypeFilter
-      )
-      .filter((issue) =>
-        apartmentFilter === 'all' ? true : issue.apartment === apartmentFilter
-      )
+      .filter((issue) => issue.name.toLowerCase().includes(searchTerm.toLowerCase()))
+      .filter((issue) => (statusFilter === 'all' ? true : issue.status === statusFilter))
+      .filter((issue) => (createdByFilter === 'all' ? true : issue.createdBy === createdByFilter))
+      .filter((issue) => (userTypeFilter === 'all' ? true : issue.userType === userTypeFilter))
+      .filter((issue) => (apartmentFilter === 'all' ? true : issue.apartment === apartmentFilter))
       .filter((issue) => {
         if (!dateRange?.from) return true;
         const issueDate = new Date(issue.createdAt);
@@ -145,7 +130,7 @@ export default function IssuesPage() {
     setIsDeleteDialogOpen(false);
     setIssueToDelete(undefined);
   };
-  
+
   const getStatusBadgeVariant = (status: Issue['status']) => {
     switch (status) {
       case 'Open':
@@ -164,9 +149,7 @@ export default function IssuesPage() {
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-3xl font-bold tracking-tight">{t('title')}</h2>
-          <p className="text-muted-foreground">
-            {t('description')}
-          </p>
+          <p className="text-muted-foreground">{t('description')}</p>
         </div>
         <Button asChild>
           <Link href={`/${locale}/issues/new`}>
@@ -177,18 +160,20 @@ export default function IssuesPage() {
       </div>
 
       <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
-         <div className="relative col-span-full xl:col-span-2">
-           <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-           <Input
-             type="search"
-             placeholder={t('search_placeholder')}
-             className="w-full rounded-lg bg-background pl-8"
-             value={searchTerm}
-             onChange={(e) => setSearchTerm(e.target.value)}
-           />
-         </div>
+        <div className="relative col-span-full xl:col-span-2">
+          <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+          <Input
+            type="search"
+            placeholder={t('search_placeholder')}
+            className="w-full rounded-lg bg-background pl-8"
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+          />
+        </div>
         <Select value={statusFilter} onValueChange={setStatusFilter}>
-          <SelectTrigger><SelectValue placeholder={t('filter_status_placeholder')} /></SelectTrigger>
+          <SelectTrigger>
+            <SelectValue placeholder={t('filter_status_placeholder')} />
+          </SelectTrigger>
           <SelectContent>
             <SelectItem value="all">{t('all_statuses')}</SelectItem>
             <SelectItem value="Open">{t('status_open')}</SelectItem>
@@ -197,16 +182,22 @@ export default function IssuesPage() {
           </SelectContent>
         </Select>
         <Select value={createdByFilter} onValueChange={setCreatedByFilter}>
-          <SelectTrigger><SelectValue placeholder={t('filter_creator_placeholder')} /></SelectTrigger>
+          <SelectTrigger>
+            <SelectValue placeholder={t('filter_creator_placeholder')} />
+          </SelectTrigger>
           <SelectContent>
             <SelectItem value="all">{t('all_creators')}</SelectItem>
-            {Array.from(new Set(people.map(p => p.name))).map(name => (
-              <SelectItem key={name} value={name}>{name}</SelectItem>
+            {Array.from(new Set(people.map((p) => p.name))).map((name) => (
+              <SelectItem key={name} value={name}>
+                {name}
+              </SelectItem>
             ))}
           </SelectContent>
         </Select>
-         <Select value={userTypeFilter} onValueChange={setUserTypeFilter}>
-          <SelectTrigger><SelectValue placeholder={t('filter_user_type_placeholder')} /></SelectTrigger>
+        <Select value={userTypeFilter} onValueChange={setUserTypeFilter}>
+          <SelectTrigger>
+            <SelectValue placeholder={t('filter_user_type_placeholder')} />
+          </SelectTrigger>
           <SelectContent>
             <SelectItem value="all">{t('all_user_types')}</SelectItem>
             <SelectItem value="Owner">{t('owner')}</SelectItem>
@@ -214,11 +205,15 @@ export default function IssuesPage() {
           </SelectContent>
         </Select>
         <Select value={apartmentFilter} onValueChange={setApartmentFilter}>
-          <SelectTrigger><SelectValue placeholder={t('filter_apartment_placeholder')} /></SelectTrigger>
+          <SelectTrigger>
+            <SelectValue placeholder={t('filter_apartment_placeholder')} />
+          </SelectTrigger>
           <SelectContent>
             <SelectItem value="all">{t('all_apartments')}</SelectItem>
-            {apartments.map(apt => (
-              <SelectItem key={apt.id} value={apt.name}>{apt.name}</SelectItem>
+            {apartments.map((apt) => (
+              <SelectItem key={apt.id} value={apt.name}>
+                {apt.name}
+              </SelectItem>
             ))}
           </SelectContent>
         </Select>
@@ -226,14 +221,16 @@ export default function IssuesPage() {
           <PopoverTrigger asChild>
             <Button
               variant={'outline'}
-              className={cn('w-full justify-start text-left font-normal col-span-full sm:col-span-1', !dateRange && 'text-muted-foreground')}
+              className={cn(
+                'w-full justify-start text-left font-normal col-span-full sm:col-span-1',
+                !dateRange && 'text-muted-foreground',
+              )}
             >
               <CalendarIcon className="mr-2 h-4 w-4" />
               {dateRange?.from ? (
                 dateRange.to ? (
                   <>
-                    {format(dateRange.from, 'LLL dd, y')} -{' '}
-                    {format(dateRange.to, 'LLL dd, y')}
+                    {format(dateRange.from, 'LLL dd, y')} - {format(dateRange.to, 'LLL dd, y')}
                   </>
                 ) : (
                   format(dateRange.from, 'LLL dd, y')
@@ -253,7 +250,9 @@ export default function IssuesPage() {
               numberOfMonths={2}
             />
             <div className="p-2 border-t">
-              <Button variant="outline" className="w-full" onClick={() => setDateRange(undefined)}>{t('clear')}</Button>
+              <Button variant="outline" className="w-full" onClick={() => setDateRange(undefined)}>
+                {t('clear')}
+              </Button>
             </div>
           </PopoverContent>
         </Popover>
@@ -279,9 +278,7 @@ export default function IssuesPage() {
                 <TableRow key={issue.id}>
                   <TableCell className="font-medium">{issue.name}</TableCell>
                   <TableCell>
-                    <Badge variant={getStatusBadgeVariant(issue.status)}>
-                      {issue.status}
-                    </Badge>
+                    <Badge variant={getStatusBadgeVariant(issue.status)}>{issue.status}</Badge>
                   </TableCell>
                   <TableCell>{issue.createdBy}</TableCell>
                   <TableCell>{issue.userType}</TableCell>
@@ -319,22 +316,17 @@ export default function IssuesPage() {
           </Table>
         </CardContent>
       </Card>
-      <AlertDialog
-        open={isDeleteDialogOpen}
-        onOpenChange={setIsDeleteDialogOpen}
-      >
+      <AlertDialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>{t('delete_dialog_title')}</AlertDialogTitle>
             <AlertDialogDescription>
-              {t('delete_dialog_description', { name: issueToDelete?.name })}
+              {t('delete_dialog_description', { name: issueToDelete?.name ?? '' })}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>{tCommon('cancel')}</AlertDialogCancel>
-            <AlertDialogAction onClick={confirmDelete}>
-              {tCommon('continue')}
-            </AlertDialogAction>
+            <AlertDialogAction onClick={confirmDelete}>{tCommon('continue')}</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

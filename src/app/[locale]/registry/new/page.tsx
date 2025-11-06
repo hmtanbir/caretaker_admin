@@ -1,8 +1,9 @@
 'use client';
 
+import { useRouter } from 'next/navigation';
+
 import { PersonForm } from '@/components/registry/person-form';
 import type { Person } from '@/lib/types';
-import { useRouter } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
 
 export default function NewPersonPage() {
@@ -26,12 +27,10 @@ export default function NewPersonPage() {
 
   return (
     <div className="flex-1 space-y-4 p-4 md:p-8 pt-6">
-       <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between">
         <div>
           <h2 className="text-3xl font-bold tracking-tight">Add New Person</h2>
-          <p className="text-muted-foreground">
-            Fill in the details to add a new owner or tenant.
-          </p>
+          <p className="text-muted-foreground">Fill in the details to add a new owner or tenant.</p>
         </div>
       </div>
       <PersonForm onSave={handleSave} onCancel={handleCancel} />

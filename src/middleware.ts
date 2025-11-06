@@ -3,9 +3,10 @@ import createMiddleware from 'next-intl/middleware';
 
 import { locales } from './navigation';
 
+const DEFAULT_LANGUAGE = 'en';
 const intlMiddleware = createMiddleware({
   locales,
-  defaultLocale: 'en',
+  defaultLocale: DEFAULT_LANGUAGE,
   localeDetection: false, // disables browser language detection
   localePrefix: 'always',
 });
@@ -15,7 +16,7 @@ export default function middleware(req: NextRequest) {
 
   // Always redirect `/` to `/bn`
   if (pathname === '/') {
-    return NextResponse.redirect(new URL('/bn', req.url));
+    return NextResponse.redirect(new URL('/' + DEFAULT_LANGUAGE, req.url));
   }
 
   return intlMiddleware(req);

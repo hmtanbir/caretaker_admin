@@ -1,10 +1,11 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
+import { useLocale } from 'next-intl';
+
 import { usePathname, useRouter } from '@/navigation';
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import { useIsMobile } from '@/hooks/use-mobile';
-import { useTranslations } from 'next-intl';
-import { useLocale } from 'next-intl';
 import {
   Select,
   SelectContent,
@@ -13,7 +14,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 
-const getPageTitle = (pathname: string, t: any) => {
+const getPageTitle = (pathname: string, t: (key: string) => string) => {
   const normalizedPath = pathname.substring(1) || '/';
 
   switch (normalizedPath) {

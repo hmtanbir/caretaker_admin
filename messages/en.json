@@ -534,7 +534,7 @@
       "table_header_amount": "Amount",
       "table_header_percentage": "Percentage"
     },
-    "history_table" : {
+    "history_table": {
       "title": "Transaction History Report",
       "description": "Transaction history for a certain date",
       "header_date": "Date",

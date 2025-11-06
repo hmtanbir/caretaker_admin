@@ -1,6 +1,12 @@
 'use client';
 
 import { useState } from 'react';
+import { PlusCircle, MoreHorizontal, Edit, Trash2 } from 'lucide-react';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
+import React from 'react';
+
 import { getApartments } from '@/lib/data';
 import { Card, CardContent } from '@/components/ui/card';
 import {
@@ -47,12 +53,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { PlusCircle, MoreHorizontal, Edit, Trash2 } from 'lucide-react';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
 import type { Apartment } from '@/lib/types';
-import React from 'react';
 import { useToast } from '@/hooks/use-toast';
 
 const apartmentSchema = z.object({
@@ -62,10 +63,7 @@ const apartmentSchema = z.object({
     .number()
     .int()
     .min(0, { message: 'Floor number must be a positive number.' }),
-  size: z.coerce
-    .number()
-    .int()
-    .min(1, { message: 'Size must be a positive number.' }),
+  size: z.coerce.number().int().min(1, { message: 'Size must be a positive number.' }),
 });
 
 type ApartmentFormData = z.infer<typeof apartmentSchema>;
@@ -97,9 +95,7 @@ const ApartmentForm = ({
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
         <DialogHeader>
-          <DialogTitle>
-            {apartment ? 'Edit Apartment' : 'Add New Apartment'}
-          </DialogTitle>
+          <DialogTitle>{apartment ? 'Edit Apartment' : 'Add New Apartment'}</DialogTitle>
           <DialogDescription>
             {apartment
               ? 'Update the details of the existing apartment.'
@@ -170,14 +166,10 @@ const ApartmentForm = ({
 export default function ApartmentsPage() {
   const [apartments, setApartments] = React.useState<Apartment[]>([]);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
-  const [editingApartment, setEditingApartment] = useState<
-    Apartment | undefined
-  >(undefined);
+  const [editingApartment, setEditingApartment] = useState<Apartment | undefined>(undefined);
   const { toast } = useToast();
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
-  const [apartmentToDelete, setApartmentToDelete] = useState<
-    Apartment | undefined
-  >(undefined);
+  const [apartmentToDelete, setApartmentToDelete] = useState<Apartment | undefined>(undefined);
 
   React.useEffect(() => {
     getApartments().then(setApartments);
@@ -187,10 +179,8 @@ export default function ApartmentsPage() {
     if (editingApartment) {
       setApartments(
         apartments.map((apt) =>
-          apt.id === editingApartment.id
-            ? { ...apt, ...data, id: editingApartment.id }
-            : apt
-        )
+          apt.id === editingApartment.id ? { ...apt, ...data, id: editingApartment.id } : apt,
+        ),
       );
       toast({
         title: 'Success',
@@ -232,9 +222,7 @@ export default function ApartmentsPage() {
 
   const confirmDelete = () => {
     if (apartmentToDelete) {
-      setApartments(
-        apartments.filter((apt) => apt.id !== apartmentToDelete.id)
-      );
+      setApartments(apartments.filter((apt) => apt.id !== apartmentToDelete.id));
       toast({
         title: 'Success',
         description: `Apartment "${apartmentToDelete.name}" has been deleted.`,
@@ -250,9 +238,7 @@ export default function ApartmentsPage() {
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-3xl font-bold tracking-tight">Apartments</h2>
-          <p className="text-muted-foreground">
-            Manage all apartments in the property.
-          </p>
+          <p className="text-muted-foreground">Manage all apartments in the property.</p>
         </div>
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
           <DialogTrigger asChild>
@@ -316,27 +302,20 @@ export default function ApartmentsPage() {
           </Table>
         </CardContent>
       </Card>
-      <AlertDialog
-        open={isDeleteDialogOpen}
-        onOpenChange={setIsDeleteDialogOpen}
-      >
+      <AlertDialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
             <AlertDialogDescription>
-              This action cannot be undone. This will permanently delete the
-              apartment "{apartmentToDelete?.name}".
+              This action cannot be undone. This will permanently delete the apartment "
+              {apartmentToDelete?.name}".
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel
-              onClick={() => setApartmentToDelete(undefined)}
-            >
+            <AlertDialogCancel onClick={() => setApartmentToDelete(undefined)}>
               Cancel
             </AlertDialogCancel>
-            <AlertDialogAction onClick={confirmDelete}>
-              Continue
-            </AlertDialogAction>
+            <AlertDialogAction onClick={confirmDelete}>Continue</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

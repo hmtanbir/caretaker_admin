@@ -3,6 +3,9 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
+import { useEffect, useState } from 'react';
+import { useTranslations } from 'next-intl';
+
 import { Button } from '@/components/ui/button';
 import {
   Form,
@@ -22,9 +25,7 @@ import {
 } from '@/components/ui/select';
 import { Card, CardContent } from '@/components/ui/card';
 import type { Person, Apartment, CommitteeRole } from '@/lib/types';
-import { useEffect, useState } from 'react';
 import { getApartments, getCommitteeRoles } from '@/lib/data';
-import { useTranslations } from 'next-intl';
 
 const personSchema = z
   .object({
@@ -48,7 +49,7 @@ const personSchema = z
     {
       message: 'NID is required for tenants.',
       path: ['nid'],
-    }
+    },
   );
 
 type PersonFormData = z.infer<typeof personSchema>;
@@ -71,8 +72,8 @@ export function PersonForm({ person, onSave, onCancel }: PersonFormProps) {
         {
           message: t('validation.nid_required_for_tenant'),
           path: ['nid'],
-        }
-      )
+        },
+      ),
     ),
     defaultValues: person
       ? person
@@ -130,10 +131,7 @@ export function PersonForm({ person, onSave, onCancel }: PersonFormProps) {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>{t('form.type_label')}</FormLabel>
-                    <Select
-                      onValueChange={field.onChange}
-                      defaultValue={field.value}
-                    >
+                    <Select onValueChange={field.onChange} defaultValue={field.value}>
                       <FormControl>
                         <SelectTrigger>
                           <SelectValue placeholder={t('form.type_placeholder')} />
@@ -154,10 +152,7 @@ export function PersonForm({ person, onSave, onCancel }: PersonFormProps) {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>{t('form.status_label')}</FormLabel>
-                    <Select
-                      onValueChange={field.onChange}
-                      defaultValue={field.value}
-                    >
+                    <Select onValueChange={field.onChange} defaultValue={field.value}>
                       <FormControl>
                         <SelectTrigger>
                           <SelectValue placeholder={t('form.status_placeholder')} />
@@ -178,10 +173,7 @@ export function PersonForm({ person, onSave, onCancel }: PersonFormProps) {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>{t('form.apartment_label')}</FormLabel>
-                    <Select
-                      onValueChange={field.onChange}
-                      defaultValue={field.value}
-                    >
+                    <Select onValueChange={field.onChange} defaultValue={field.value}>
                       <FormControl>
                         <SelectTrigger>
                           <SelectValue placeholder={t('form.apartment_placeholder')} />
@@ -238,10 +230,7 @@ export function PersonForm({ person, onSave, onCancel }: PersonFormProps) {
                   <FormItem>
                     <FormLabel>{t('form.email_label')}</FormLabel>
                     <FormControl>
-                      <Input
-                        placeholder={t('form.email_placeholder')}
-                        {...field}
-                      />
+                      <Input placeholder={t('form.email_placeholder')} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -262,16 +251,13 @@ export function PersonForm({ person, onSave, onCancel }: PersonFormProps) {
                   )}
                 />
               ) : (
-                 <FormField
+                <FormField
                   control={form.control}
                   name="committeeRole"
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel>{t('form.committee_role_label')}</FormLabel>
-                       <Select
-                        onValueChange={field.onChange}
-                        value={field.value || 'none'}
-                      >
+                      <Select onValueChange={field.onChange} value={field.value || 'none'}>
                         <FormControl>
                           <SelectTrigger>
                             <SelectValue placeholder={t('form.committee_role_placeholder')} />

@@ -4,6 +4,11 @@ import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
+import { Calendar as CalendarIcon } from 'lucide-react';
+import { format } from 'date-fns';
+
+import { Input } from '../ui/input';
+
 import { Button } from '@/components/ui/button';
 import {
   Form,
@@ -25,11 +30,8 @@ import type { Transaction, MaintenanceCategory } from '@/lib/types';
 import { getMaintenanceCategories } from '@/lib/data';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Calendar } from '@/components/ui/calendar';
-import { Calendar as CalendarIcon } from 'lucide-react';
-import { format } from 'date-fns';
 import { cn } from '@/lib/utils';
 import { SuggestionInput } from '@/components/suggestion-input';
-import { Input } from '../ui/input';
 
 const transactionSchema = z.object({
   description: z.string().min(1, 'Description is required.'),
@@ -73,9 +75,7 @@ export function TransactionForm({
   }, []);
 
   const transactionType = form.watch('type');
-  const filteredCategories = categories.filter(
-    (cat) => cat.type === transactionType
-  );
+  const filteredCategories = categories.filter((cat) => cat.type === transactionType);
 
   const onSubmit = (data: TransactionFormData) => {
     onSave(data);
@@ -94,9 +94,9 @@ export function TransactionForm({
                   <FormLabel>Description</FormLabel>
                   <FormControl>
                     <SuggestionInput
-                        {...field}
-                        getSuggestions={getSuggestions}
-                        placeholder="e.g., Monthly Rent"
+                      {...field}
+                      getSuggestions={getSuggestions}
+                      placeholder="e.g., Monthly Rent"
                     />
                   </FormControl>
                   <FormMessage />
@@ -111,11 +111,7 @@ export function TransactionForm({
                   <FormItem>
                     <FormLabel>Amount</FormLabel>
                     <FormControl>
-                      <Input
-                        type="number"
-                        placeholder="e.g., 1200"
-                        {...field}
-                      />
+                      <Input type="number" placeholder="e.g., 1200" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -134,14 +130,10 @@ export function TransactionForm({
                             variant={'outline'}
                             className={cn(
                               'pl-3 text-left font-normal',
-                              !field.value && 'text-muted-foreground'
+                              !field.value && 'text-muted-foreground',
                             )}
                           >
-                            {field.value ? (
-                              format(field.value, 'PPP')
-                            ) : (
-                              <span>Pick a date</span>
-                            )}
+                            {field.value ? format(field.value, 'PPP') : <span>Pick a date</span>}
                             <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
                           </Button>
                         </FormControl>
@@ -151,9 +143,7 @@ export function TransactionForm({
                           mode="single"
                           selected={field.value}
                           onSelect={field.onChange}
-                          disabled={(date) =>
-                            date > new Date() || date < new Date('1900-01-01')
-                          }
+                          disabled={(date) => date > new Date() || date < new Date('1900-01-01')}
                           initialFocus
                         />
                       </PopoverContent>
