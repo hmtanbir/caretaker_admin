@@ -560,9 +560,11 @@
       "title": "Settings",
       "description": "Manage application settings and configurations.",
       "property_details_title": "Property Details",
-      "property_details_description": "Update the property address and other details."
+      "property_details_description": "Update the property address and other details",
+      "appearance_title": "language",
+      "appearance_description": "Update the application language"
     },
-    "form": {
+    "property-form": {
       "house_name_label": "House Name",
       "house_name_placeholder": "e.g., Rose Villa",
       "house_no_label": "House No",
@@ -578,6 +580,13 @@
       "save": "Save Changes",
       "district_search_placeholder": "Search district...",
       "district_search_empty": "No district found."
+    },
+    "appearance_form": {
+      "language_label": "App Language",
+      "language_placeholder": "Select your language",
+      "language_english": "English",
+      "language_bengali": "Bangla",
+      "save": "Save Changes"
     },
     "validation": {
       "house_name_required": "House Name is required.",

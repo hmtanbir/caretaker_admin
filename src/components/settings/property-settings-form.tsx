@@ -24,35 +24,24 @@ import {
 } from '@/components/ui/select';
 import { getDistricts } from '@/lib/data';
 import { useToast } from '@/hooks/use-toast';
-
-const propertySettingsSchema = z.object({
-  houseName: z.string().min(1, 'House Name is required.'),
-  houseNo: z.string().min(1, 'House No. is required.'),
-  roadNo: z.string().min(1, 'Road No. is required.'),
-  postOffice: z.string().min(1, 'Post Office is required.'),
-  thana: z.string().min(1, 'Thana is required.'),
-  district: z.string().min(1, 'District is required.'),
-});
-
-type PropertySettingsFormData = z.infer<typeof propertySettingsSchema>;
-
-// In a real app, you would fetch these initial values from your backend
-const defaultValues: Partial<PropertySettingsFormData> = {
-  houseName: 'Rose Villa',
-  houseNo: '15/A',
-  roadNo: '2',
-  postOffice: 'Gulshan',
-  thana: 'Gulshan',
-  district: 'Dhaka',
-};
+import { useTranslations } from 'next-intl';
 
 export function PropertySettingsForm() {
+  const t = useTranslations('Settings');
+  const propertySettingsSchema = z.object({
+    house_name: z.string().min(1, t('validation.house_name_required')),
+    house_no: z.string().min(1, t('validation.house_no_required')),
+    road_no: z.string().min(1, t('validation.road_no_required')),
+    post_office: z.string().min(1, t('validation.post_office_required')),
+    thana: z.string().min(1, t('validation.thana_required')),
+    district: z.string().min(1, t('validation.district_required')),
+  });
+  type PropertySettingsFormData = z.infer<typeof propertySettingsSchema>;
   const [districts, setDistricts] = useState<string[]>([]);
   const { toast } = useToast();
 
   const form = useForm<PropertySettingsFormData>({
-    resolver: zodResolver(propertySettingsSchema),
-    defaultValues,
+    resolver: zodResolver(propertySettingsSchema)
   });
 
   useEffect(() => {
@@ -62,8 +51,8 @@ export function PropertySettingsForm() {
   const onSubmit = (data: PropertySettingsFormData) => {
     console.log('Saving property settings:', data);
     toast({
-      title: 'Settings Saved',
-      description: 'The property details have been updated successfully.',
+      title: t('toast.save_success_title'),
+      description: t('toast.save_success_description'),
       variant: 'success',
     });
   };
@@ -73,12 +62,12 @@ export function PropertySettingsForm() {
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
         <FormField
           control={form.control}
-          name="houseName"
+          name="house_name"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>House Name</FormLabel>
+              <FormLabel>{t('property-form.house_name_label')}</FormLabel>
               <FormControl>
-                <Input placeholder="e.g., Rose Villa" {...field} />
+                <Input placeholder={t('property-form.house_name_placeholder')} {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -87,12 +76,12 @@ export function PropertySettingsForm() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           <FormField
             control={form.control}
-            name="houseNo"
+            name="house_no"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>House No</FormLabel>
+                <FormLabel>{t('property-form.house_no_label')}</FormLabel>
                 <FormControl>
-                  <Input placeholder="e.g., 123/B" {...field} />
+                  <Input placeholder={t('property-form.house_no_placeholder')} {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -100,12 +89,12 @@ export function PropertySettingsForm() {
           />
           <FormField
             control={form.control}
-            name="roadNo"
+            name="road_no"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Road No</FormLabel>
+                <FormLabel>{t('property-form.road_no_label')}</FormLabel>
                 <FormControl>
-                  <Input placeholder="e.g., Road 5" {...field} />
+                  <Input placeholder={t('property-form.road_no_placeholder')} {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -115,12 +104,12 @@ export function PropertySettingsForm() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <FormField
             control={form.control}
-            name="postOffice"
+            name="post_office"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Post Office</FormLabel>
+                <FormLabel>{t('property-form.post_office_label')}</FormLabel>
                 <FormControl>
-                  <Input placeholder="e.g., Banani" {...field} />
+                  <Input placeholder={t('property-form.post_office_placeholder')} {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -131,9 +120,9 @@ export function PropertySettingsForm() {
             name="thana"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Thana</FormLabel>
+                <FormLabel>{t('property-form.thana_label')}</FormLabel>
                 <FormControl>
-                  <Input placeholder="e.g., Banani" {...field} />
+                  <Input placeholder={t('property-form.thana_placeholder')} {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -144,14 +133,14 @@ export function PropertySettingsForm() {
             name="district"
             render={({ field }) => (
                 <FormItem>
-                  <FormLabel>District</FormLabel>
+                  <FormLabel>{t('property-form.district_label')}</FormLabel>
                   <Select
                     onValueChange={field.onChange}
                     defaultValue={field.value}
                   >
                     <FormControl>
                       <SelectTrigger>
-                        <SelectValue placeholder="Select a district" />
+                        <SelectValue placeholder={t('property-form.district_placeholder')} />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
@@ -169,7 +158,7 @@ export function PropertySettingsForm() {
         </div>
 
         <div className="flex justify-end">
-          <Button type="submit">Save Changes</Button>
+          <Button type="submit">{t('property-form.save')}</Button>
         </div>
       </form>
     </Form>

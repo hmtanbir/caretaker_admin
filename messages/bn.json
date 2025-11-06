@@ -558,11 +558,13 @@
   "Settings": {
     "page": {
       "title": "সেটিংস",
-      "description": "অ্যাপ্লিকেশন সেটিংস এবং কনফিগারেশন পরিচালনা করুন।",
+      "description": "অ্যাপ্লিকেশন সেটিংস এবং কনফিগারেশন পরিচালনা করুন",
       "property_details_title": "সম্পত্তির বিবরণ",
-      "property_details_description": "সম্পত্তির ঠিকানা এবং অন্যান্য বিবরণ আপডেট করুন।"
+      "property_details_description": "সম্পত্তির ঠিকানা এবং অন্যান্য বিবরণ আপডেট করুন",
+      "appearance_title": "ভাষা",
+      "appearance_description": "অ্যাপ্লিকেশনের ভাষা আপডেট করুন"
     },
-    "form": {
+    "property-form": {
       "house_name_label": "বাড়ির নাম",
       "house_name_placeholder": "যেমন, রোজ ভিলা",
       "house_no_label": "বাড়ি নং",
@@ -578,6 +580,13 @@
       "save": "পরিবর্তনগুলি সংরক্ষণ করুন",
       "district_search_placeholder": "জেলা অনুসন্ধান করুন...",
       "district_search_empty": "কোনো জেলা পাওয়া যায়নি।"
+    },
+    "appearance_form": {
+      "language_label": "অ্যাপের ভাষা",
+      "language_placeholder": "আপনার ভাষা নির্বাচন করুন",
+      "language_english": "ইংরেজী",
+      "language_bengali": "বাংলা",
+      "save": "পরিবর্তনগুলি সংরক্ষণ করুন"
     },
     "validation": {
       "house_name_required": "বাড়ির নাম আবশ্যক",
