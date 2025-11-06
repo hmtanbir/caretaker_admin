@@ -14,7 +14,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 
-const getPageTitle = (pathname: string, t: any) => {
+const getPageTitle = (pathname: string, t: (key: string) => string) => {
   const normalizedPath = pathname.substring(1) || '/';
 
   switch (normalizedPath) {

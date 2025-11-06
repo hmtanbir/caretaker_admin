@@ -11,7 +11,7 @@ export type MaintenanceCategory = {
   id: string;
   name: string;
   type: 'Income' | 'Expense';
-  icon?: any; // Lucide icon component
+  icon?: string;
   color?: string;
 };
 

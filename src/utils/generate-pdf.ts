@@ -1,10 +1,15 @@
 import jsPDF from 'jspdf';
-import { autoTable } from 'jspdf-autotable';
+import { autoTable, UserOptions } from 'jspdf-autotable';
 import { format } from 'date-fns';
 
 import { notoSansBengaliNormal } from '@/lib/fonts';
 
-type AutoTableOptions = Record<string, any>;
+type AutoTableOptions = UserOptions;
+type JsPdfWithAutoTable = jsPDF & {
+  lastAutoTable?: {
+    finalY?: number;
+  };
+};
 
 type TableSection = {
   title: string;
@@ -90,7 +95,7 @@ const drawTableSection = (
   });
 
   // Return the next Y position safely (finalY + spacing)
-  const finalY = (doc as any).lastAutoTable?.finalY || currentY;
+  const finalY = (doc as JsPdfWithAutoTable).lastAutoTable?.finalY || currentY;
   return finalY + 30; // spacing before next section
 };
 
