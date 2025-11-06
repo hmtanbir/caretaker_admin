@@ -51,7 +51,7 @@ export default function CategoriesPage() {
   const { toast } = useToast();
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [categoryToDelete, setCategoryToDelete] = useState<MaintenanceCategory | undefined>(
-    undefined
+    undefined,
   );
   const [searchTerm, setSearchTerm] = useState('');
   const [filterType, setFilterType] = useState('all');

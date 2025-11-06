@@ -223,7 +223,7 @@ export default function IssuesPage() {
               variant={'outline'}
               className={cn(
                 'w-full justify-start text-left font-normal col-span-full sm:col-span-1',
-                !dateRange && 'text-muted-foreground'
+                !dateRange && 'text-muted-foreground',
               )}
             >
               <CalendarIcon className="mr-2 h-4 w-4" />
@@ -321,7 +321,7 @@ export default function IssuesPage() {
           <AlertDialogHeader>
             <AlertDialogTitle>{t('delete_dialog_title')}</AlertDialogTitle>
             <AlertDialogDescription>
-              {t('delete_dialog_description', { name: issueToDelete?.name })}
+              {t('delete_dialog_description', { name: issueToDelete?.name ?? '' })}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

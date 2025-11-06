@@ -35,7 +35,7 @@ export function ColorPicker({ color, setColor }: ColorPickerProps) {
           variant={'outline'}
           className={cn(
             'w-full justify-start text-left font-normal',
-            !color && 'text-muted-foreground'
+            !color && 'text-muted-foreground',
           )}
         >
           <div className="flex w-full items-center gap-2">
@@ -55,7 +55,7 @@ export function ColorPicker({ color, setColor }: ColorPickerProps) {
               key={c}
               className={cn(
                 'h-8 w-8 rounded-full border-2 transition-transform hover:scale-110',
-                color === c ? 'border-primary' : 'border-transparent'
+                color === c ? 'border-primary' : 'border-transparent',
               )}
               style={{ backgroundColor: c }}
               onClick={() => setColor(c)}

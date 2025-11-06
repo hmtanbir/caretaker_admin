@@ -1,3 +1,4 @@
+import type { LucideIcon } from 'lucide-react';
 export type Transaction = {
   id: string;
   type: 'Income' | 'Expense';
@@ -11,7 +12,7 @@ export type MaintenanceCategory = {
   id: string;
   name: string;
   type: 'Income' | 'Expense';
-  icon?: string;
+  icon?: string | LucideIcon;
   color?: string;
 };
 

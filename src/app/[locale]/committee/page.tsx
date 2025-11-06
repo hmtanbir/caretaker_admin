@@ -43,7 +43,7 @@ export default function CommitteePage() {
       .filter((committee) => committee.name.toLowerCase().includes(searchTerm.toLowerCase()))
       .filter((committee) => (roleFilter === 'all' ? true : committee.committeeRole === roleFilter))
       .filter((committee) =>
-        apartmentFilter === 'all' ? true : committee.apartments.includes(apartmentFilter)
+        apartmentFilter === 'all' ? true : committee.apartments.includes(apartmentFilter),
       );
   }, [committees, searchTerm, roleFilter, apartmentFilter]);
 

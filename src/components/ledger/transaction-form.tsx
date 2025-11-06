@@ -130,7 +130,7 @@ export function TransactionForm({
                             variant={'outline'}
                             className={cn(
                               'pl-3 text-left font-normal',
-                              !field.value && 'text-muted-foreground'
+                              !field.value && 'text-muted-foreground',
                             )}
                           >
                             {field.value ? format(field.value, 'PPP') : <span>Pick a date</span>}

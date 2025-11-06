@@ -6,7 +6,7 @@ module.exports = {
       args: 'start',
       interpreter: '/bin/bash',
       instances: process.env.NEXT_WEB_CONCURRENCY || 2,
-      exec_mode: "cluster",
+      exec_mode: 'cluster',
       watch: false, // Enable auto-restart on file changes (for development)
       ignore_watch: ['node_modules', 'logs'], // Ignore specific directories from auto-restart
       env: {

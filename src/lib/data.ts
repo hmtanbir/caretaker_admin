@@ -441,7 +441,7 @@ export const getMonthlyChartData = async (): Promise<MonthlyData[]> => {
       month: format(d.monthDate, 'MMM'),
       Income: d.Income,
       Expense: d.Expense,
-    }))
+    })),
   );
 };
 
@@ -471,7 +471,7 @@ export const getFinancialSummary = async () => {
     .reduce((sum, t) => sum + t.amount, 0);
   const allPeople = await getPeople();
   const activeTenants = allPeople.filter(
-    (p) => p.type === 'Tenant' && p.status === 'active'
+    (p) => p.type === 'Tenant' && p.status === 'active',
   ).length;
 
   return Promise.resolve({
@@ -487,7 +487,7 @@ export const getRecentTransactions = async () => {
   return Promise.resolve(
     allTransactions
       .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-      .slice(0, 5)
+      .slice(0, 5),
   );
 };
 
@@ -497,7 +497,7 @@ export const getSuggestions = async (query: string): Promise<string[]> => {
   }
   const lowerCaseQuery = query.toLowerCase();
   const filtered = suggestionsData.suggestions.filter((suggestion) =>
-    suggestion.toLowerCase().includes(lowerCaseQuery)
+    suggestion.toLowerCase().includes(lowerCaseQuery),
   );
   return Promise.resolve(filtered);
 };
@@ -505,7 +505,7 @@ export const getSuggestions = async (query: string): Promise<string[]> => {
 // Report data functions
 export const getCategoricalChartData = async (
   dateRange: { from: Date; to: Date },
-  type: 'Income' | 'Expense'
+  type: 'Income' | 'Expense',
 ): Promise<CategoricalChartData> => {
   const allTransactions = await getTransactions();
   const allCategories = await getMaintenanceCategories();
@@ -515,13 +515,13 @@ export const getCategoricalChartData = async (
       if (cat.color) acc[cat.name] = cat.color;
       return acc;
     },
-    {} as Record<string, string>
+    {} as Record<string, string>,
   );
 
   const filtered = allTransactions.filter(
     (t) =>
       t.type === type &&
-      isWithinInterval(new Date(t.date), { start: dateRange.from, end: dateRange.to })
+      isWithinInterval(new Date(t.date), { start: dateRange.from, end: dateRange.to }),
   );
 
   const byCategory = filtered.reduce(
@@ -532,7 +532,7 @@ export const getCategoricalChartData = async (
       acc[t.category] += t.amount;
       return acc;
     },
-    {} as Record<string, number>
+    {} as Record<string, number>,
   );
 
   const total = Object.values(byCategory).reduce((sum, amount) => sum + amount, 0);
@@ -605,7 +605,7 @@ export const getTransactionsInRange = async (dateRange: {
     isWithinInterval(new Date(t.date), {
       start: dateRange.from,
       end: dateRange.to,
-    })
+    }),
   );
   return filtered.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 };

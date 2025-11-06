@@ -77,7 +77,7 @@ const drawTableSection = (
   doc: jsPDF,
   section: TableSection,
   startY: number,
-  showTitle: boolean
+  showTitle: boolean,
 ): number => {
   let currentY = startY;
 

@@ -49,7 +49,7 @@ const personSchema = z
     {
       message: 'NID is required for tenants.',
       path: ['nid'],
-    }
+    },
   );
 
 type PersonFormData = z.infer<typeof personSchema>;
@@ -72,8 +72,8 @@ export function PersonForm({ person, onSave, onCancel }: PersonFormProps) {
         {
           message: t('validation.nid_required_for_tenant'),
           path: ['nid'],
-        }
-      )
+        },
+      ),
     ),
     defaultValues: person
       ? person

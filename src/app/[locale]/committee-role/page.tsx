@@ -51,7 +51,7 @@ export default function CommitteeRolePage() {
 
   const filteredItems = useMemo(() => {
     return committeeRoles.filter((item) =>
-      item.name.toLowerCase().includes(searchTerm.toLowerCase())
+      item.name.toLowerCase().includes(searchTerm.toLowerCase()),
     );
   }, [committeeRoles, searchTerm]);
 

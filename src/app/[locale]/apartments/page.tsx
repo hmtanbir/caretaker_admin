@@ -179,8 +179,8 @@ export default function ApartmentsPage() {
     if (editingApartment) {
       setApartments(
         apartments.map((apt) =>
-          apt.id === editingApartment.id ? { ...apt, ...data, id: editingApartment.id } : apt
-        )
+          apt.id === editingApartment.id ? { ...apt, ...data, id: editingApartment.id } : apt,
+        ),
       );
       toast({
         title: 'Success',

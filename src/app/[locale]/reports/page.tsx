@@ -59,10 +59,10 @@ export default function ReportsPage() {
   useEffect(() => {
     if (dateRange?.from && dateRange.to) {
       getCategoricalChartData({ from: dateRange.from, to: dateRange.to }, 'Income').then(
-        setIncomeData
+        setIncomeData,
       );
       getCategoricalChartData({ from: dateRange.from, to: dateRange.to }, 'Expense').then(
-        setExpenseData
+        setExpenseData,
       );
       getTransactionsInRange({
         from: dateRange.from,
@@ -175,7 +175,7 @@ export default function ReportsPage() {
                 variant={'outline'}
                 className={cn(
                   'w-full sm:w-auto justify-start text-left font-normal',
-                  !dateRange && 'text-muted-foreground'
+                  !dateRange && 'text-muted-foreground',
                 )}
               >
                 <CalendarIcon className="mr-2 h-4 w-4" />
@@ -310,7 +310,7 @@ export default function ReportsPage() {
                     t.category,
                     t.type,
                     t.amount,
-                  ].join(',')
+                  ].join(','),
                 );
                 const csvContent =
                   'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows].join('\n');
@@ -363,7 +363,7 @@ export default function ReportsPage() {
                       <TableCell
                         className={cn(
                           'text-right font-medium',
-                          transaction.type === 'Income' ? 'text-green-600' : 'text-red-600'
+                          transaction.type === 'Income' ? 'text-green-600' : 'text-red-600',
                         )}
                       >
                         {transaction.type === 'Income' ? '+' : '-'}$

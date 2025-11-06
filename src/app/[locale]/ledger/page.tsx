@@ -65,7 +65,7 @@ export default function LedgerPage() {
   const [categories, setCategories] = useState<MaintenanceCategory[]>([]);
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [transactionToDelete, setTransactionToDelete] = useState<Transaction | undefined>(
-    undefined
+    undefined,
   );
   const { toast } = useToast();
   const pathname = usePathname();
@@ -218,7 +218,7 @@ export default function LedgerPage() {
             variant={'outline'}
             className={cn(
               'w-full md:w-[300px] justify-start text-left font-normal',
-              !dateRange && 'text-muted-foreground'
+              !dateRange && 'text-muted-foreground',
             )}
           >
             <CalendarIcon className="mr-2 h-4 w-4" />
