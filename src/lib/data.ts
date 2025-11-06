@@ -5,7 +5,7 @@ import suggestionsData from "./suggestions.json";
 import committeeData from "./committee.json";
 import staffData from "./staff.json";
 import districtData from "./districts.json";
-import { subMonths, startOfMonth, endOfMonth, isWithinInterval, format, subDays, startOfWeek, endOfWeek, startOfYear, endOfYear, eachMonthOfInterval } from "date-fns";
+import { subMonths, startOfMonth, endOfMonth, isWithinInterval, format, subDays, eachMonthOfInterval, parse } from "date-fns";
 
 const categories: MaintenanceCategory[] = [
   { id: "cat1", name: "Plumbing", type: "Expense", icon: Droplets, color: "#3b82f6" },
@@ -136,14 +136,18 @@ export const getMonthlyChartData = async (): Promise<MonthlyData[]> => {
 
   const sortedData = Object.entries(monthlyData)
     .map(([month, values]) => ({
-      month,
+      monthDate: parse(month, 'MMM yyyy', new Date()),
       ...values,
     }))
-    .sort((a, b) => new Date(a.month).getTime() - new Date(b.month).getTime());
-
-  return Promise.resolve(sortedData.map(d => ({ ...d, month: format(new Date(d.month), 'MMM') })));
+    .sort((a, b) => a.monthDate.getTime() - b.monthDate.getTime());
+  return Promise.resolve(
+    sortedData.map(d => ({
+      month: format(d.monthDate, 'MMM'),
+      Income: d.Income,
+      Expense: d.Expense,
+    }))
+  );
 };
-
 
 export const getIssues = async () => Promise.resolve(issues);
 export const getIssueById = async (id: string) => {
@@ -272,13 +276,17 @@ export const getYearlyChartData = async (dateRange: { from: Date; to: Date }): P
 
   const sortedData = Object.entries(monthlyData)
     .map(([month, values]) => ({
-      month, // Keep full month and year for sorting
+      monthDate: parse(month, 'MMM yyyy', new Date()), // Convert string → Date safely
       ...values,
     }))
-    .sort((a, b) => new Date(a.month).getTime() - new Date(b.month).getTime());
+    .sort((a, b) => a.monthDate.getTime() - b.monthDate.getTime());
 
-  // Now format the month name for display
-  return sortedData.map(d => ({...d, month: format(new Date(d.month), 'MMM')}));
+// Now format month for display
+  return sortedData.map(d => ({
+    month: format(d.monthDate, 'MMM'),
+    Income: d.Income,
+    Expense: d.Expense,
+  }));
 };
 
 export const getTransactionsInRange = async (dateRange: {
