@@ -70,7 +70,7 @@
       "menu_edit": "Edit",
       "menu_delete": "Delete",
       "delete_dialog_title": "Are you absolutely sure?",
-      "delete_dialog_description": "This action cannot be undone. This will permanently delete the apartment \"{name}\"."
+      "delete_dialog_description": "This action cannot be undone. This will permanently delete the apartment \"{description}\"."
     },
     "form": {
       "edit_title": "Edit Apartment",

@@ -32,7 +32,7 @@ export function IncomeExpenseBarChart({ data }: IncomeExpenseBarChartProps) {
             fontSize={12}
             tickLine={false}
             axisLine={false}
-            tickFormatter={(value) => `$${value}`}
+            tickFormatter={(value) => `${value}`}
           />
           <Tooltip
             contentStyle={{

@@ -324,7 +324,7 @@ export default function LedgerPage() {
           <AlertDialogHeader>
             <AlertDialogTitle>{t('delete_dialog_title')}</AlertDialogTitle>
             <AlertDialogDescription>
-              {t('delete_dialog_description', {description: transactionToDelete?.description})}
+              {t('delete_dialog_description', {description: transactionToDelete?.description ?? ''})}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

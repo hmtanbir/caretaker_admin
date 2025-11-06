@@ -54,19 +54,19 @@ export default function DashboardPage() {
     ? [
         {
           title: t('revenue_title'),
-          value: `$${summary.totalIncome.toLocaleString()}`,
+          value: `${summary.totalIncome.toLocaleString()}`,
           icon: TrendingUp,
           description: t('revenue_description'),
         },
         {
           title: t('expenses_title'),
-          value: `$${summary.totalExpenses.toLocaleString()}`,
+          value: `${summary.totalExpenses.toLocaleString()}`,
           icon: TrendingDown,
           description: t('expenses_description'),
         },
         {
           title: t('profit_title'),
-          value: `$${summary.netProfit.toLocaleString()}`,
+          value: `${summary.netProfit.toLocaleString()}`,
           icon: DollarSign,
           description: t('profit_description'),
         },

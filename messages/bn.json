@@ -529,7 +529,7 @@
       "no_data": "নির্বাচিত সময়ের জন্য কোনো তথ্য নেই।"
     },
     "pie_chart": {
-      "description": "মোট: ${total}",
+      "description": "মোট: {total}",
       "table_header_category": "বিভাগ",
       "table_header_amount": "পরিমাণ",
       "table_header_percentage": "শতাংশ"
